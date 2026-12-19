@@ -176,11 +176,11 @@ namespace LostHeritage
             "<b>Story & Purpose</b>\n" +
             "A curious visitor locked inside a Sarawak heritage museum archive must restore the Museum Journal and recognise two authentic Iban artefacts — the Pua Kumbu ceremonial textile and the Terabai war shield — to awaken the Secret Exit emblems.\n\n" +
             "<b>Team Silver Arrow</b>\n" +
-            "Anastasia Jyntang Mau (103315) — Team Lead, Documentation & QA\n" +
-            "Muhammad Afiqhaziq bin Mohd Taufiq (105145) — Narrative, Heritage Research & Level Design\n" +
-            "Siti Nur Amira binti Zulkiply (107599) — Gameplay & Technical Programming\n" +
-            "Rosaliny Lisa anak Roza (106166) — UI, Systems & Art Direction\n" +
-            "Dayangku Siti Nurfatihah binti Awang Bungkong (103835) — Art, Audio & Accessibility\n\n" +
+            "Dayangku Siti Nurfatihah binti Awang Bungkong (103835) — M1: Team Lead, Documentation & QA\n" +
+            "Anastasia Jyntang Mau (103315) — M2: Narrative, Heritage Research & Level Design\n" +
+            "Rosaliny Lisa anak Roza (106166) — M3: Gameplay Programmer\n" +
+            "Siti Nur Amira binti Zulkiply (107599) — M4: UI & Systems Programmer\n" +
+            "Muhammad Afiqhaziq bin Mohd Taufiq (105145) — M5: Art & Audio\n\n" +
             "<b>Heritage & Academic References</b>\n" +
             "• Sarawak Museum Department — Traditional Iban Textiles & Pua Kumbu (museum.sarawak.gov.my)\n" +
             "• Department of Museums Malaysia (Muzium Negara) — Terabai Shield Collection (muziumnegara.gov.my)\n" +
@@ -196,3 +196,4 @@ namespace LostHeritage
             "Thank you for exploring Sarawak's living heritage!";
     }
 }
+```[cite: 4, 29, 37, 38]
