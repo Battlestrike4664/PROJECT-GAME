@@ -1,0 +1,34 @@
+FILE NAMES THE GAME LOOKS FOR (Assets/_Project/Resources/...)
+Any picture type works (.png or .jpg). Pictures: Texture Type "Sprite (2D and UI)".
+
+Art/Backgrounds/
+  intro_1, intro_2, intro_3        1920x1080  intro panels (already added)
+  outro_1, outro_2, outro_3        1920x1080  outro panels (outro_3 is also the reward background)
+  bg_menu                          1920x1080  main menu
+  bg_entrance, bg_textile, bg_shield  3840x1080  the 3 rooms (floor in the bottom 11%)
+  bg_exit                          1920x1080  Secret Exit Chamber
+
+Art/Characters/   (facing right, transparent background)
+  player_idle                      about 256x384
+  player_walk_1 ... player_walk_6  same size as player_idle
+  guardian                         about 256x384 (facing left)
+
+Art/Objects/      (transparent background)
+  clue_map, clue_label, clue_switch, journal, case_pua, case_terabai, terabai
+
+Art/Puzzles/
+  pua_motif                        square, for example 660x660 (cut into 9 tiles automatically)
+  terabai_card                     about 700x900
+
+Art/UI/
+  logo_wide (already added), emblem_pua, emblem_terabai, passage_door,
+  medal_gold, medal_silver, medal_bronze, reward_banner
+
+Audio/Music/   (.ogg or .mp3, seamless loops)
+  menu, level_1, level_2, level_3, ending
+
+Audio/SFX/
+  tap, page, slide, success, wrong, door, tick, reward
+
+Fonts/   (already added, SIL Open Font License)
+  Fraunces-SemiBold, PlusJakartaSans-Regular, PlusJakartaSans-SemiBold, JetBrainsMono-Medium

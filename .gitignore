@@ -1,0 +1,72 @@
+# ============================================================
+# Code-Only Repository (.gitignore) — The Lost Heritage
+# Tracks Unity C# scripts, minimal Unity text config, IDE
+# settings, and Python tooling only. Excludes all binaries,
+# media assets, generated Unity caches, and deliverables.
+# ============================================================
+
+# Unity generated folders & IDE caches
+TheLostHeritage/[Ll]ibrary/
+TheLostHeritage/[Tt]emp/
+TheLostHeritage/[Oo]bj/
+TheLostHeritage/[Bb]uild/
+TheLostHeritage/[Bb]uilds/
+TheLostHeritage/[Ll]ogs/
+TheLostHeritage/[Uu]ser[Ss]ettings/
+TheLostHeritage/[Mm]emory[Cc]aptures/
+TheLostHeritage/.utmp/
+TheLostHeritage/Packages/packages-lock.json
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.meta
+
+# Exclude all binary media, artwork, audio, fonts, documents & builds (code only)
+*.apk
+*.aab
+*.obb
+*.zip
+*.7z
+*.rar
+*.pdf
+*.docx
+*.pptx
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.psd
+*.ogg
+*.wav
+*.mp3
+*.mp4
+*.ttf
+*.otf
+
+# Exclude heavy asset directories, deliverables, logs & scratch folders
+Deliverables/
+Logs/
+tools/_pdf_img_cache/
+tools/_pdf_preview/
+tools/__pycache__/
+TheLostHeritage/Assets/_Project/Art/
+TheLostHeritage/Assets/_Project/Licenses/
+TheLostHeritage/Assets/_Project/Resources/Art/
+TheLostHeritage/Assets/_Project/Resources/Audio/
+TheLostHeritage/Assets/_Project/Resources/Fonts/
+
+# OS files
+.DS_Store
+Thumbs.db
