@@ -227,4 +227,3 @@ namespace LostHeritage
             "Thank you for exploring Sarawak's living heritage!";
     }
 }
-```[cite: 4, 29, 37, 38]
