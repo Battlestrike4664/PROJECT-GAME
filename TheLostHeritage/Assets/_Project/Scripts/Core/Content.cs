@@ -208,7 +208,7 @@ namespace LostHeritage
             "<b>Engine, Fonts & Original Assets</b>\n" +
             "Built with Unity 6 LTS (6000.0.84f1) & C# for Android (Landscape Full-Screen).\n" +
             "Fonts: Cinzel Bold, Plus Jakarta Sans, and JetBrains Mono (SIL Open Font License 1.1).\n" +
-            "Artwork & Audio: Custom 2D Sarawak museum storybook illustrations and procedural Borneo Sape ambient loops & museum Foley SFX created for Team Silver Arrow.\n\n" +
+            "Artwork & Audio: Custom 2D Sarawak museum storybook illustrations and original calm music-box, felt piano, kalimba & ocarina loops with museum Foley SFX created for Team Silver Arrow.\n\n" +
             "<b>AI Tools Acknowledgement</b>\n" +
             "Google AI Studio (early interactive web prototype layout), Claude & ChatGPT (Unity starter architecture & documentation guides), Google Antigravity IDE (script verification, asset pipeline & Android build automation). Full prompts and team edits are documented in the submitted AI Acknowledgement.\n\n" +
             "Thank you for exploring Sarawak's living heritage!";

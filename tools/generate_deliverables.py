@@ -352,9 +352,9 @@ def generate_updated_gdd():
         [
             ["1", "Game Information Screen", "Story & objective summary in How to Play & Credits; complete team roster, references, asset & AI credits.", "Content.cs, MenuScreen.cs, CreditsScreen.cs"],
             ["2", "Game Icon", "Custom Sarawak golden museum, Pua Kumbu & Terabai app icon assigned in Unity Player Settings.", "Assets/_Project/Art/Icons/icon.png"],
-            ["3", "Front-End Screen", "Hand-painted dusk museum hall backdrop, golden logo, Start, Continue (save-aware), Settings (Restart Game).", "MenuScreen.cs, Game.cs"],
-            ["4", "Shell Screen", "Main menu hub, Settings modal (Music & SFX volume steppers 0–100%, Restart Game), Pause menu.", "MenuScreen.cs, LevelScreen.cs, Sound.cs"],
-            ["5", "Instructions Screen", "Comprehensive How to Play modal explaining story objective, touch/keyboard controls, timers, scoring & badges.", "MenuScreen.cs, Content.cs"],
+            ["3", "Front-End Screen", "Night Sarawak museum exterior, golden heritage crest, stacked Cinzel title, START, CONTINUE (save-aware), mute toggle, Settings.", "MenuScreen.cs, Game.cs"],
+            ["4", "Shell Screen", "Main menu hub, Settings modal (live Music & SFX volume sliders 0–100%, Restart Game), dark Belian Pause menu with sliders.", "MenuScreen.cs, LevelScreen.cs, Sound.cs"],
+            ["5", "Instructions Screen", "4-step How to Play modal explaining story objective, touch/keyboard controls, timers, scoring formula & badges.", "MenuScreen.cs, Content.cs"],
             ["6", "Gameplay Screen (L1)", "3840×1080 Entrance Hall, 6-frame walking explorer, Guardian, streaming BGM, Foley SFX, live HUD tracker.", "LevelScreen.cs, Player.cs, Sound.cs"],
             ["7", "Level Results Screen", "Displays level points, completion time, hints used, Gold/Silver badge, artefacts x/2, total score & Did You Know? card.", "LevelScreen.cs (ShowResults)"],
             ["8", "Game Levels (≥3)", "3 distinctive rooms & puzzles: L1 Journal Order (60s), L2 Pua Kumbu 3×3 Slide (90s), L3 Terabai Match (60s).", "JournalPuzzle.cs, SlidePuzzle.cs, MatchPuzzle.cs"],
@@ -390,9 +390,9 @@ def generate_updated_gdd():
 
     el.append(Paragraph("6.1 Mathematical Scoring, Timer & Rank Balance", ST["h2"]))
     el.append(Paragraph(
-        "Every puzzle inherits shared timing and scoring rules from <i>PuzzleBase.cs</i>. Under 10 seconds remaining, "
-        "the monospace timer turns Pua Kumbu crimson (#B8322A) and ticks audibly each second (<i>tick.ogg</i>). "
-        "Opening Help (?) or Pause immediately freezes the countdown. If time reaches 0:00, the puzzle closes kindly "
+        "Every puzzle inherits shared timing and scoring rules from <i>PuzzleBase.cs</i>. At 10 seconds or less remaining, "
+        "the monospace timer badge turns Urgency Red (#C9342C) and ticks audibly each second (<i>tick.ogg</i>). "
+        "Opening Help (?) or Pause immediately freezes the countdown. If time reaches 0s, the puzzle closes kindly "
         "with a gentle message, increments <i>MistakesThisLevel</i> (removing only the clean-run bonus, never causing a "
         "frustrating Game Over), and reshuffles for the next attempt. Upon solving:",
         ST["body"],
@@ -421,11 +421,13 @@ def generate_updated_gdd():
     ))
     el.append(Paragraph(
         "Audio immersion is delivered via <i>Sound.cs</i> using <b>13 custom Ogg Vorbis (.ogg) audio files</b>: "
-        "five seamlessly looped instrumental Borneo Sape (plucked lute) and bamboo percussion tracks tailored to each "
-        "room's mood (<i>menu.ogg</i> 80 BPM, <i>level_1.ogg</i> 70 BPM mysterious night hall, <i>level_2.ogg</i> 85 BPM "
-        "weaving rhythm, <i>level_3.ogg</i> 95 BPM determined gallery pulse, and <i>ending.ogg</i> 100 BPM uplifting sunrise "
-        "celebration — configured as Streaming clips in Unity) and eight tactile Foley sound effects (<i>tap, page, slide, "
-        "success, wrong, door, tick, reward</i>) with independent persistent Music and SFX volume controls.",
+        "five seamlessly looped calm, cute, and cozy instrumental tracks tailored to each room's mood "
+        "(<i>menu.ogg</i> 96 BPM 3/4 music-box waltz, <i>level_1.ogg</i> 80 BPM kalimba &amp; felt piano curiosity, "
+        "<i>level_2.ogg</i> 88 BPM gentle kalimba &amp; sweet ocarina weaving melody, <i>level_3.ogg</i> 82 BPM enchanted "
+        "felt piano &amp; sparkling celesta gallery, and <i>ending.ogg</i> 96 BPM joyful music-box, ocarina &amp; sunrise "
+        "bells — configured as Streaming stereo clips in Unity with seamless circular velvet reverb) and eight tactile "
+        "Foley sound effects (<i>tap, page, slide, success, wrong, door, tick, reward</i>) with live Music and SFX "
+        "volume sliders plus global mute persistence.",
         ST["body"],
     ))
 
@@ -437,15 +439,15 @@ def generate_updated_gdd():
         "This guarantees zero clipping across 16:9 displays, 20:9 notched Android smartphones, and 16:10 tablets. "
         "Feedback speech bubbles render on a dedicated <i>Speech Canvas</i> (Sorting Order 33 — strictly above the "
         "Puzzle Canvas at Order 30) so in-puzzle mistake guidance is always visible without obscuring puzzle controls. "
-        "Figures 1–12 showcase real 1920 × 1080 renders captured directly from our compiled Unity 6.0 LTS build.",
+        "Figures 1–14 showcase real 1920 × 1080 renders captured directly from our compiled Unity 6.0 LTS build.",
         ST["body"],
     ))
 
-    el.append(screenshot_pair("01_main_menu.png", "Figure 1: Main Menu (Front-End & Shell Screen) with logo, save-aware Continue & Best Score.", "03_how_to_play_modal.png", "Figure 2: Game Information & Instructions Modal (Story Objective, Controls & Scoring)."))
+    el.append(screenshot_pair("01_main_menu.png", "Figure 1: Main Menu (Front-End & Shell Screen) with crest, save-aware Continue & Best Score.", "03_how_to_play_modal.png", "Figure 2: Game Information & Instructions Modal (Story Objective, Controls & Scoring)."))
     el.append(screenshot_pair("04_intro_panel_1.png", "Figure 3: Intro Panel 1 — Past the Staff Door (AI Studio caption-bar fade layout).", "06_intro_panel_3.png", "Figure 4: Intro Panel 3 — The Torn Journal revealing the escape rule."))
     el.append(screenshot_pair("07_level1_entrance_hall.png", "Figure 5: Level 1 Entrance Hall — Explorer, Guardian, glowing Wall Map & touch HUD.", "08_level1_journal_puzzle.png", "Figure 6: Level 1 Timed Puzzle — Restore the Museum Journal (60s timer, ?, Pause)."))
     el.append(PageBreak())
-    el.append(screenshot_pair("09_level1_results.png", "Figure 7: Level Results Screen showing points, time, hints, Gold badge & Did You Know? card.", "11_level2_slide_puzzle.png", "Figure 8: Level 2 Timed Puzzle — 3×3 Pua Kumbu Slide Puzzle (90s) with Target Pattern."))
+    el.append(screenshot_pair("09_level1_results.png", "Figure 7: Level Results Screen showing points, time, hints, Gold badge & Did You Know? card.", "11_level2_slide_puzzle.png", "Figure 8: Level 2 Timed Puzzle — 3×3 Pua Kumbu Slide Puzzle (90s) with Weave Guide & Moves."))
     el.append(screenshot_pair("12_level3_shield_lit.png", "Figure 9: Level 3 Craft & Shield Hall after flipping Wall Switch (spotlight illuminates case).", "13_level3_terabai_puzzle.png", "Figure 10: Level 3 Clean 3-Row Terabai Classification Puzzle (no decoys, 60s timer)."))
     el.append(screenshot_pair("14_museum_journal.png", "Figure 11: Museum Journal showing 2/2 Registered Artefacts & unlocked heritage cards.", "15_secret_exit_chamber.png", "Figure 12: Secret Exit Chamber with awakened Pua Kumbu & Terabai emblems and open stone door."))
     el.append(screenshot_pair("19_final_reward_screen.png", "Figure 13: Final Heritage Keeper Reward Screen (Gold Medal, stats, badges & collection).", "20_credits_screen.png", "Figure 14: Scrollable Credits & Attribution Screen (Team roster, references & AI log)."))
@@ -518,7 +520,7 @@ def generate_updated_gdd():
             ["Objects & Puzzles", "9", "clue_map, clue_label, clue_switch, journal, case_pua, case_terabai, terabai, pua_motif (660×660), terabai_card (768×768)", "Custom / AI-assisted & Python-composed"],
             ["UI & App Icon", "31", "crest, emblem_pua, emblem_terabai, passage_door, medal_gold/silver/bronze, 23 UI icons + icon.png", "Custom / Python-composed by Team Silver Arrow"],
             ["Fonts", "4", "Cinzel-Bold, PlusJakartaSans-Regular/SemiBold, JetBrainsMono-Medium", "SIL Open Font License 1.1 (licences included)"],
-            ["Audio (.ogg)", "13", "5 seamless Borneo Sape BGM loops (menu, level_1..3, ending) + 8 Foley SFX (tap, page, slide, success, wrong, door, tick, reward)", "Original procedural DSP synthesis by Team Silver Arrow"],
+            ["Audio (.ogg)", "13", "5 seamless calm & cute BGM loops (music box, felt piano, kalimba, ocarina: menu, level_1..3, ending) + 8 Foley SFX (tap, page, slide, success, wrong, door, tick, reward)", "Original procedural DSP synthesis by Team Silver Arrow"],
         ],
         [2.5 * cm, 1.6 * cm, 7.7 * cm, 4.6 * cm],
     ))
@@ -582,7 +584,7 @@ def generate_apk_qa():
 | 4 | Game Info & How to Play | Story objective, controls, timer/scoring formula, badges, and save instructions fit cleanly with zero overflow. | Verified in `03_how_to_play_modal.png` |
 | 5 | 3-Panel Intro Cutscene | `intro_1..3.jpg` display without stretching, `Back`/`Next` work, panel counter updates `1/3 → 3/3`, last button opens Level 1. | Verified in `04..06_intro_panel_*.png` |
 | 6 | Level 1 Entrance Hall | Hold `←`/`→` moves explorer smoothly with 6-frame walk cycle; Guardian gives hint; Map unlocks pedestal; 60s Journal puzzle awards points & Gold/Silver badge; tracker stays `0/2`. | Verified in `07..09_level1_*.png` |
-| 7 | Level 2 Textile Hall | Exhibit label unlocks Pua Kumbu case; 90s solvable 3×3 slide puzzle updates progress `x/8` and increments tracker to `1/2`. | Verified in `10..11_level2_*.png` |
+| 7 | Level 2 Textile Hall | Exhibit label unlocks Pua Kumbu case; 90s solvable 3×3 slide puzzle updates live timer bar, `Moves` counter & `Show/Hide Numbers` toggle, and increments tracker to `1/2`. | Verified in `10..11_level2_*.png` |
 | 8 | Level 3 Shield Hall | Hall starts dark; Wall Switch lights golden spotlight; 60s 3-row Terabai puzzle (no decoys) shows red flash + top toast above puzzle on wrong match; tracker reaches `2/2`. | Verified in `12..13_level3_*.png` |
 | 9 | Help (?), Pause & Save | Opening `?` or `Pause` freezes puzzle countdown; `Pause > Save Game` enables `Continue` on Main Menu and resumes exact room/score/badges. | Verified in `14b_help_modal.png`, `14c_pause_modal.png` |
 | 10 | Secret Exit & Outro | Both Pua Kumbu & Terabai medallions light up inside carved stone sockets, stone door slides up (`door.ogg`), 3 sunrise Outro panels + `Skip` lead to Reward screen. | Verified in `15..18_*.png` |
@@ -607,9 +609,9 @@ def generate_raw_files_zip():
     def classify_source(rel):
         r = rel.replace("\\", "/")
         if r.startswith("Resources/Fonts/") or r.startswith("Licenses/"):
-            return ("Google Fonts (Undercase Type / Tokotype / JetBrains)", "SIL Open Font License 1.1")
+            return ("Google Fonts (Natanael Gama / Tokotype / JetBrains)", "SIL Open Font License 1.1")
         if r.startswith("Resources/Audio/"):
-            return ("Team Silver Arrow (Python DSP Sape & Foley synthesis)", "Original educational asset (CC-BY / Course use)")
+            return ("Team Silver Arrow (Python DSP calm music-box/kalimba/piano & Foley synthesis)", "Original educational asset (CC-BY / Course use)")
         if any(k in r for k in ["intro_1", "intro_2", "intro_3", "Icons/"]):
             return ("Team Silver Arrow (AI Studio & Starter Pack)", "Modified / Custom educational asset")
         if any(k in r for k in ["outro_", "bg_entrance", "bg_textile", "bg_shield", "pua_motif", "passage_door", "emblem_", "medal_"]):
@@ -651,8 +653,8 @@ def generate_demo_script():
     out_md = os.path.join(DELIV, "05_Demo_Video_Guide", "Demo_Video_Recording_Script_4m30s.md")
 
     shots = [
-        ["0:00 – 0:25", "Android Home Screen & Main Menu", "Show the custom golden museum app icon on Android launcher; tap to launch full-screen landscape. Highlight Menu artwork, logo, disabled Continue, and BGM.", "Welcome to The Lost Heritage by Team Silver Arrow — a 2D Sarawak heritage puzzle-escape game supporting UN SDG 4 Target 4.7."],
-        ["0:25 – 0:50", "Settings, How to Play & Credits", "Open Settings (adjust Music/SFX steppers), open How to Play (story & controls), briefly scroll Credits showing real team names & references.", "Every required component is accessible from the main menu, including independent audio controls, clear rules, and verified academic credits."],
+        ["0:00 – 0:25", "Android Home Screen & Main Menu", "Show the custom golden museum app icon on Android launcher; tap to launch full-screen landscape. Highlight Menu artwork, golden crest, stacked Cinzel title, disabled Continue, mute toggle, and calm music-box BGM.", "Welcome to The Lost Heritage by Team Silver Arrow — a 2D Sarawak heritage puzzle-escape game supporting UN SDG 4 Target 4.7."],
+        ["0:25 – 0:50", "Settings, How to Play & Credits", "Open Settings (drag live Music/SFX volume sliders), open How to Play (4-step rules & scoring), briefly scroll Credits showing M1–M5 team names & references.", "Every required component is accessible from the main menu, including live audio sliders, clear rules, and verified academic credits."],
         ["0:50 – 1:15", "3-Panel Intro Cutscene", "Tap Start. Step through Past the Staff Door, The Archive Locks, and The Torn Journal with smooth fades, then tap Enter Entrance Hall.", "The intro sets up the mystery: locked in the Sarawak archive after closing time, we must recognise forgotten heritage to escape."],
         ["1:15 – 1:55", "Level 1: Entrance Hall & Journal Puzzle", "Walk right with touch arrows (show 6-frame walk cycle). Talk to Museum Guardian (or skip for Gold badge), examine Old Wall Map, inspect glowing pedestal, solve 60s Journal Puzzle; show Level 1 Results & Did You Know? card.", "Notice proximity glows, tactile SFX, the 60-second countdown, and instant educational feedback. The journal is a clue so the tracker remains 0/2."],
         ["1:55 – 2:45", "Level 2: Textile Exhibition & Pua Kumbu", "Examine Exhibit Label, inspect Pua Kumbu glass case. Open Help (?) briefly to show timer pausing, then solve the 3×3 Pua Kumbu Slide Puzzle (90s). Show Results (Artefacts 1/2, Master Weaver badge).", "Opening Help or Pause freezes the timer so students can read guidance without stress. Completing the ikat motif registers our first real artefact (1/2)."],
@@ -697,14 +699,14 @@ def generate_ai_acknowledgement():
             "Used purely as our visual & UX layout blueprint. Team Silver Arrow re-implemented all UI, gameplay logic, timers, scoring, and mobile touch controls natively in Unity 6 LTS C# (`UIKit.cs`, `StoryScreen.cs`, `LevelScreen.cs`).",
         ],
         [
-            "Claude & ChatGPT\n(Unity 2D Guides & Starter Architecture)",
-            "Prompted 5-member Unity 2D development guide, C# single-scene starter script skeleton (`Game.cs`, `Content.cs`, `PuzzleBase.cs`, `SlidePuzzle.cs`, etc.), and asset prompt pack.",
-            "Team reviewed every starter script, fixed real runtime bugs discovered during testing (speech bubble canvas Z-order hidden under Puzzle Canvas, 16:10 canvas clipping via Expand scaler, scrollable Credits viewport, spotlight sorting order), and replaced all template text with authentic team & Sarawak heritage content.",
+            "Claude (Guides & Claude Code CLI) & ChatGPT",
+            "Prompted 5-member Unity 2D development guide, C# single-scene starter script skeleton (`Game.cs`, `Content.cs`, `PuzzleBase.cs`, `SlidePuzzle.cs`, etc.), asset prompt pack, and targeted bug/layout review via Claude Code.",
+            "Team reviewed every script, fixed real runtime & edge-case bugs (speech bubble canvas Z-order, timer freeze during Help/Pause, fast wrong-tap slot states, 16:10 Expand scaler, scrollable Credits viewport), and authored authentic team & Sarawak heritage content.",
         ],
         [
             "Google Antigravity IDE\n(Coding Assistant & Verification)",
-            "Prompted Unity 6.0 LTS (`6000.0.84f1`) project setup, C# bug fixes, automated importer/build scripts (`ProjectAutomation.cs`), 22-screen headless screenshot verification, Android IL2CPP `.apk` compilation, and Python asset/document tooling.",
-            "Used to verify zero compiler errors, test all 53 runtime assets via `Resources.Load`, visually inspect every rendered screen, compile the final full-screen Landscape `.apk`, and format the Updated GDD to exact Times New Roman 12 pt / 1.5 spacing specifications.",
+            "Prompted Unity 6.0 LTS (`6000.0.84f1`) Version 2 UI rebuild, automated importer/build scripts (`ProjectAutomation.cs`), 22-screen headless screenshot verification, Android IL2CPP `.apk` compilation, and Python audio/document tooling.",
+            "Used to verify zero compiler errors, test all 75 runtime assets (58 sprites, 4 fonts, 13 audio clips) via `Resources.Load`, visually inspect every rendered screen, compile the final full-screen Landscape `.apk`, and format the Updated GDD to Times New Roman 12 pt / 1.5 spacing.",
         ],
         [
             "Nano Banana\n(AI Image Generation)",
@@ -766,11 +768,11 @@ def generate_presentation_guide():
                 ["2", "Gameplay Mechanics & Rules", "Clear clue-before-case lock rule, pause-safe puzzle timers (60s/90s/60s), guaranteed-solvable 120-move slide shuffle, transparent formula (500 + 5×sec + 200 clean bonus), Gold/Silver badges & Gold/Silver/Bronze final ranks encouraging mastery and replay."],
                 ["3", "Game Narrative & Progression", "Cohesive emotional arc: 3-panel Intro → locked Entrance Hall → Textile Exhibition (1/2) → darkened Shield Hall lit by wall switch (2/2) → glowing emblem Secret Exit Chamber → 3-panel Borneo sunrise Outro → Heritage Keeper celebration."],
                 ["4", "Player Engagement & Playability", "Responsive multi-touch hold-to-walk controls (`HoldButton.cs`), dynamic glowing Interact button, zero-frustration timer retries, persistent offline Save/Continue (`PlayerPrefs`), and Best Score chase."],
-                ["5", "Visual & Audio Aesthetics", "Cohesive hand-painted Sarawak museum palette (`#1A110B`, `#E2A23B`, `#F4E6C8`, `#7A1F1A`) matching the AI Studio prototype, custom SIL OFL fonts, 36 art assets, and 13 custom Borneo Sape looping BGM & museum Foley SFX."],
-                ["6", "Character & Environment Design", "Consistent girl explorer (blue beanie, green jacket, pinned backpack, torch) across Intro, 6-frame walk cycle & Outro; Museum Guardian in dark-green uniform & Iban sash; 3 custom 3840×1080 exhibition halls + Secret Exit aligned to emblem sockets."],
-                ["7", "Objectives & Player Goals", "Persistent top-left `Artefacts x/2 · Score n` tracker, dynamic room name, context-sensitive Help (?) showing exact current room objective, and clear evolving goals from journal restoration to escaping into sunrise."],
+                ["5", "Visual & Audio Aesthetics", "Cohesive Version 2 Sarawak museum palette (`#2B1911` Belian Wood, `#8C1D18` Pua Red, `#D9A441` Gold, `#F5EBD6` Parchment, `#1F4732` Green), Cinzel Bold + Plus Jakarta Sans + JetBrains Mono fonts, 58 art sprites, and 13 calm & cute looping BGM & museum Foley SFX."],
+                ["6", "Character & Environment Design", "Consistent girl explorer (blue beanie, green jacket, pinned backpack, torch) across Intro, 6-frame walk cycle & Outro; Museum Guardian in dark-green uniform & Iban sash; 3 custom 3840×1080 exhibition halls + Secret Exit Chamber pedestals."],
+                ["7", "Objectives & Player Goals", "Persistent top-left Belian Status Plaque (`LEVEL X`, Hall Name, twin octagonal artefact sockets `0/2 → 1/2 → 2/2`, `SCORE`, active `Goal:`), floating `[E]` world prompts, and Help (?) modal with interactive Guardian Hint reveal."],
                 ["8", "Documentation Continuity", "Updated GDD (Times New Roman 12pt, 1.5 spacing) preserves all sections from Assignment 1, documents every v1→v2 refinement transparently, and embeds 14 real Unity screenshots directly from the compiled build."],
-                ["9", "Technical Implementation", "Clean Unity 6.0 LTS (`6000.0.84f1`) C# build, zero console errors, 53/53 verified Resources, IL2CPP ARM64+ARMv7 full-screen Landscape `.apk`, fixed puzzle speech-bubble z-order, responsive Expand CanvasScaler, scrollable Credits."],
+                ["9", "Technical Implementation", "Clean Unity 6.0 LTS (`6000.0.84f1`) C# build (18 modular scripts), zero console errors, 75/75 verified Resources, IL2CPP ARM64+ARMv7 full-screen Landscape `.apk`, responsive Expand CanvasScaler, scrollable Credits."],
                 ["10", "Infographic Presentation", "High-resolution A3 300-DPI Sarawak museum-themed infographic (`SilverArrow_Team_Roles_Infographic.png`) summarizing storyline, 6-step gameplay loop, 3 levels, reward system, and all 5 team members' roles."],
             ],
             [0.8 * cm, 4.1 * cm, 11.5 * cm],
@@ -814,9 +816,9 @@ def generate_presentation_guide():
         ),
         (
             "5. Muhammad Afiqhaziq bin Mohd Taufiq (105145) — M5: Art & Audio",
-            "All 58 visual sprites, golden crest, 23 UI icons, 6-frame explorer animation, 13 `.ogg` Borneo Sape BGM & Foley SFX, accessibility standards, `raw_files.zip` & Team Infographic.",
+            "All 58 visual sprites, golden crest, 23 UI icons, 6-frame explorer animation, 13 `.ogg` calm & cute BGM loops & museum Foley SFX, accessibility standards, `raw_files.zip` & Team Infographic.",
             "Walk through `Art.Load()` automatic sprite loading with `Resources/FILE_NAMES.txt`, how `bg_entrance`/`bg_textile`/`bg_shield` (`3840×1080`) keep the floor in the bottom 11% (`y = 960px`), how `terabai_card.png` showcases the shield under a dark spotlight, why Music clips use `Streaming` while SFX use `DecompressOnLoad`, and our colour+text+motion dual feedback for accessibility.",
-            "<b>Alternative Solutions (for 4/4):</b> (1) Instead of individual PNG sprites loaded from `Resources/`, we considered Unity Sprite Atlases + Addressables; `Resources/` with strict `FILE_NAMES.txt` naming kept asset swapping effortless for all 5 students while staying well under mobile RAM budgets (~30 MB). (2) Instead of `.wav` audio, we encoded all 13 tracks as Ogg Vorbis (`.ogg`), reducing APK audio footprint by ~85% while keeping seamless cross-faded Sape loops.",
+            "<b>Alternative Solutions (for 4/4):</b> (1) Instead of individual PNG sprites loaded from `Resources/`, we considered Unity Sprite Atlases + Addressables; `Resources/` with strict `FILE_NAMES.txt` naming kept asset swapping effortless for all 5 students while staying well under mobile RAM budgets (~30 MB). (2) Instead of `.wav` audio, we encoded all 13 tracks as Ogg Vorbis (`.ogg`), reducing APK audio footprint by ~85% while keeping seamless circular-reverb music loops.",
         ),
     ]
 

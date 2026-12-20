@@ -168,7 +168,7 @@ def build_infographic():
         "Touch HUD: ← → + Interact",
         "Pause & Help (?) Stop Timer",
         "Offline Save (PlayerPrefs)",
-        "13 Borneo Sape BGM & SFX",
+        "13 Calm & Cute BGM & SFX",
     ]
     pill_w = 472
     pill_gap = 26
@@ -196,13 +196,13 @@ def build_infographic():
             954, 1784, "Level 2 · Textile Exhibition", "90s Timer · 1/2 Artefact · Master Weaver",
             os.path.join(ART, "Puzzles", "pua_motif.png"),
             "Clue: Exhibit Label explains the Iban ikat tie-dye weaving method.\n"
-            "Puzzle: Solvable 3×3 Pua Kumbu sliding tile board with Target Pattern guide.\n"
+            "Puzzle: Solvable 3×3 Pua Kumbu sliding tile board with Weave Guide & Moves.\n"
             "Heritage: Authentic ceremonial Iban woven cloth carrying ancestral stories.",
             "#5C201B",
         ),
         (
             1812, 2642, "Level 3 · Craft & Shield Hall", "60s Timer · 2/2 Artefact · Shield Defender",
-            os.path.join(ART, "Objects", "terabai.png"),
+            os.path.join(ART, "Puzzles", "terabai_card.png"),
             "Clue: Wall Light Switch illuminates the darkened room with a golden spotlight.\n"
             "Puzzle: Clean 3-row Terabai Classification (Shape, Carving, Material — no decoys).\n"
             "Heritage: Pointed solid-wood Iban war shield carved with protective spirit motifs.",
@@ -323,7 +323,7 @@ def build_infographic():
             [
                 "• 58 museum sprites, crest & 23 UI icons",
                 "• Explorer 6-frame walk cycle & Guardian art",
-                "• 5 Borneo Sape .ogg BGM loops & 8 Foley SFX",
+                "• 5 calm & cute .ogg BGM loops & 8 Foley SFX",
                 "• Accessibility review, Infographic & raw_files.zip",
             ],
         ),
@@ -342,9 +342,9 @@ def build_infographic():
         d.text((cx0 + mw - 210, my0 + 16), matric, font=f_mono_sm, fill=rgb("#F4EADB"))
 
         cy = draw_wrapped(d, cx0 + 22, my0 + 74, name, f_card_t, rgb("#2A1A0E"), mw - 44, line_gap=16)
-        d.rounded_rectangle([cx0 + 22, cy + 8, cx0 + mw - 22, cy + 54], radius=10, fill=rgb("#E6D2AC"), outline=rgb("#B08A55"), width=2)
-        d.text((cx0 + 34, cy + 16), role, font=f_bold, fill=rgb(accent))
-        cy += 74
+        d.rounded_rectangle([cx0 + 22, cy + 14, cx0 + mw - 22, cy + 60], radius=10, fill=rgb("#E6D2AC"), outline=rgb("#B08A55"), width=2)
+        d.text((cx0 + 34, cy + 22), role, font=f_bold, fill=rgb(accent))
+        cy += 80
         for b in bullets:
             cy = draw_wrapped(d, cx0 + 22, cy, b, f_small, rgb("#3A2418"), mw - 44, line_gap=6)
             cy += 12

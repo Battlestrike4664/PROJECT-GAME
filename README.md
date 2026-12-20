@@ -20,7 +20,7 @@ The entire game bootstraps cleanly from a single scene (`SampleScene.unity`) via
 | `Editor/` | `ProjectAutomation.cs` | Unity Editor menu & batchmode automation for importer setup, asset verification, `1920×1080` screenshot capture, and Android IL2CPP `.apk` builds |
 
 ## Python Pipeline Scripts (`tools/`)
-- `tools/generate_audio.py` — Standalone procedural Borneo Sape BGM loop & museum Foley SFX synthesis (`.ogg`)
+- `tools/generate_audio.py` — Standalone procedural calm & cute BGM loop (music box, felt piano, kalimba, ocarina) & museum Foley SFX synthesis (`.ogg`)
 - `tools/generate_infographic.py` — High-resolution A3 Team Roles & Core Gameplay Infographic generator
 - `tools/generate_deliverables.py` — Updated GDD (Times New Roman 12 pt, 1.5 spacing), Cover Page, AI Acknowledgement, Demo Script, `raw_files.zip`, & Presentation Guide generator
 

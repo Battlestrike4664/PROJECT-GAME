@@ -29,7 +29,7 @@ Art/UI/Icons/     (128x128 white tintable UI icons)
   help, home, lock, medal, pause, play, refresh, shield, socket, socket_lit,
   speaker, speaker_off, trophy
 
-Audio/Music/      (.ogg, seamless Borneo Sape loops)
+Audio/Music/      (.ogg, seamless calm & cute loops)
   menu, level_1, level_2, level_3, ending
 
 Audio/SFX/        (.ogg, museum Foley SFX)
