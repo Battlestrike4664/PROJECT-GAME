@@ -58,6 +58,8 @@ TheLostHeritage/Packages/packages-lock.json
 # Exclude heavy asset directories, deliverables, logs & scratch folders
 Deliverables/
 Logs/
+raw_art/
+*.log
 tools/_pdf_img_cache/
 tools/_pdf_preview/
 tools/__pycache__/

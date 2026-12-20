@@ -70,10 +70,10 @@ def build_infographic():
     d.rounded_rectangle([44, 44, W - 44, H - 44], radius=34, outline=rgb("#E2A23B"), width=7)
     d.rounded_rectangle([62, 62, W - 62, H - 62], radius=26, outline=rgb("#8C6A3E"), width=3)
 
-    # Fonts
-    f_hero = load_font("Fraunces-SemiBold.ttf", 88)
-    f_sec = load_font("Fraunces-SemiBold.ttf", 44)
-    f_card_t = load_font("Fraunces-SemiBold.ttf", 36)
+    # Fonts (Version 2 Cinzel Bold display + Plus Jakarta Sans + JetBrains Mono)
+    f_hero = load_font("Cinzel-Bold.ttf", 84)
+    f_sec = load_font("Cinzel-Bold.ttf", 40)
+    f_card_t = load_font("Cinzel-Bold.ttf", 34)
     f_sub = load_font("PlusJakartaSans-SemiBold.ttf", 32)
     f_bold = load_font("PlusJakartaSans-SemiBold.ttf", 28)
     f_body = load_font("PlusJakartaSans-Regular.ttf", 26)

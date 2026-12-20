@@ -10,6 +10,18 @@ namespace LostHeritage
     {
         public const string GameTitle = "The Lost Heritage";
         public const string Tagline = "Explore · Learn · Restore the Past";
+        public const string MenuTagline =
+            "Trapped inside the Sarawak Heritage Museum after dark, recognise the Pua Kumbu textile and Terabai shield to awaken the Secret Exit.";
+        public const string ControlsBar =
+            "A / D or Arrows Move  ·  E / Space Interact  ·  J Journal  ·  H Help  ·  Esc Pause";
+
+        public static readonly string[] HowToPlaySteps =
+        {
+            "Walk left and right with the on-screen arrows (or A / D and arrow keys) to explore each museum hall.",
+            "When the Museum Guardian or an exhibit glows gold, tap Interact (or press E / Space) to examine clues or ask for a hint.",
+            "Inspect the unlocked display case to start a timed heritage puzzle. Solve without mistakes for +200 points, and with 0 hints for a Gold badge.",
+            "Open the Museum Journal (J) to read Did You Know? cards. Register both Sarawak artefacts (2/2) to awaken the Secret Exit."
+        };
 
         // Final reward ranks. Tune these after a few test runs so a good run reaches Gold.
         public const int GoldScore = 2400;
@@ -20,7 +32,8 @@ namespace LostHeritage
 
         public class Level
         {
-            public string name, artefact, badge, intro, clueName, displayName, clueText, hint, fact, music;
+            public string name, shortName, artefact, factTitle, badge, intro, clueName, displayName, clueText, hint, fact, music;
+            public string goalClue, goalPuzzle, cluePrompt, displayPrompt;
             public string background, clueSprite, displaySprite;   // picture names (see FILE_NAMES.txt)
             public bool hasArtefact;                               // Level 1 (the journal) is a clue, not an artefact
             public int timerSeconds;                               // puzzle countdown
@@ -32,7 +45,9 @@ namespace LostHeritage
             new Level
             {
                 name = "Level 1: Entrance Hall",
+                shortName = "Entrance Hall",
                 artefact = "Museum Journal",
+                factTitle = "The Museum Journal",
                 badge = "Archive Explorer",
                 hasArtefact = false,
                 timerSeconds = 60,
@@ -40,9 +55,13 @@ namespace LostHeritage
                 intro = "The archive door locked behind you. Read the old map in the Entrance Hall.",
                 clueName = "old wall map",
                 displayName = "journal pedestal",
+                goalClue = "Examine Old Map",
+                goalPuzzle = "Restore Museum Journal",
+                cluePrompt = "Examine Old Map",
+                displayPrompt = "Restore Museum Journal",
                 clueText = "The map marks two exhibitions: Textile, and Craft and Shield. Now restore the torn journal.",
                 hint = "The story starts at the archive door and ends with the way out.",
-                fact = "Museums keep objects and the stories behind them. Each record you restore keeps that knowledge alive.",
+                fact = "Sarawak's heritage museums preserve centuries of Bornean craft, oral stories, and ceremonial regalia shared across more than 27 ethnic communities.",
                 background = "bg_entrance",
                 clueSprite = "clue_map",
                 displaySprite = "journal",
@@ -51,7 +70,9 @@ namespace LostHeritage
             new Level
             {
                 name = "Level 2: Textile Exhibition",
+                shortName = "Textile Exhibition",
                 artefact = "Pua Kumbu",
+                factTitle = "Pua Kumbu",
                 badge = "Master Weaver",
                 hasArtefact = true,
                 timerSeconds = 90,
@@ -59,9 +80,13 @@ namespace LostHeritage
                 intro = "Welcome to the Textile Exhibition. Find the Pua Kumbu.",
                 clueName = "exhibit label",
                 displayName = "Pua Kumbu case",
+                goalClue = "Read Exhibit Label",
+                goalPuzzle = "Restore Pua Kumbu",
+                cluePrompt = "Read Exhibit Label",
+                displayPrompt = "Restore Pua Kumbu",
                 clueText = "Exhibit label: the Pua Kumbu is woven with the ikat tie-dye method. The case is open.",
                 hint = "Look at the woven border. The central diamond must form a symmetrical shape.",
-                fact = "The Pua Kumbu is a ceremonial Iban textile woven with the ikat method. Its patterns carry stories and meaning.",
+                fact = "Each Pua Kumbu pattern is traditionally tied and dyed by hand using the ikat method before weaving — sacred motifs were believed to protect the community during rituals and harvests.",
                 background = "bg_textile",
                 clueSprite = "clue_label",
                 displaySprite = "case_pua",
@@ -70,7 +95,9 @@ namespace LostHeritage
             new Level
             {
                 name = "Level 3: Craft and Shield Exhibition",
+                shortName = "Craft & Shield Exhibition",
                 artefact = "Terabai",
+                factTitle = "Terabai Shield",
                 badge = "Shield Defender",
                 hasArtefact = true,
                 timerSeconds = 60,
@@ -78,9 +105,13 @@ namespace LostHeritage
                 intro = "The Craft and Shield Exhibition is dark. Find the Terabai.",
                 clueName = "wall switch",
                 displayName = "Terabai case",
+                goalClue = "Flip Wall Switch",
+                goalPuzzle = "Classify Terabai Shield",
+                cluePrompt = "Flip Wall Switch",
+                displayPrompt = "Classify Terabai Shield",
                 clueText = "Click! The spotlight shines on the shield case.",
                 hint = "A Terabai is long with pointed ends, carved with spirit motifs and made of solid wood.",
-                fact = "The Terabai is a carved wooden Iban war shield. Its motifs were believed to protect the warrior.",
+                fact = "A Terabai is carved from a single piece of solid Sarawak wood. Its bold protective spirit motifs were painted in natural red, black, and cream pigments to ward off harm.",
                 background = "bg_shield",
                 clueSprite = "clue_switch",
                 displaySprite = "case_terabai",
@@ -189,7 +220,7 @@ namespace LostHeritage
             "• Kiyai, G. (2025). From the British Museum to the longhouse: Reclaiming the Pua Kumbu. Jurnal Arkeologi Malaysia, 38(1), 1–13.\n\n" +
             "<b>Engine, Fonts & Original Assets</b>\n" +
             "Built with Unity 6 LTS (6000.0.84f1) & C# for Android (Landscape Full-Screen).\n" +
-            "Fonts: Fraunces, Plus Jakarta Sans, and JetBrains Mono (SIL Open Font License 1.1).\n" +
+            "Fonts: Cinzel Bold, Plus Jakarta Sans, and JetBrains Mono (SIL Open Font License 1.1).\n" +
             "Artwork & Audio: Custom 2D Sarawak museum storybook illustrations and procedural Borneo Sape ambient loops & museum Foley SFX created for Team Silver Arrow.\n\n" +
             "<b>AI Tools Acknowledgement</b>\n" +
             "Google AI Studio (early interactive web prototype layout), Claude & ChatGPT (Unity starter architecture & documentation guides), Google Antigravity IDE (script verification, asset pipeline & Android build automation). Full prompts and team edits are documented in the submitted AI Acknowledgement.\n\n" +

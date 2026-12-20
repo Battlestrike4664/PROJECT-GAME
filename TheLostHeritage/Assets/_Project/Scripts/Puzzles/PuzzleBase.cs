@@ -5,10 +5,11 @@ using UnityEngine.UI;
 namespace LostHeritage
 {
     /// <summary>
-    /// Shared puzzle window: parchment panel, title, progress, countdown timer, and ? / Pause / Close buttons.
-    /// Timer rules: turns red under 10 seconds with a tick sound each second; pauses while Help or Pause is open;
-    /// when time runs out the puzzle closes, one mistake is counted, and it reshuffles on the next try.
-    /// Points = 500 + 5 for every second left + 200 if there were no mistakes in this level.
+    /// Shared parchment puzzle window matching design.pdf pp. 5-6:
+    /// Cream parchment shell (UIKit.NewWindow), icon + Cinzel uppercase title on left,
+    /// Pua Red progress (0/3) centered or beside timer, clock timer pill turning Urgency Red <=10s with tick SFX,
+    /// and Help (?) / Pause / Pua Red Close (X) buttons on the right.
+    /// Points = 500 + 5 * secondsLeft + (200 if zero mistakes in this level).
     /// </summary>
     public abstract class PuzzleBase : MonoBehaviour
     {
@@ -17,62 +18,77 @@ namespace LostHeritage
         protected RectTransform content;
 
         RectTransform root;
+        Image timerBg, timerIcon;
         Text timerText, progressText;
         float timeLeft;
+        int totalSeconds;
         int lastWhole;
         bool running;
+        bool urgentVisual;
         System.Action<int> onSolved;
         System.Action onClosed;
 
         protected abstract string Title { get; }
-        protected abstract void BuildPuzzle();
+        protected virtual string IconName { get { return null; } }
+        protected virtual Vector2 WindowSize { get { return new Vector2(1420f, 820f); } }
+        protected virtual bool ShowHeaderProgress { get { return true; } }
+        protected virtual bool CenterProgress { get { return false; } }
 
-        protected bool IsRunning
-        {
-            get { return running; }
-        }
+        protected bool IsRunning { get { return running; } }
+        protected float TimeLeft { get { return timeLeft; } }
+        protected int TotalSeconds { get { return totalSeconds; } }
+
+        protected abstract void BuildPuzzle();
+        protected virtual void OnTick() { }
 
         public void Begin(LevelScreen owner, RectTransform canvas, int seconds, System.Action<int> solved, System.Action closed)
         {
             level = owner;
             onSolved = solved;
             onClosed = closed;
+            totalSeconds = Mathf.Max(1, seconds);
             timeLeft = seconds;
             lastWhole = seconds;
             running = true;
+            urgentVisual = false;
 
-            root = UIKit.Node(canvas, Title);
-            UIKit.Stretch(root);
-            var dim = UIKit.NewImage(root, "Dim", null, new Color(0f, 0f, 0f, 0.6f), false, true);
-            UIKit.Stretch(dim.rectTransform);
-            var window = UIKit.Panel(root, "Window", UIKit.Parchment, UIKit.ParchmentEdge, 18, 3, true);
-            panel = window.rectTransform;
-            UIKit.Place(panel, UIKit.Center, UIKit.Center, Vector2.zero, new Vector2(1500f, 880f));
+            var w = UIKit.NewWindow(canvas, Title, Title.ToUpperInvariant(), WindowSize, IconName, false, true);
+            root = w.Root;
+            panel = w.Panel;
+            content = w.Body;
 
-            var title = UIKit.NewText(panel, "Title", Title, UIKit.FontTitle, 42, UIKit.Brown);
-            UIKit.Place(title.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(48f, -26f), new Vector2(640f, 64f));
-            progressText = UIKit.NewText(panel, "Progress", "", UIKit.FontMono, 30, UIKit.Brown, TextAnchor.MiddleCenter);
-            UIKit.Place(progressText.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(60f, -26f), new Vector2(200f, 64f));
+            // Right-to-left header cluster: Close (Pua Red), Pause, Help (?), Timer Pill, optional Progress
+            UIKit.HeaderButton(w, "close", UIKit.Style.Close, Close, 52f, "X");
+            UIKit.HeaderButton(w, "pause", UIKit.Style.Paper, OpenPause, 52f, "II");
+            UIKit.HeaderButton(w, "help", UIKit.Style.Paper, OpenHelp, 52f, "?");
 
-            float x = -28f;
-            x = TopButton("Close", UIKit.Style.Secondary, Close, x);
-            x = TopButton("Pause", UIKit.Style.Pill, OpenPause, x);
-            x = TopButton("?", UIKit.Style.Pill, OpenHelp, x);
-            timerText = UIKit.NewText(panel, "Timer", "", UIKit.FontMono, 34, UIKit.Brown, TextAnchor.MiddleRight);
-            UIKit.Place(timerText.rectTransform, Vector2.one, Vector2.one, new Vector2(x - 8f, -26f), new Vector2(150f, 64f));
+            var timerSlot = UIKit.HeaderSlot(w, 134f, 52f);
+            timerBg = UIKit.Panel(timerSlot, "Timer Pill", UIKit.Paper, UIKit.ParchmentEdge, 10, 2, false);
+            UIKit.Stretch(timerBg.rectTransform);
+            timerIcon = UIKit.NewIcon(timerBg.transform, "clock", UIKit.Ink, 24f);
+            if (timerIcon != null)
+                UIKit.Anchor(timerIcon.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(16f, 0f));
+            timerText = UIKit.NewText(timerBg.transform, "Timer", seconds + "s", UIKit.FontMono, 25, UIKit.Ink, TextAnchor.MiddleCenter);
+            UIKit.Anchors(timerText.rectTransform, Vector2.zero, Vector2.one, new Vector2(36f, 0f), new Vector2(-10f, 0f));
 
-            content = UIKit.Node(panel, "Content");
-            UIKit.Stretch(content, 48f, 40f, 48f, 120f);
+            if (ShowHeaderProgress)
+            {
+                if (CenterProgress)
+                {
+                    progressText = UIKit.NewText(w.Header, "Progress", "", UIKit.FontMono, 27, UIKit.PuaRed, TextAnchor.MiddleCenter);
+                    UIKit.Place(progressText.rectTransform, UIKit.Center, UIKit.Center, Vector2.zero, new Vector2(160f, 52f));
+                }
+                else
+                {
+                    var progSlot = UIKit.HeaderSlot(w, 76f, 52f);
+                    progressText = UIKit.NewText(progSlot, "Progress", "", UIKit.FontMono, 26, UIKit.PuaRed, TextAnchor.MiddleRight);
+                    UIKit.Stretch(progressText.rectTransform);
+                }
+            }
+
             BuildPuzzle();
             UpdateTimer();
-        }
-
-        float TopButton(string label, UIKit.Style style, System.Action onClick, float x)
-        {
-            var b = UIKit.NewButton(panel, label, style, onClick, 24, 60f, 60f);
-            var rt = (RectTransform)b.transform;
-            UIKit.Anchor(rt, Vector2.one, Vector2.one, new Vector2(x, -28f));
-            return x - rt.sizeDelta.x - 12f;
+            OnTick();
         }
 
         void OpenPause()
@@ -87,13 +103,13 @@ namespace LostHeritage
 
         protected void SetProgress(int done, int total)
         {
-            progressText.text = done + "/" + total;
+            if (progressText != null) progressText.text = done + "/" + total;
         }
 
         void Update()
         {
             if (!running || level == null) return;
-            if (level.IsMenuOpen) return;     // Help or Pause is open: the timer waits
+            if (level.IsMenuOpen) return;     // Help or Pause is open: countdown freezes
             timeLeft -= Time.deltaTime;
             int whole = Mathf.CeilToInt(timeLeft);
             if (whole != lastWhole)
@@ -102,14 +118,23 @@ namespace LostHeritage
                 if (whole > 0 && whole <= 10) Sound.I.Play("tick");
             }
             UpdateTimer();
+            OnTick();
             if (timeLeft <= 0f) TimeUp();
         }
 
         void UpdateTimer()
         {
             int s = Mathf.Max(0, Mathf.CeilToInt(timeLeft));
-            timerText.text = (s / 60) + ":" + (s % 60).ToString("00");
-            timerText.color = s <= 10 ? UIKit.Red : UIKit.Brown;
+            timerText.text = s + "s";
+            bool urgent = s <= 10;
+            if (urgent != urgentVisual)
+            {
+                urgentVisual = urgent;
+                timerBg.sprite = Art.Rounded(urgent ? UIKit.Urgency : UIKit.Paper, urgent ? UIKit.Urgency : UIKit.ParchmentEdge, 10, 2);
+                timerBg.type = Image.Type.Sliced;
+                timerText.color = urgent ? UIKit.Cream : UIKit.Ink;
+                if (timerIcon != null) timerIcon.color = urgent ? UIKit.Cream : UIKit.Ink;
+            }
         }
 
         void TimeUp()
@@ -122,7 +147,7 @@ namespace LostHeritage
             if (onClosed != null) onClosed();
         }
 
-        /// <summary>Counts a mistake (no 200-point bonus for this level) and shows an optional message.</summary>
+        /// <summary>Counts a mistake (forfeits the 200-point clean-run bonus) and displays feedback.</summary>
         protected void Mistake(string message)
         {
             Game.I.MistakesThisLevel++;
@@ -142,7 +167,7 @@ namespace LostHeritage
 
         IEnumerator FinishAfterPause(int points)
         {
-            yield return new WaitForSeconds(0.6f);
+            yield return new WaitForSeconds(0.55f);
             Teardown();
             if (onSolved != null) onSolved(points);
         }
@@ -156,8 +181,13 @@ namespace LostHeritage
 
         void Teardown()
         {
-            if (root != null) Destroy(root.gameObject);
-            Destroy(this);
+            if (root != null)
+            {
+                root.gameObject.SetActive(false);
+                if (Application.isPlaying) Destroy(root.gameObject);
+                else DestroyImmediate(root.gameObject);
+            }
+            if (Application.isPlaying) Destroy(this);
         }
     }
 }

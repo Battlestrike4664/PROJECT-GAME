@@ -278,6 +278,8 @@ namespace LostHeritage
         public static bool BackDown { get { return K != null && K.escapeKey.wasPressedThisFrame; } }
         public static bool NextDown { get { return K != null && (K.rightArrowKey.wasPressedThisFrame || K.enterKey.wasPressedThisFrame || K.spaceKey.wasPressedThisFrame); } }
         public static bool PrevDown { get { return K != null && K.leftArrowKey.wasPressedThisFrame; } }
+        public static bool JournalDown { get { return K != null && K.jKey.wasPressedThisFrame; } }
+        public static bool HelpDown { get { return K != null && K.hKey.wasPressedThisFrame; } }
 #else
         public static bool Left { get { return Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow); } }
         public static bool Right { get { return Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow); } }
@@ -285,6 +287,8 @@ namespace LostHeritage
         public static bool BackDown { get { return Input.GetKeyDown(KeyCode.Escape); } }
         public static bool NextDown { get { return Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space); } }
         public static bool PrevDown { get { return Input.GetKeyDown(KeyCode.LeftArrow); } }
+        public static bool JournalDown { get { return Input.GetKeyDown(KeyCode.J); } }
+        public static bool HelpDown { get { return Input.GetKeyDown(KeyCode.H); } }
 #endif
     }
 }

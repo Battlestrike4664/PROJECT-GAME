@@ -33,12 +33,19 @@ namespace LostHeritage.EditorTools
             "Art/Objects/clue_map", "Art/Objects/clue_label", "Art/Objects/clue_switch",
             "Art/Objects/journal", "Art/Objects/case_pua", "Art/Objects/case_terabai", "Art/Objects/terabai",
             "Art/Puzzles/pua_motif", "Art/Puzzles/terabai_card",
-            "Art/UI/logo_wide", "Art/UI/emblem_pua", "Art/UI/emblem_terabai", "Art/UI/passage_door",
-            "Art/UI/medal_gold", "Art/UI/medal_silver", "Art/UI/medal_bronze", "Art/UI/reward_banner"
+            "Art/UI/logo_wide", "Art/UI/crest", "Art/UI/emblem_pua", "Art/UI/emblem_terabai", "Art/UI/passage_door",
+            "Art/UI/medal_gold", "Art/UI/medal_silver", "Art/UI/medal_bronze", "Art/UI/reward_banner",
+            "Art/UI/Icons/arrow_left", "Art/UI/Icons/arrow_right", "Art/UI/Icons/book", "Art/UI/Icons/bulb",
+            "Art/UI/Icons/check", "Art/UI/Icons/clock", "Art/UI/Icons/close", "Art/UI/Icons/gear",
+            "Art/UI/Icons/grid", "Art/UI/Icons/hand", "Art/UI/Icons/help", "Art/UI/Icons/home",
+            "Art/UI/Icons/lock", "Art/UI/Icons/medal", "Art/UI/Icons/pause", "Art/UI/Icons/play",
+            "Art/UI/Icons/refresh", "Art/UI/Icons/shield", "Art/UI/Icons/socket", "Art/UI/Icons/socket_lit",
+            "Art/UI/Icons/speaker", "Art/UI/Icons/speaker_off", "Art/UI/Icons/trophy"
         };
 
         static readonly string[] ExpectedFonts =
         {
+            "Fonts/Cinzel-Bold",
             "Fonts/Fraunces-SemiBold",
             "Fonts/PlusJakartaSans-Regular",
             "Fonts/PlusJakartaSans-SemiBold",
@@ -339,8 +346,9 @@ namespace LostHeritage.EditorTools
             // 10. Level 2 Textile Exhibition
             SwitchScreen(game, () => game.StartLevel(1));
             var lvl2 = gameGo.GetComponentInChildren<LevelScreen>(true);
-            PositionPlayerForShot(lvl2, 29.2f);
             game.ClueFound = true;
+            InvokePrivate(lvl2, "RefreshTracker");
+            PositionPlayerForShot(lvl2, 29.2f);
             lvl2.Say("Exhibit label: the Pua Kumbu is woven with the ikat tie-dye method. The case is open.", 10f);
             Snap(cam, rt, "10_level2_textile_room.png");
 
@@ -359,6 +367,7 @@ namespace LostHeritage.EditorTools
             if (darkness != null) darkness.color = new Color(0f, 0f, 0f, 0.14f);
             if (spotlight != null) spotlight.color = new Color(1f, 0.85f, 0.55f, 0.55f);
             game.ClueFound = true;
+            InvokePrivate(lvl3, "RefreshTracker");
             PositionPlayerForShot(lvl3, 29.2f);
             lvl3.Say("Click! The spotlight shines on the Terabai shield case.", 10f);
             Snap(cam, rt, "12_level3_shield_lit.png");
@@ -387,16 +396,7 @@ namespace LostHeritage.EditorTools
             // 15. Secret Exit Chamber (Both Emblems Lit & Stone Door Raised)
             SwitchScreen(game, () => game.ShowEnding());
             var ending = gameGo.GetComponentInChildren<EndingScreen>(true);
-            var puaE = GetField<Image>(ending, "puaEmblem");
-            var terE = GetField<Image>(ending, "terabaiEmblem");
-            var door = GetField<RectTransform>(ending, "door");
-            var cap = GetField<Text>(ending, "caption");
-            var btn = GetField<Button>(ending, "stepOutside");
-            if (puaE != null) puaE.color = Color.white;
-            if (terE != null) terE.color = Color.white;
-            if (door != null) door.anchoredPosition = new Vector2(0f, 540f);
-            if (cap != null) cap.text = "The passage is open. Fresh rainforest air drifts in.";
-            if (btn != null) btn.gameObject.SetActive(true);
+            if (ending != null) ending.ForceOpenState();
             Snap(cam, rt, "15_secret_exit_chamber.png");
 
             // 16-18. Outro Panels 1, 2, 3

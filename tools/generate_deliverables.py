@@ -408,13 +408,14 @@ def generate_updated_gdd():
 
     el.append(Paragraph("7. Game Characters, Visual Direction & Audio Design", ST["h1"]))
     el.append(Paragraph(
-        "Visual aesthetics faithfully replicate the warm Sarawak heritage museum night atmosphere established in the "
-        "AI Studio prototype (<i>#1A110B</i> dark belian wood, <i>#E2A23B</i> amber lamplight gold, <i>#F4E6C8</i> cream "
-        "parchment, <i>#7A1F1A</i> Pua Kumbu crimson, and <i>#3A2418</i> warm ink brown) paired with three SIL Open Font "
-        "License typefaces: <i>Fraunces</i> for storybook headings, <i>Plus Jakarta Sans</i> for accessible mobile body copy, "
-        "and <i>JetBrains Mono</i> for timers and trackers. All 36 visual assets exist as high-resolution sprites (including "
-        "the girl explorer's idle pose and smooth 6-frame articulated walk cycle matching the intro and outro cutscenes, "
-        "plus the Museum Guardian in dark-green uniform and woven crimson-gold Iban sash).",
+        "Visual aesthetics faithfully implement our Version 2 Sarawak heritage museum design system "
+        "(<i>#2B1911</i> Belian Wood, <i>#8C1D18</i> Pua Kumbu Red, <i>#D9A441</i> Lamplight Gold, <i>#F5EBD6</i> "
+        "Parchment Cream, <i>#1F4732</i> Rainforest Green, and <i>#C9342C</i> Urgency Red) paired with SIL Open Font "
+        "License typefaces: <i>Cinzel Bold</i> for museum display titles and headings, <i>Plus Jakarta Sans</i> for "
+        "accessible mobile body copy, and <i>JetBrains Mono</i> for tabular timers and counters. All 60 visual sprites "
+        "(including the Sarawak Heritage Museum night exterior, golden heritage crest, 23 custom single-colour UI icons, "
+        "the girl explorer's idle pose and 6-frame articulated walk cycle, and the Museum Guardian in dark-green uniform "
+        "with woven crimson-gold Iban sash) are packaged cleanly in Unity Resources.",
         ST["body"],
     ))
     el.append(Paragraph(
@@ -452,8 +453,8 @@ def generate_updated_gdd():
     el.append(Paragraph("9. Technical Architecture & Build Specifications", ST["h1"]))
     el.append(Paragraph(
         "The prototype adopts a disciplined <b>Single-Scene Code-Driven Architecture</b> (<i>SampleScene.unity</i> + "
-        "17 modular C# scripts in <i>namespace LostHeritage</i>) organized into five clean folders: <i>Core/</i> "
-        "(Game, Content, Sound, Art), <i>UI/</i> (UIKit, HoldButton), <i>Gameplay/</i> (Player), <i>Screens/</i> "
+        "18 modular C# scripts in <i>namespace LostHeritage</i>) organized into five clean folders: <i>Core/</i> "
+        "(Game, Content, Sound, Art), <i>UI/</i> (UIKit, ButtonInfo, HoldButton), <i>Gameplay/</i> (Player), <i>Screens/</i> "
         "(MenuScreen, StoryScreen, LevelScreen, EndingScreen, RewardScreen, CreditsScreen), and <i>Puzzles/</i> "
         "(PuzzleBase, JournalPuzzle, SlidePuzzle, MatchPuzzle). Bootstrapping via <i>[RuntimeInitializeOnLoadMethod]</i> "
         "eliminates fragile Inspector reference breaks and Git merge conflicts across our 5-person team while keeping "
@@ -507,15 +508,15 @@ def generate_updated_gdd():
         ST["body"],
     ))
 
-    el.append(Paragraph("Appendix C: Complete Raw Asset Inventory Summary (53 Runtime Assets)", ST["h1"]))
+    el.append(Paragraph("Appendix C: Complete Raw Asset Inventory Summary (78 Runtime Assets + 4 App Icons)", ST["h1"]))
     el.append(styled_table(
         ["Category", "Count", "Asset Files Packaged in Unity Resources & raw_files.zip", "Source / Licence"],
         [
             ["Backgrounds", "11", "intro_1..3, outro_1..3, bg_menu, bg_exit (1920×1080); bg_entrance, bg_textile, bg_shield (3840×1080)", "Custom / AI-assisted edited by Team Silver Arrow"],
             ["Characters", "8", "player_idle, player_walk_1..6 (6-frame cycle), guardian (256×384 transparent RGBA)", "Original Team Silver Arrow 2D art"],
-            ["Objects & Puzzles", "9", "clue_map, clue_label, clue_switch, journal, case_pua, case_terabai, terabai, pua_motif (660×660), terabai_card", "Custom / AI-assisted & Python-composed"],
-            ["UI & App Icons", "12", "logo_wide, emblem_pua, emblem_terabai, passage_door, medal_gold/silver/bronze, reward_banner + 4 app icons", "Custom / AI-assisted edited by Team Silver Arrow"],
-            ["Fonts", "4", "Fraunces-SemiBold, PlusJakartaSans-Regular/SemiBold, JetBrainsMono-Medium", "SIL Open Font License 1.1 (licences included)"],
+            ["Objects & Puzzles", "9", "clue_map, clue_label, clue_switch, journal, case_pua, case_terabai, terabai, pua_motif (660×660), terabai_card (768×768)", "Custom / AI-assisted & Python-composed"],
+            ["UI & App Icons", "36", "crest, logo_wide, emblem_pua, emblem_terabai, passage_door, medal_gold/silver/bronze, reward_banner, 23 UI icons + 4 app icons", "Custom / Python-composed by Team Silver Arrow"],
+            ["Fonts", "5", "Cinzel-Bold, Fraunces-SemiBold, PlusJakartaSans-Regular/SemiBold, JetBrainsMono-Medium", "SIL Open Font License 1.1 (licences included)"],
             ["Audio (.ogg)", "13", "5 seamless Borneo Sape BGM loops (menu, level_1..3, ending) + 8 Foley SFX (tap, page, slide, success, wrong, door, tick, reward)", "Original procedural DSP synthesis by Team Silver Arrow"],
         ],
         [2.5 * cm, 1.6 * cm, 7.7 * cm, 4.6 * cm],

@@ -68,6 +68,13 @@ namespace LostHeritage
             return Resources.Load<Texture2D>(path);
         }
 
+        /// <summary>White UI icon from Resources/Art/UI/Icons (tinted by the Image colour), or null when missing.</summary>
+        public static Sprite Icon(string iconName)
+        {
+            if (string.IsNullOrEmpty(iconName)) return null;
+            return Load("Art/UI/Icons/" + iconName);
+        }
+
         public static Font GetFont(string fileName)
         {
             Font f;
@@ -189,6 +196,65 @@ namespace LostHeritage
                 t.SetPixels32(px);
                 t.Apply();
                 return Sprite.Create(t, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+            });
+        }
+
+        /// <summary>
+        /// Rounded rectangle with a dashed border, for empty answer slots. Use it with Image.Type.Tiled so the
+        /// dashes repeat along the edges instead of stretching.
+        /// </summary>
+        public static Sprite Dashed(Color fill, Color border, int radius, int borderWidth, int dash = 8, int gapLength = 6)
+        {
+            string key = "dash" + ColorUtility.ToHtmlStringRGBA(fill) + ColorUtility.ToHtmlStringRGBA(border) + radius + "_" + borderWidth + "_" + dash + "_" + gapLength;
+            return Cache(key, () =>
+            {
+                int b = radius + 2;
+                int seg = dash + gapLength;
+                int size = b * 2 + seg;
+                var tex = NewTexture(size, size);
+                var px = new Color32[size * size];
+                float half = size * 0.5f;
+                for (int y = 0; y < size; y++)
+                {
+                    for (int x = 0; x < size; x++)
+                    {
+                        float d = RoundedRectDistance(x + 0.5f - half, y + 0.5f - half, half, half, radius);
+                        bool midX = x >= b && x < b + seg;
+                        bool midY = y >= b && y < b + seg;
+                        float on = 1f;
+                        if (midX && !midY) on = (x - b) < dash ? 1f : 0f;
+                        else if (midY && !midX) on = (y - b) < dash ? 1f : 0f;
+                        Color edge = Color.Lerp(fill, border, on);
+                        Color c = Color.Lerp(edge, fill, Mathf.Clamp01(-d - borderWidth + 0.5f));
+                        c.a *= Mathf.Clamp01(0.5f - d);
+                        px[y * size + x] = c;
+                    }
+                }
+                tex.SetPixels32(px);
+                tex.Apply();
+                return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0,
+                    SpriteMeshType.FullRect, new Vector4(b, b, b, b));
+            });
+        }
+
+        /// <summary>Solid colour on the left fading to see-through on the right (keeps menu text readable).</summary>
+        public static Sprite HFade(Color c)
+        {
+            return Cache("hfade" + ColorUtility.ToHtmlStringRGBA(c), () =>
+            {
+                var t = NewTexture(64, 2);
+                var px = new Color32[64 * 2];
+                for (int x = 0; x < 64; x++)
+                {
+                    Color k = c;
+                    float u = x / 63f;
+                    k.a = c.a * Mathf.Clamp01(1f - u * u * (3f - 2f * u));
+                    px[x] = k;
+                    px[64 + x] = k;
+                }
+                t.SetPixels32(px);
+                t.Apply();
+                return Sprite.Create(t, new Rect(0, 0, 64, 2), new Vector2(0.5f, 0.5f), 100f);
             });
         }
 

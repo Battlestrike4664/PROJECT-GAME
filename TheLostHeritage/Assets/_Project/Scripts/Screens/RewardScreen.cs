@@ -4,10 +4,12 @@ using UnityEngine.UI;
 namespace LostHeritage
 {
     /// <summary>
-    /// Final reward (after the outro): "Heritage Keeper" with a Gold, Silver or Bronze medal,
-    /// total score, play time, hints, best score ("New best score!"), the 3 level badges,
-    /// and the Heritage Collection (Pua Kumbu and Terabai cards). Buttons: Credits, Play Again, Main Menu.
-    /// Pictures: Art/UI/medal_gold, medal_silver, medal_bronze, reward_banner (all optional).
+    /// Final Reward screen matching design.pdf p. 7 ("Heritage Keeper"):
+    /// - Top Pua Kumbu Red banner ("FINAL REWARD / HERITAGE KEEPER")
+    /// - Dark Belian hero summary card: left Rank Medal + Rank label + Pua Red "New best score!" badge;
+    ///   right 4 metric boxes (Total Score, Best Score, Total Play Time, Total Hints) + 3 LEVEL BADGES EARNED chips.
+    /// - HERITAGE COLLECTION section with 2 side-by-side Parchment Cream artefact cards (Pua Kumbu & Terabai Shield).
+    /// - Bottom centered row: CREDITS, Gold PLAY AGAIN, MAIN MENU.
     /// </summary>
     public class RewardScreen : MonoBehaviour
     {
@@ -20,95 +22,133 @@ namespace LostHeritage
 
             var canvas = UIKit.NewCanvas(transform, "Reward Canvas", 10);
             var bgSprite = Art.Load("Art/Backgrounds/outro_3");
-            var bg = UIKit.NewImage(canvas, "Background", bgSprite != null ? bgSprite : Art.Backdrop(Art.Hex("3b2a1c"), UIKit.BG), Color.white);
+            var bg = UIKit.NewImage(canvas, "Background", bgSprite != null ? bgSprite : Art.Backdrop(Art.Hex("23160F"), UIKit.BG), Color.white);
             UIKit.Stretch(bg.rectTransform);
             if (bgSprite != null) UIKit.Cover(bg, bgSprite);
-            var shade = UIKit.NewImage(canvas, "Shade", null, new Color(0.07f, 0.04f, 0.02f, 0.66f));
+            var shade = UIKit.NewImage(canvas, "Shade", null, new Color(0.06f, 0.035f, 0.02f, 0.85f));
             UIKit.Stretch(shade.rectTransform);
 
-            // title
-            var banner = Art.Load("Art/UI/reward_banner");
-            if (banner != null)
-            {
-                var b = UIKit.NewImage(canvas, "Banner", banner, Color.white);
-                b.preserveAspect = false;
-                UIKit.Place(b.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -22f), new Vector2(980f, 142f));
-            }
-            var title = UIKit.NewText(canvas, "Title", "Heritage Keeper", UIKit.FontTitle, 60, UIKit.GoldLight, TextAnchor.MiddleCenter);
-            UIKit.Place(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -42f), new Vector2(1200f, 92f));
-            UIKit.AddShadow(title);
-            var sub = UIKit.NewText(canvas, "Subtitle", "You recognised the forgotten heritage and found the way out.", UIKit.FontBody, 29, UIKit.Cream, TextAnchor.MiddleCenter);
-            UIKit.Place(sub.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -168f), new Vector2(1500f, 48f));
+            // Centered layout container (1280px wide)
+            var container = UIKit.Node(canvas, "Reward Container");
+            UIKit.Place(container, UIKit.Center, UIKit.Center, Vector2.zero, new Vector2(1280f, 956f));
 
-            // medal and rank (left)
+            // 1. Pua Kumbu Red Header Banner
+            var banner = UIKit.Panel(container, "Header Banner", UIKit.PuaRed, UIKit.GoldEdge, 14, 2, false);
+            UIKit.Place(banner.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, 0f), new Vector2(1280f, 122f));
+
+            var sub = UIKit.NewText(banner.transform, "Sub", "FINAL REWARD", UIKit.FontBold, 18, UIKit.GoldLight, TextAnchor.MiddleCenter);
+            UIKit.Place(sub.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -16f), new Vector2(800f, 28f));
+
+            var title = UIKit.NewText(banner.transform, "Title", "HERITAGE KEEPER", UIKit.FontTitle, 50, UIKit.Cream, TextAnchor.MiddleCenter);
+            UIKit.Place(title.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 16f), new Vector2(1000f, 62f));
+
+            // 2. Dark Belian Stats & Badges Hero Card
+            var hero = UIKit.Panel(container, "Hero Card", UIKit.WoodPanel, UIKit.GoldEdge, 14, 2, false);
+            UIKit.Place(hero.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -142f), new Vector2(1280f, 344f));
+
+            // Left column: Rank Medal + Rank Title + New best score pill
             var medalSprite = Art.Load("Art/UI/medal_" + rank.ToLower());
-            var medal = UIKit.NewImage(canvas, "Medal", medalSprite != null ? medalSprite : Art.StandInMedal(rank), Color.white);
+            var medal = UIKit.NewImage(hero.transform, "Medal", medalSprite != null ? medalSprite : Art.StandInMedal(rank), Color.white);
             medal.preserveAspect = true;
-            UIKit.Place(medal.rectTransform, UIKit.Center, UIKit.Center, new Vector2(-640f, 40f), new Vector2(320f, 380f));
-            var rankText = UIKit.NewText(canvas, "Rank", rank + " Rank", UIKit.FontTitle, 46, UIKit.Cream, TextAnchor.MiddleCenter);
-            UIKit.Place(rankText.rectTransform, UIKit.Center, UIKit.Center, new Vector2(-640f, -200f), new Vector2(500f, 70f));
-            UIKit.AddShadow(rankText);
+            UIKit.Place(medal.rectTransform, new Vector2(0f, 1f), new Vector2(0.5f, 1f), new Vector2(146f, -24f), new Vector2(184f, 198f));
 
-            // stats (right, top row)
-            string[] labels = { "Total score", "Play time", "Hints used", "Best score" };
-            string[] values = { g.Score.ToString(), LevelScreen.FormatTime(g.TotalTime), g.TotalHints.ToString(), g.BestScore.ToString() };
-            for (int i = 0; i < 4; i++)
-            {
-                var box = UIKit.Panel(canvas, labels[i], UIKit.PillFill, UIKit.Edge, 14, 2, false);
-                UIKit.Place(box.rectTransform, UIKit.Center, UIKit.Center, new Vector2(-180f + i * 310f, 200f), new Vector2(290f, 150f));
-                var value = UIKit.NewText(box.transform, "Value", values[i], UIKit.FontTitle, 50, UIKit.GoldLight, TextAnchor.MiddleCenter);
-                UIKit.Anchors(value.rectTransform, new Vector2(0f, 0.4f), Vector2.one, Vector2.zero, new Vector2(0f, -8f));
-                var label = UIKit.NewText(box.transform, "Label", labels[i], UIKit.FontBody, 24, UIKit.Soft, TextAnchor.MiddleCenter);
-                UIKit.Anchors(label.rectTransform, Vector2.zero, new Vector2(1f, 0.4f), new Vector2(0f, 10f), Vector2.zero);
-            }
+            var rankText = UIKit.NewText(hero.transform, "Rank", rank.ToUpperInvariant() + " RANK", UIKit.FontTitle, 27, UIKit.Gold, TextAnchor.MiddleCenter);
+            UIKit.Place(rankText.rectTransform, new Vector2(0f, 0f), new Vector2(0.5f, 0f), new Vector2(146f, 72f), new Vector2(260f, 38f));
+
             if (newBest)
             {
-                var best = UIKit.NewText(canvas, "New Best", "New best score!", UIKit.FontBold, 30, UIKit.Gold, TextAnchor.MiddleCenter);
-                UIKit.Place(best.rectTransform, UIKit.Center, UIKit.Center, new Vector2(750f, 100f), new Vector2(400f, 44f));
-                UIKit.AddShadow(best);
+                var bestPill = UIKit.Panel(hero.transform, "New Best Pill", UIKit.PuaRed, UIKit.GoldEdge, 10, 1, false);
+                UIKit.Place(bestPill.rectTransform, new Vector2(0f, 0f), new Vector2(0.5f, 0f), new Vector2(146f, 22f), new Vector2(214f, 40f));
+                var bestLbl = UIKit.IconLabel(bestPill.transform, "New Best", "New best score!", UIKit.FontBold, 18, UIKit.Cream, "trophy", 38f);
+                UIKit.Anchor((RectTransform)bestLbl.transform, UIKit.Center, UIKit.Center, Vector2.zero);
             }
 
-            // badges (right, middle row)
-            var badgeTitle = UIKit.NewText(canvas, "Badges Title", "Badges", UIKit.FontBold, 28, UIKit.Cream);
-            UIKit.Place(badgeTitle.rectTransform, UIKit.Center, new Vector2(0f, 0.5f), new Vector2(-325f, 95f), new Vector2(400f, 40f));
+            // Right top: 4 stat boxes (Total Score, Best Score, Total Play Time, Total Hints)
+            string[] statLabels = { "Total Score", "Best Score", "Total Play Time", "Total Hints" };
+            string[] statValues = { g.Score.ToString(), g.BestScore.ToString(), LevelScreen.FormatTime(g.TotalTime), g.TotalHints.ToString() };
+            float rightX = 286f;
+            float statW = 228f;
+            float statGap = 18f;
+            for (int i = 0; i < 4; i++)
+            {
+                var box = UIKit.Panel(hero.transform, statLabels[i], UIKit.WoodDeep, Art.WithAlpha(UIKit.GoldEdge, 0.42f), 12, 2, false);
+                UIKit.Place(box.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(rightX + i * (statW + statGap), -26f), new Vector2(statW, 122f));
+
+                var lbl = UIKit.NewText(box.transform, "Label", statLabels[i], UIKit.FontBody, 18, UIKit.Soft, TextAnchor.MiddleCenter);
+                UIKit.Anchors(lbl.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(8f, -44f), new Vector2(-8f, -14f));
+
+                var val = UIKit.NewText(box.transform, "Value", statValues[i], UIKit.FontTitle, 38, i < 2 ? UIKit.GoldLight : UIKit.Cream, TextAnchor.MiddleCenter);
+                UIKit.Anchors(val.rectTransform, Vector2.zero, new Vector2(1f, 0.64f), new Vector2(8f, 12f), new Vector2(-8f, -4f));
+            }
+
+            // Right bottom: LEVEL BADGES EARNED
+            var badgeHdr = UIKit.NewText(hero.transform, "Badges Header", "LEVEL BADGES EARNED", UIKit.FontBold, 17, UIKit.Gold);
+            UIKit.Place(badgeHdr.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(rightX, -172f), new Vector2(420f, 26f));
+
+            float chipW = 310f;
+            float chipGap = 18f;
             for (int i = 0; i < 3; i++)
             {
-                string badge = g.Badges != null && i < g.Badges.Length ? g.Badges[i] : "";
-                bool gold = !string.IsNullOrEmpty(badge) && badge.StartsWith("Gold");
-                var chip = UIKit.Panel(canvas, "Badge " + (i + 1), Art.Hex("2e2112"), gold ? UIKit.Gold : Art.Hex("c9cdd3"), 12, 3, false);
-                UIKit.Place(chip.rectTransform, UIKit.Center, UIKit.Center, new Vector2(-115f + i * 400f, 40f), new Vector2(380f, 70f));
-                var t = UIKit.NewText(chip.transform, "Text", string.IsNullOrEmpty(badge) ? "Not earned" : badge, UIKit.FontBold, 24, UIKit.Cream, TextAnchor.MiddleCenter);
-                UIKit.Stretch(t.rectTransform, 12f, 0f, 12f, 0f);
+                string rawBadge = g.Badges != null && i < g.Badges.Length ? g.Badges[i] : "";
+                bool gold = string.IsNullOrEmpty(rawBadge) || rawBadge.StartsWith("Gold");
+                string badgeName = Content.Levels[i].badge.ToUpperInvariant();
+                string tierText = string.IsNullOrEmpty(rawBadge) ? "Badge Earned" : (gold ? "Gold Badge" : "Silver Badge");
+
+                var chip = UIKit.Panel(hero.transform, "Badge " + (i + 1), UIKit.WoodDeep, Art.WithAlpha(gold ? UIKit.Gold : Art.Hex("B8C0CC"), 0.72f), 12, 2, false);
+                UIKit.Place(chip.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(rightX + i * (chipW + chipGap), -208f), new Vector2(chipW, 108f));
+
+                var circle = UIKit.Panel(chip.transform, "Circle", gold ? UIKit.Gold : Art.Hex("B8C0CC"), gold ? UIKit.GoldLight : Art.Hex("E2E7EE"), 26, 2, false);
+                UIKit.Place(circle.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(18f, 0f), new Vector2(52f, 52f));
+                var mIcon = UIKit.NewIcon(circle.transform, "medal", UIKit.Ink, 28f);
+                if (mIcon != null) UIKit.Anchor(mIcon.rectTransform, UIKit.Center, UIKit.Center, Vector2.zero);
+
+                var bName = UIKit.NewText(chip.transform, "Name", badgeName, UIKit.FontTitle, 19, UIKit.Cream);
+                UIKit.Place(bName.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(84f, -20f), new Vector2(214f, 34f));
+
+                var bTier = UIKit.NewText(chip.transform, "Tier", tierText, UIKit.FontBody, 18, gold ? UIKit.Gold : UIKit.Soft);
+                UIKit.Place(bTier.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(84f, 20f), new Vector2(214f, 28f));
             }
 
-            // Heritage Collection (right, bottom row)
-            var collectionTitle = UIKit.NewText(canvas, "Collection Title", "Heritage Collection", UIKit.FontBold, 28, UIKit.Cream);
-            UIKit.Place(collectionTitle.rectTransform, UIKit.Center, new Vector2(0f, 0.5f), new Vector2(-325f, -45f), new Vector2(500f, 40f));
+            // 3. HERITAGE COLLECTION section (2 Parchment Cream cards)
+            var colHdr = UIKit.NewText(container, "Collection Header", "HERITAGE COLLECTION", UIKit.FontBold, 19, UIKit.Gold);
+            UIKit.Place(colHdr.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(4f, -514f), new Vector2(500f, 30f));
+
             var terabaiPicture = Art.Load("Art/Puzzles/terabai_card");
             if (terabaiPicture == null) terabaiPicture = Art.StandInTerabai();
-            CollectionCard(canvas, Content.Levels[1], Art.MotifSprite(), -15f);
-            CollectionCard(canvas, Content.Levels[2], terabaiPicture, 585f);
+            CollectionCard(container, "ARTEFACT 1 / 2", Content.Levels[1], Art.MotifSprite(), 0f);
+            CollectionCard(container, "ARTEFACT 2 / 2", Content.Levels[2], terabaiPicture, 654f);
 
-            // buttons
-            var credits = UIKit.NewButton(canvas, "Credits", UIKit.Style.Secondary, Game.I.ShowCredits, 28, 300f, 84f);
-            UIKit.Anchor((RectTransform)credits.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-380f, 40f));
-            var again = UIKit.NewButton(canvas, "Play Again", UIKit.Style.Primary, Game.I.ShowIntro, 28, 320f, 84f);
-            UIKit.Anchor((RectTransform)again.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 40f));
-            var menu = UIKit.NewButton(canvas, "Main Menu", UIKit.Style.Secondary, Game.I.ShowMenu, 28, 300f, 84f);
-            UIKit.Anchor((RectTransform)menu.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(380f, 40f));
+            // 4. Bottom button bar: CREDITS | PLAY AGAIN (Gold) | MAIN MENU
+            var credits = UIKit.NewButton(container, "CREDITS", UIKit.Style.Secondary, Game.I.ShowCredits, 23, 224f, 68f, 224f, "book");
+            UIKit.Anchor((RectTransform)credits.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-264f, 6f));
+
+            var again = UIKit.NewButton(container, "PLAY AGAIN", UIKit.Style.Primary, Game.I.ShowIntro, 24, 260f, 68f, 260f, "refresh");
+            UIKit.Anchor((RectTransform)again.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 6f));
+
+            var menu = UIKit.NewButton(container, "MAIN MENU", UIKit.Style.Secondary, Game.I.ShowMenu, 23, 232f, 68f, 232f, "home");
+            UIKit.Anchor((RectTransform)menu.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(268f, 6f));
         }
 
-        void CollectionCard(Transform canvas, Content.Level level, Sprite picture, float x)
+        void CollectionCard(Transform parent, string tag, Content.Level level, Sprite picture, float leftX)
         {
-            var card = UIKit.Panel(canvas, level.artefact + " Card", UIKit.Parchment, UIKit.ParchmentEdge, 14, 3, false);
-            UIKit.Place(card.rectTransform, UIKit.Center, UIKit.Center, new Vector2(x, -200f), new Vector2(580f, 230f));
-            var img = UIKit.NewImage(card.transform, "Picture", picture, Color.white);
+            var card = UIKit.Panel(parent, level.artefact + " Card", UIKit.Paper, UIKit.ParchmentEdge, 14, 3, false);
+            UIKit.Place(card.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(leftX, -554f), new Vector2(626f, 282f));
+
+            var thumbFrame = UIKit.Panel(card.transform, "Thumb Frame", UIKit.WoodDeep, UIKit.GoldEdge, 10, 2, false);
+            UIKit.Place(thumbFrame.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(22f, 0f), new Vector2(214f, 214f));
+            var img = UIKit.NewImage(thumbFrame.transform, "Picture", picture, Color.white);
             img.preserveAspect = true;
-            UIKit.Place(img.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(18f, 0f), new Vector2(180f, 190f));
-            var nameText = UIKit.NewText(card.transform, "Name", level.artefact, UIKit.FontTitle, 32, UIKit.Brown);
-            UIKit.Anchors(nameText.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(214f, -64f), new Vector2(-18f, -14f));
-            var fact = UIKit.NewText(card.transform, "Fact", level.fact, UIKit.FontBody, 21, UIKit.Brown, TextAnchor.UpperLeft);
-            UIKit.Anchors(fact.rectTransform, Vector2.zero, Vector2.one, new Vector2(214f, 14f), new Vector2(-18f, -70f));
+            UIKit.Stretch(img.rectTransform, 6f, 6f, 6f, 6f);
+
+            var tagT = UIKit.NewText(card.transform, "Tag", tag, UIKit.FontBold, 16, UIKit.PuaRed);
+            UIKit.Place(tagT.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(256f, -22f), new Vector2(344f, 24f));
+
+            var nameText = UIKit.NewText(card.transform, "Name", level.factTitle.ToUpperInvariant(), UIKit.FontTitle, 25, UIKit.Ink);
+            UIKit.Place(nameText.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(256f, -48f), new Vector2(346f, 36f));
+
+            var fact = UIKit.NewText(card.transform, "Fact", level.fact, UIKit.FontBody, 19, UIKit.Ink, TextAnchor.UpperLeft);
+            fact.lineSpacing = 1.20f;
+            UIKit.Anchors(fact.rectTransform, Vector2.zero, Vector2.one, new Vector2(256f, 18f), new Vector2(-22f, -92f));
         }
     }
 }

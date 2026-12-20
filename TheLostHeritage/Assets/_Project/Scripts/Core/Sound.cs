@@ -15,6 +15,7 @@ namespace LostHeritage
 
         public float MusicVolume { get; private set; }
         public float SfxVolume { get; private set; }
+        public bool Muted { get; private set; }
 
         AudioSource musicSource;
         AudioSource sfxSource;
@@ -34,6 +35,23 @@ namespace LostHeritage
             SfxVolume = PlayerPrefs.GetFloat("lh_sfx_volume", 1f);
             musicSource.volume = MusicVolume;
             sfxSource.volume = SfxVolume;
+            Muted = PlayerPrefs.GetInt("lh_muted", 0) == 1;
+            ApplyMute();
+        }
+
+        /// <summary>Mute toggle (menu and HUD speaker button). Saved with PlayerPrefs.</summary>
+        public void ToggleMute()
+        {
+            Muted = !Muted;
+            PlayerPrefs.SetInt("lh_muted", Muted ? 1 : 0);
+            PlayerPrefs.Save();
+            ApplyMute();
+        }
+
+        void ApplyMute()
+        {
+            musicSource.mute = Muted;
+            sfxSource.mute = Muted;
         }
 
         AudioClip Load(string path)

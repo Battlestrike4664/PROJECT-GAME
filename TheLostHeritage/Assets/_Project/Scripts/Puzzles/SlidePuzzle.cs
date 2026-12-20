@@ -5,22 +5,30 @@ using UnityEngine.UI;
 namespace LostHeritage
 {
     /// <summary>
-    /// Level 2 puzzle: 3 x 3 slide puzzle of the woven Pua Kumbu pattern.
-    /// The picture is Resources/Art/Puzzles/pua_motif (square). It is cut into tiles automatically;
-    /// without it a stand-in woven pattern is drawn. The shuffle uses legal moves, so it is always solvable.
+    /// Level 2 puzzle matching design.pdf p. 5 ("Restore the Pua Kumbu"):
+    /// Left 3x3 tactile dark Belian wooden frame with 8 woven Pua Kumbu tiles + 1 dark blank space;
+    /// Right column with Status card (Time Remaining + live gold progress bar, Moves counter,
+    /// live Show / Hide Numbers toggle) and Weave Guide card (pua_motif reference thumbnail).
     /// </summary>
     public class SlidePuzzle : PuzzleBase
     {
-        readonly int[] board = new int[9];      // board[cell] = tile number 1..8, 0 = the gap
+        readonly int[] board = new int[9];      // board[cell] = tile number 1..8, 0 = empty space
         readonly Image[] cells = new Image[9];
+        readonly GameObject[] numBadges = new GameObject[9];
         readonly Text[] numbers = new Text[9];
         Sprite[] tiles;
         int gap;
+        int moves;
+        bool showNumbers = Content.SlideShowNumbers;
 
-        protected override string Title
-        {
-            get { return "Rebuild the Pua Kumbu"; }
-        }
+        Text timeRemainingText, movesText, toggleNumbersText, placedText;
+        Image timerBarFill;
+        RectTransform timerBarTrack;
+
+        protected override string Title { get { return "Restore the Pua Kumbu"; } }
+        protected override string IconName { get { return "grid"; } }
+        protected override Vector2 WindowSize { get { return new Vector2(1420f, 800f); } }
+        protected override bool ShowHeaderProgress { get { return false; } }
 
         protected override void BuildPuzzle()
         {
@@ -34,35 +42,113 @@ namespace LostHeritage
                 tiles[v - 1] = Sprite.Create(tex, new Rect(col * w, (2 - row) * h, w, h), UIKit.Center, 100f);
             }
 
-            var hint = UIKit.NewText(content, "Instruction", "Tap a tile next to the gap to slide it. Rebuild the woven pattern.", UIKit.FontBody, 28, UIKit.Brown);
-            UIKit.Place(hint.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), Vector2.zero, new Vector2(1400f, 50f));
+            // Left: dark Belian wooden 3x3 frame (622 x 622)
+            var frame = UIKit.Panel(content, "Board Frame", UIKit.Wood, UIKit.GoldEdge, 14, 3, false);
+            UIKit.Place(frame.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(72f, 0f), new Vector2(624f, 624f));
 
-            var frame = UIKit.Panel(content, "Board", UIKit.Brown, UIKit.ParchmentEdge, 14, 3, false);
-            UIKit.Place(frame.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(80f, -30f), new Vector2(640f, 640f));
             for (int i = 0; i < 9; i++)
             {
                 int cell = i;
                 var img = UIKit.NewImage(frame.transform, "Cell " + (i + 1), null, Color.white, false, true);
-                UIKit.Place(img.rectTransform, UIKit.Center, UIKit.Center, new Vector2(-208f + (i % 3) * 208f, 208f - (i / 3) * 208f), new Vector2(200f, 200f));
+                UIKit.Place(img.rectTransform, UIKit.Center, UIKit.Center, new Vector2(-202f + (i % 3) * 202f, 202f - (i / 3) * 202f), new Vector2(194f, 194f));
                 var button = img.gameObject.AddComponent<Button>();
                 button.targetGraphic = img;
                 UIKit.Tint(button);
                 button.onClick.AddListener(() => Tap(cell));
                 cells[i] = img;
-                var n = UIKit.NewText(img.transform, "Number", "", UIKit.FontBold, 26, UIKit.Cream, TextAnchor.UpperLeft);
-                UIKit.Stretch(n.rectTransform, 12f, 8f, 8f, 6f);
-                UIKit.AddShadow(n);
+
+                // Small dark corner badge for optional tile number (1..8)
+                var badge = UIKit.Panel(img.transform, "Num Badge", UIKit.WoodGlass, Art.WithAlpha(UIKit.GoldEdge, 0.65f), 6, 1, false);
+                UIKit.Place(badge.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(8f, -8f), new Vector2(36f, 36f));
+                var n = UIKit.NewText(badge.transform, "Number", "", UIKit.FontMono, 20, UIKit.Cream, TextAnchor.MiddleCenter);
+                UIKit.Stretch(n.rectTransform);
+                numBadges[i] = badge.gameObject;
                 numbers[i] = n;
             }
 
-            var label = UIKit.NewText(content, "Target Label", "Target pattern", UIKit.FontBold, 28, UIKit.Brown, TextAnchor.MiddleCenter);
-            UIKit.Place(label.rectTransform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-110f, 230f), new Vector2(380f, 50f));
-            var target = UIKit.NewImage(content, "Target Pattern", Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), UIKit.Center, 100f), Color.white);
-            UIKit.Place(target.rectTransform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-110f, -40f), new Vector2(380f, 380f));
+            // Right column (x = 746, width = 544)
+            float rightX = 746f;
+            float rightW = 544f;
 
+            // Card 1: Time Remaining + progress bar + Moves + Hide/Show Numbers toggle
+            var statusCard = UIKit.Panel(content, "Status Card", UIKit.Paper, UIKit.CreamEdge, 14, 2, false);
+            UIKit.Place(statusCard.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(rightX, 150f), new Vector2(rightW, 200f));
+
+            var timeLbl = UIKit.NewText(statusCard.transform, "Time Label", "Time Remaining", UIKit.FontBold, 22, UIKit.Ink);
+            UIKit.Place(timeLbl.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(26f, -24f), new Vector2(300f, 34f));
+
+            timeRemainingText = UIKit.NewText(statusCard.transform, "Time Value", TotalSeconds + "s", UIKit.FontMono, 23, UIKit.Ink, TextAnchor.MiddleRight);
+            UIKit.Place(timeRemainingText.rectTransform, Vector2.one, Vector2.one, new Vector2(-26f, -24f), new Vector2(140f, 34f));
+
+            var barBg = UIKit.Panel(statusCard.transform, "Timer Bar Track", UIKit.HeaderCream, UIKit.CreamEdge, 8, 1, false);
+            timerBarTrack = barBg.rectTransform;
+            UIKit.Anchors(timerBarTrack, new Vector2(0f, 1f), Vector2.one, new Vector2(26f, -92f), new Vector2(-26f, -72f));
+
+            timerBarFill = UIKit.NewImage(barBg.transform, "Timer Bar Fill", Art.Rounded(UIKit.Gold, UIKit.Gold, 8, 0), Color.white, true, false);
+            UIKit.Anchors(timerBarFill.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+
+            var statusDiv = UIKit.Line(statusCard.transform, Art.WithAlpha(UIKit.CreamEdge, 0.75f));
+            UIKit.Anchors(statusDiv.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(26f, 74f), new Vector2(-26f, 76f));
+
+            movesText = UIKit.NewText(statusCard.transform, "Moves", "Moves: 0", UIKit.FontBold, 22, UIKit.InkSoft);
+            UIKit.Place(movesText.rectTransform, Vector2.zero, Vector2.zero, new Vector2(26f, 22f), new Vector2(240f, 36f));
+
+            var toggleBtn = UIKit.Node(statusCard.transform, "Toggle Numbers");
+            UIKit.Place(toggleBtn, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-26f, 18f), new Vector2(220f, 44f));
+            var toggleHit = toggleBtn.gameObject.AddComponent<Image>();
+            toggleHit.color = new Color(0f, 0f, 0f, 0f);
+            var toggleButton = toggleBtn.gameObject.AddComponent<Button>();
+            toggleButton.targetGraphic = toggleHit;
+            toggleButton.onClick.AddListener(ToggleNumbers);
+            toggleNumbersText = UIKit.NewText(toggleBtn, "Toggle Label", showNumbers ? "Hide Numbers" : "Show Numbers", UIKit.FontBold, 22, UIKit.PuaRed, TextAnchor.MiddleRight);
+            UIKit.Stretch(toggleNumbersText.rectTransform);
+
+            // Card 2: Weave Guide thumbnail + concise instructions
+            var guideCard = UIKit.Panel(content, "Weave Guide Card", UIKit.Paper, UIKit.CreamEdge, 14, 2, false);
+            UIKit.Place(guideCard.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(rightX, -94f), new Vector2(rightW, 226f));
+
+            var thumbFrame = UIKit.Panel(guideCard.transform, "Guide Thumb Frame", UIKit.Wood, UIKit.GoldEdge, 10, 2, false);
+            UIKit.Place(thumbFrame.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(22f, 0f), new Vector2(174f, 174f));
+            var target = UIKit.NewImage(thumbFrame.transform, "Target Pattern", Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), UIKit.Center, 100f), Color.white);
+            UIKit.Stretch(target.rectTransform, 6f, 6f, 6f, 6f);
+
+            var guideTitle = UIKit.NewText(guideCard.transform, "Guide Title", "Weave Guide", UIKit.FontBold, 25, UIKit.Ink);
+            UIKit.Place(guideTitle.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(218f, -34f), new Vector2(300f, 36f));
+
+            var guideDesc = UIKit.NewText(guideCard.transform, "Guide Desc", "Slide tiles next to the blank corner to rebuild the Pua Kumbu motif.", UIKit.FontBody, 22, UIKit.InkSoft, TextAnchor.UpperLeft);
+            guideDesc.lineSpacing = 1.26f;
+            UIKit.Anchors(guideDesc.rectTransform, Vector2.zero, Vector2.one, new Vector2(218f, 24f), new Vector2(-24f, -80f));
+
+            // Subtle progress pill below Weave Guide
+            var progPill = UIKit.Panel(content, "Progress Pill", UIKit.HeaderCream, UIKit.CreamEdge, 10, 2, false);
+            UIKit.Place(progPill.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(rightX, -258f), new Vector2(rightW, 60f));
+            placedText = UIKit.NewText(progPill.transform, "Placed", "Tiles in correct position: 0 / 8", UIKit.FontBold, 21, UIKit.Ink, TextAnchor.MiddleCenter);
+            UIKit.Stretch(placedText.rectTransform, 16f, 4f, 16f, 4f);
+
+            moves = 0;
             Shuffle();
             Redraw();
-            SetProgress(CorrectCount(), 8);
+        }
+
+        void ToggleNumbers()
+        {
+            if (Sound.I != null) Sound.I.Play("tap");
+            showNumbers = !showNumbers;
+            toggleNumbersText.text = showNumbers ? "Hide Numbers" : "Show Numbers";
+            Redraw();
+        }
+
+        protected override void OnTick()
+        {
+            if (timeRemainingText == null || timerBarFill == null) return;
+            int s = Mathf.Max(0, Mathf.CeilToInt(TimeLeft));
+            timeRemainingText.text = s + "s";
+            bool urgent = s <= 10;
+            timeRemainingText.color = urgent ? UIKit.Urgency : UIKit.Ink;
+
+            float frac = Mathf.Clamp01(TimeLeft / Mathf.Max(1f, TotalSeconds));
+            timerBarFill.rectTransform.anchorMax = new Vector2(frac, 1f);
+            timerBarFill.color = urgent ? UIKit.Urgency : Color.white;
         }
 
         void Shuffle()
@@ -95,9 +181,10 @@ namespace LostHeritage
             board[gap] = board[cell];
             board[cell] = 0;
             gap = cell;
+            moves++;
+            if (movesText != null) movesText.text = "Moves: " + moves;
             Sound.I.Play("slide");
             Redraw();
-            SetProgress(CorrectCount(), 8);
             if (IsSolved()) Solve();
         }
 
@@ -122,9 +209,13 @@ namespace LostHeritage
             {
                 int v = board[i];
                 cells[i].sprite = v == 0 ? null : tiles[v - 1];
-                cells[i].color = v == 0 ? new Color(0.1f, 0.06f, 0.04f, 0.55f) : Color.white;
-                numbers[i].text = (v == 0 || !Content.SlideShowNumbers) ? "" : v.ToString();
+                cells[i].color = v == 0 ? Art.Hex("160D08") : Color.white;
+                bool showBadge = v != 0 && showNumbers;
+                numBadges[i].SetActive(showBadge);
+                if (showBadge) numbers[i].text = v.ToString();
             }
+            if (placedText != null)
+                placedText.text = "Tiles in correct position: <color=#8C1D18>" + CorrectCount() + " / 8</color>";
         }
     }
 }
