@@ -116,6 +116,7 @@ namespace LostHeritage
 
         public void ShowIntro()
         {
+            Sound.I.Music("menu");     // Play Again comes here from the ending music
             Open<StoryScreen>().Build(Content.Intro, "Enter Entrance Hall", NewGame, ShowMenu, false);
         }
 

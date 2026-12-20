@@ -92,14 +92,15 @@ def build_infographic():
     d.text((578, 286), "Purpose: Raise secondary students' awareness of authentic Sarawak indigenous heritage through interactive exploration & timed puzzles.", font=f_body, fill=rgb("#E3D4BF"))
 
     # SDG 4.7 & Course Badges (top right of header)
-    d.rounded_rectangle([W - 760, 122, W - 130, 210], radius=16, fill=rgb("#7A1F1A"), outline=rgb("#F6D58A"), width=3)
-    d.text((W - 730, 138), "UN SDG 4 · QUALITY EDUCATION", font=f_bold, fill=rgb("#F6D58A"))
-    d.text((W - 730, 174), "Target 4.7: Cultural Heritage & Global Citizenship", font=f_small, fill=rgb("#F4EADB"))
+    bx = W - 830  # wide enough for the package id line
+    d.rounded_rectangle([bx, 122, W - 130, 210], radius=16, fill=rgb("#7A1F1A"), outline=rgb("#F6D58A"), width=3)
+    d.text((bx + 30, 138), "UN SDG 4 · QUALITY EDUCATION", font=f_bold, fill=rgb("#F6D58A"))
+    d.text((bx + 30, 174), "Target 4.7: Cultural Heritage & Global Citizenship", font=f_small, fill=rgb("#F4EADB"))
 
-    d.rounded_rectangle([W - 760, 232, W - 130, 358], radius=16, fill=rgb("#332215"), outline=rgb("#8C6A3E"), width=3)
-    d.text((W - 730, 248), "TMT3123 GAME DESIGN & DEVELOPMENT", font=f_mono, fill=rgb("#E2A23B"))
-    d.text((W - 730, 286), "Team Silver Arrow  ·  FCSIT, UNIMAS", font=f_bold, fill=rgb("#F4EADB"))
-    d.text((W - 730, 322), "Sem 1 2026/2027  ·  com.silverarrow.lostheritage", font=f_mono_sm, fill=rgb("#E3D4BF"))
+    d.rounded_rectangle([bx, 232, W - 130, 358], radius=16, fill=rgb("#332215"), outline=rgb("#8C6A3E"), width=3)
+    d.text((bx + 30, 248), "TMT3123 GAME DESIGN & DEVELOPMENT", font=f_mono, fill=rgb("#E2A23B"))
+    d.text((bx + 30, 286), "Team Silver Arrow  ·  FCSIT, UNIMAS", font=f_bold, fill=rgb("#F4EADB"))
+    d.text((bx + 30, 322), "Sem 1 2026/2027  ·  com.silverarrow.lostheritage", font=f_mono_sm, fill=rgb("#E3D4BF"))
 
     # ================= ROW 1: STORY & CORE GAMEPLAY LOOP =================
     # Left panel: Story & Characters
@@ -142,7 +143,7 @@ def build_infographic():
         ("01", "Explore Room", "Hold ← → touch buttons\n(or A / D keys) along\n3840×1080 museum"),
         ("02", "Examine Clue", "Golden proximity glow\nunlocks clue & opens\ndisplay case"),
         ("03", "Timed Puzzle", "Solve unique cultural\nchallenge before the\n60s / 90s timer ends"),
-        ("04", "Learn & Score", "Earn 500 + 5/s + 200\nbonus, Gold/Silver badge\n& Did You Know? card"),
+        ("04", "Learn & Score", "Earn 500 + 5/s + 200\nbonus, level badge &\nDid You Know? card"),
         ("05", "Awaken Exit", "Register both artefacts\n(2/2) to light emblems\n& open stone door"),
         ("06", "Final Rank", "Watch 3-panel sunrise\noutro & claim Gold /\nSilver / Bronze rank"),
     ]
@@ -340,7 +341,7 @@ def build_infographic():
         d.text((cx0 + 22, my0 + 16), tag, font=f_mono_sm, fill=rgb("#F6D58A"))
         d.text((cx0 + mw - 210, my0 + 16), matric, font=f_mono_sm, fill=rgb("#F4EADB"))
 
-        cy = draw_wrapped(d, cx0 + 22, my0 + 74, name, f_card_t, rgb("#2A1A0E"), mw - 44, line_gap=4)
+        cy = draw_wrapped(d, cx0 + 22, my0 + 74, name, f_card_t, rgb("#2A1A0E"), mw - 44, line_gap=16)
         d.rounded_rectangle([cx0 + 22, cy + 8, cx0 + mw - 22, cy + 54], radius=10, fill=rgb("#E6D2AC"), outline=rgb("#B08A55"), width=2)
         d.text((cx0 + 34, cy + 16), role, font=f_bold, fill=rgb(accent))
         cy += 74

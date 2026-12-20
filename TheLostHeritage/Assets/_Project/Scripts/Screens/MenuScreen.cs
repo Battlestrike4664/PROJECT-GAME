@@ -49,17 +49,17 @@ namespace LostHeritage
             {
                 var crestImg = UIKit.NewImage(canvas, "Heritage Crest", crest, Color.white);
                 crestImg.preserveAspect = true;
-                UIKit.Place(crestImg.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(left, -(178f + top)), new Vector2(240f, 106f));
+                UIKit.Place(crestImg.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(left, -(158f + top)), new Vector2(240f, 106f));
             }
 
             var title = UIKit.NewText(canvas, "Title", "THE LOST\nHERITAGE", UIKit.FontTitle, 96, UIKit.Cream, TextAnchor.UpperLeft);
             title.lineSpacing = 0.95f;
-            UIKit.Place(title.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(left - 2f, -(306f + top)), new Vector2(820f, 224f));
+            UIKit.Place(title.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(left - 2f, -(278f + top)), new Vector2(820f, 256f));
             UIKit.AddShadow(title, 0.85f);
 
             var tag = UIKit.NewText(canvas, "Subtitle", Content.MenuTagline, UIKit.FontBody, 27, UIKit.Soft, TextAnchor.UpperLeft);
             tag.lineSpacing = 1.32f;
-            UIKit.Place(tag.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(left, -(544f + top)), new Vector2(670f, 134f));
+            UIKit.Place(tag.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(left, -(552f + top)), new Vector2(670f, 134f));
             UIKit.AddShadow(tag, 0.72f);
 
             // Primary CTA row: START (Gold) + CONTINUE (Dark bordered)
@@ -177,7 +177,7 @@ namespace LostHeritage
 
             // Intro card
             var introCard = UIKit.Panel(w.Body, "Objective Card", UIKit.Paper, UIKit.ParchmentEdge, 12, 2, false);
-            UIKit.Anchors(introCard.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(0f, -104f), Vector2.zero);
+            UIKit.Anchors(introCard.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(0f, -126f), Vector2.zero);
             var introText = UIKit.NewText(introCard.transform, "Objective",
                 "<b>Objective:</b> Trapped inside the Sarawak Heritage Museum after closing time, restore the torn Museum Journal and register two authentic Iban artefacts — the Pua Kumbu textile and the Terabai shield — to awaken the Secret Exit.",
                 UIKit.FontBody, 23, UIKit.Ink, TextAnchor.MiddleLeft);
@@ -185,7 +185,7 @@ namespace LostHeritage
             UIKit.Stretch(introText.rectTransform, 24f, 12f, 24f, 12f);
 
             // 4 concise numbered steps
-            float y = -124f;
+            float y = -140f;
             for (int i = 0; i < Content.HowToPlaySteps.Length; i++)
             {
                 var card = UIKit.Panel(w.Body, "Step " + (i + 1), UIKit.Paper, UIKit.CreamEdge, 12, 2, false);
