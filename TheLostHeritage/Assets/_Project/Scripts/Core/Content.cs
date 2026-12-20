@@ -8,8 +8,6 @@ namespace LostHeritage
     /// </summary>
     public static class Content
     {
-        public const string GameTitle = "The Lost Heritage";
-        public const string Tagline = "Explore · Learn · Restore the Past";
         public const string MenuTagline =
             "Trapped inside the Sarawak Heritage Museum after dark, recognise the Pua Kumbu textile and Terabai shield to awaken the Secret Exit.";
         public const string ControlsBar =
@@ -182,17 +180,6 @@ namespace LostHeritage
         // Level 3 puzzle: exactly 3 questions and 3 answers (answer i belongs to question i).
         public static readonly string[] TerabaiQuestions = { "Shape", "Carving", "Material" };
         public static readonly string[] TerabaiAnswers = { "Long with pointed ends", "Spirit motifs", "Solid wood" };
-
-        public const string HowToPlay =
-            "<b>Story & Objective</b>\n" +
-            "Trapped inside a Sarawak heritage museum archive after closing time, restore the torn Museum Journal and register two authentic Iban artefacts — the Pua Kumbu textile and the Terabai shield — to unlock the Secret Exit.\n\n" +
-            "<b>Controls, Rules & Bonuses</b>\n" +
-            "1. Hold the arrow buttons to walk (keyboard: A / D or Left / Right arrows).\n" +
-            "2. When an exhibit or guide glows gold, tap Interact (keyboard: E or Space).\n" +
-            "3. Examine the room clue first, then inspect the glowing display to start its timed puzzle.\n" +
-            "4. Score = 500 base + 5 per second left + 200 clean-run bonus (no mistakes).\n" +
-            "5. Walk to the Museum Guardian for a hint, or finish with 0 hints for a Gold badge.\n" +
-            "6. Open Journal to read Did You Know? cards (0/2 → 1/2 → 2/2). Use Pause > Save Game anytime.";
 
         public const string HelpGeneral =
             "<b>Why is the exit locked?</b>\nRegister both Sarawak artefacts (2/2) in your Museum Journal.\n\n" +

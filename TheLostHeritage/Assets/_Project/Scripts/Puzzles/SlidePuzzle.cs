@@ -23,7 +23,6 @@ namespace LostHeritage
 
         Text timeRemainingText, movesText, toggleNumbersText, placedText;
         Image timerBarFill;
-        RectTransform timerBarTrack;
 
         protected override string Title { get { return "Restore the Pua Kumbu"; } }
         protected override string IconName { get { return "grid"; } }
@@ -81,8 +80,7 @@ namespace LostHeritage
             UIKit.Place(timeRemainingText.rectTransform, Vector2.one, Vector2.one, new Vector2(-26f, -24f), new Vector2(140f, 34f));
 
             var barBg = UIKit.Panel(statusCard.transform, "Timer Bar Track", UIKit.HeaderCream, UIKit.CreamEdge, 8, 1, false);
-            timerBarTrack = barBg.rectTransform;
-            UIKit.Anchors(timerBarTrack, new Vector2(0f, 1f), Vector2.one, new Vector2(26f, -92f), new Vector2(-26f, -72f));
+            UIKit.Anchors(barBg.rectTransform, new Vector2(0f, 1f), Vector2.one, new Vector2(26f, -92f), new Vector2(-26f, -72f));
 
             timerBarFill = UIKit.NewImage(barBg.transform, "Timer Bar Fill", Art.Rounded(UIKit.Gold, UIKit.Gold, 8, 0), Color.white, true, false);
             UIKit.Anchors(timerBarFill.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);

@@ -83,7 +83,7 @@ def build_infographic():
 
     # ================= HEADER BANNER =================
     d.rounded_rectangle([96, 92, W - 96, 392], radius=24, fill=rgb("#271910", 242), outline=rgb("#C99742"), width=4)
-    paste_fit(canvas, os.path.join(ART, "UI", "logo_wide.png"), (120, 102, 540, 382), pad=6)
+    paste_fit(canvas, os.path.join(ART, "UI", "crest.png"), (126, 118, 526, 366), pad=8)
     d = ImageDraw.Draw(canvas)
 
     d.text((575, 126), "THE LOST HERITAGE", font=f_hero, fill=rgb("#F6D58A"))
@@ -261,11 +261,11 @@ def build_infographic():
 
     members = [
         (
-            "MEMBER 1 · TEAM LEAD",
-            "Anastasia Jyntang Mau",
-            "Matric: 103315",
-            "Team Coordination, GDD & QA",
-            "#7A1F1A",
+            "M1 · TEAM LEAD",
+            "Dayangku Siti Nurfatihah binti Awang Bungkong",
+            "Matric: 103835",
+            "Team Lead, Documentation & QA",
+            "#8C1D18",
             [
                 "• Project timeline & Agile milestone tracking",
                 "• Updated GDD (Times New Roman 12pt, 1.5)",
@@ -274,10 +274,10 @@ def build_infographic():
             ],
         ),
         (
-            "MEMBER 2 · NARRATIVE",
-            "Muhammad Afiqhaziq bin Mohd Taufiq",
-            "Matric: 105145",
-            "Story, Heritage Research & Levels",
+            "M2 · NARRATIVE",
+            "Anastasia Jyntang Mau",
+            "Matric: 103315",
+            "Narrative, Research & Level Design",
             "#6B4423",
             [
                 "• Scripted Content.cs text, intro & outro panels",
@@ -287,11 +287,11 @@ def build_infographic():
             ],
         ),
         (
-            "MEMBER 3 · PROGRAMMER",
-            "Siti Nur Amira binti Zulkiply",
-            "Matric: 107599",
-            "Gameplay, Puzzles & Android Build",
-            "#2B4C38",
+            "M3 · GAMEPLAY",
+            "Rosaliny Lisa anak Roza",
+            "Matric: 106166",
+            "Gameplay & Puzzle Programming",
+            "#1F4732",
             [
                 "• Core state & save loop (Game.cs, PlayerPrefs)",
                 "• Explorer movement & proximity (Player.cs)",
@@ -300,26 +300,26 @@ def build_infographic():
             ],
         ),
         (
-            "MEMBER 4 · UI & SYSTEMS",
-            "Rosaliny Lisa anak Roza",
-            "Matric: 106166",
-            "UI Architecture, UX & Art Direction",
+            "M4 · UI & SYSTEMS",
+            "Siti Nur Amira binti Zulkiply",
+            "Matric: 107599",
+            "UI & Systems Programming",
             "#3B526B",
             [
-                "• AI Studio visual system ported to UIKit.cs",
-                "• Safe-area landscape HUD & responsive Expand",
+                "• Version 2 UI kit (UIKit.cs, ButtonInfo.cs)",
+                "• Safe-area 4-corner HUD & responsive Expand",
                 "• Menu, Help, Pause, Journal, Reward & Credits",
-                "• Audio controller & volume prefs (Sound.cs)",
+                "• Audio sliders & mute persistence (Sound.cs)",
             ],
         ),
         (
-            "MEMBER 5 · ART & AUDIO",
-            "Dayangku Siti Nurfatihah binti Awang Bungkong",
-            "Matric: 103835",
-            "2D Art, Audio, Accessibility & Pack",
+            "M5 · ART & AUDIO",
+            "Muhammad Afiqhaziq bin Mohd Taufiq",
+            "Matric: 105145",
+            "Art, Audio & Accessibility",
             "#6E3B4B",
             [
-                "• 36 storybook backgrounds, props & emblems",
+                "• 58 museum sprites, crest & 23 UI icons",
                 "• Explorer 6-frame walk cycle & Guardian art",
                 "• 5 Borneo Sape .ogg BGM loops & 8 Foley SFX",
                 "• Accessibility review, Infographic & raw_files.zip",

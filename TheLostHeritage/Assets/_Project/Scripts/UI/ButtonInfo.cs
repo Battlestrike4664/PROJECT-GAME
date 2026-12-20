@@ -17,7 +17,6 @@ namespace LostHeritage
         public float FixedWidth;
         public bool IconAfter;
         public bool Square;
-        public int Radius = 10;
 
         public void Init(Text label, Image icon, int fontSize, float minWidth, float height, float fixedWidth, bool iconAfter)
         {

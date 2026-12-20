@@ -15,10 +15,8 @@ namespace LostHeritage.EditorTools
     public static class ProjectAutomation
     {
         const string ScenePath = "Assets/Scenes/SampleScene.unity";
-        const string DeliverablesRoot = @"f:\PROJECT GAME\Deliverables";
         const string ScreenshotDir = @"f:\PROJECT GAME\Deliverables\Screenshots";
         const string ApkOutputPath = @"f:\PROJECT GAME\Deliverables\03_Android_APK\TheLostHeritage_SilverArrow.apk";
-        const string LocalApkCopyPath = @"f:\PROJECT GAME\TheLostHeritage\Builds\LostHeritage_v2_Final.apk";
 
         static readonly string[] ExpectedArtPaths =
         {
@@ -33,8 +31,8 @@ namespace LostHeritage.EditorTools
             "Art/Objects/clue_map", "Art/Objects/clue_label", "Art/Objects/clue_switch",
             "Art/Objects/journal", "Art/Objects/case_pua", "Art/Objects/case_terabai", "Art/Objects/terabai",
             "Art/Puzzles/pua_motif", "Art/Puzzles/terabai_card",
-            "Art/UI/logo_wide", "Art/UI/crest", "Art/UI/emblem_pua", "Art/UI/emblem_terabai", "Art/UI/passage_door",
-            "Art/UI/medal_gold", "Art/UI/medal_silver", "Art/UI/medal_bronze", "Art/UI/reward_banner",
+            "Art/UI/crest", "Art/UI/emblem_pua", "Art/UI/emblem_terabai", "Art/UI/passage_door",
+            "Art/UI/medal_gold", "Art/UI/medal_silver", "Art/UI/medal_bronze",
             "Art/UI/Icons/arrow_left", "Art/UI/Icons/arrow_right", "Art/UI/Icons/book", "Art/UI/Icons/bulb",
             "Art/UI/Icons/check", "Art/UI/Icons/clock", "Art/UI/Icons/close", "Art/UI/Icons/gear",
             "Art/UI/Icons/grid", "Art/UI/Icons/hand", "Art/UI/Icons/help", "Art/UI/Icons/home",
@@ -46,7 +44,6 @@ namespace LostHeritage.EditorTools
         static readonly string[] ExpectedFonts =
         {
             "Fonts/Cinzel-Bold",
-            "Fonts/Fraunces-SemiBold",
             "Fonts/PlusJakartaSans-Regular",
             "Fonts/PlusJakartaSans-SemiBold",
             "Fonts/JetBrainsMono-Medium"
@@ -440,7 +437,6 @@ namespace LostHeritage.EditorTools
             ConfigurePlayerSettings();
 
             Directory.CreateDirectory(Path.GetDirectoryName(ApkOutputPath));
-            Directory.CreateDirectory(Path.GetDirectoryName(LocalApkCopyPath));
 
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
             {
@@ -467,8 +463,6 @@ namespace LostHeritage.EditorTools
                 throw new Exception("Android APK build failed with result: " + report.summary.result);
             }
 
-            File.Copy(ApkOutputPath, LocalApkCopyPath, true);
-            Debug.Log("[ProjectAutomation] Copied APK to " + LocalApkCopyPath);
             Debug.Log("[ProjectAutomation] === BuildAndroidApk COMPLETE ===");
         }
 

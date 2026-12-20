@@ -34,17 +34,9 @@ namespace LostHeritage
         public static readonly Color Edge = Art.Hex("8A6A3E");
         public static readonly Color CreamEdge = Art.Hex("D9C39A");
         public static readonly Color ParchmentEdge = Art.Hex("C9A15A");
-
-        // names kept from the starter scripts
-        public static readonly Color PillFill = WoodGlass;
-        public static readonly Color Parchment = Cream;
-        public static readonly Color Brown = Ink;
-        public static readonly Color Red = Urgency;
-        public static readonly Color PaperFill = Paper;
-        public static readonly Color PaperEdge = CreamEdge;
         public static readonly Color SlotFill = Art.Hex("F6ECD8");
-        public static readonly Color SlotEdge = ParchmentEdge;
-        public static readonly Color DarkButton = new Color(0.12f, 0.07f, 0.05f, 0.82f);
+
+        static readonly Color DarkButton = new Color(0.12f, 0.07f, 0.05f, 0.82f);
 
         // ---------- fonts (files in Resources/Fonts) ----------
         public const string FontTitle = "Cinzel-Bold";
@@ -52,10 +44,10 @@ namespace LostHeritage
         public const string FontBold = "PlusJakartaSans-SemiBold";
         public const string FontMono = "JetBrainsMono-Medium";
 
-        public const float HeaderHeight = 84f;
+        const float HeaderHeight = 84f;
         public static readonly Vector2 Center = new Vector2(0.5f, 0.5f);
 
-        public enum Style { Primary, Secondary, Pill, Paper, Slot, Danger, Ghost, Close }
+        public enum Style { Primary, Secondary, Pill, Paper, Danger, Close }
 
         // ---------- layout ----------
 
@@ -203,23 +195,6 @@ namespace LostHeritage
             return t;
         }
 
-        /// <summary>Text placed in one call.</summary>
-        public static Text Label(Transform parent, string textName, string text, string font, int size, Color color, TextAnchor align,
-            Vector2 anchor, Vector2 pivot, Vector2 position, Vector2 boxSize)
-        {
-            var t = NewText(parent, textName, text, font, size, color, align);
-            Place(t.rectTransform, anchor, pivot, position, boxSize);
-            return t;
-        }
-
-        /// <summary>Text that fills a panel body, top-left aligned, dark brown on parchment.</summary>
-        public static Text BodyText(RectTransform body, int size = 26)
-        {
-            var t = NewText(body, "Text", "", FontBody, size, Ink, TextAnchor.UpperLeft);
-            Stretch(t.rectTransform);
-            return t;
-        }
-
         public static void AddShadow(Graphic g, float alpha = 0.8f)
         {
             var s = g.gameObject.AddComponent<Shadow>();
@@ -257,12 +232,8 @@ namespace LostHeritage
                     fill = WoodGlass; border = Edge; ink = Cream; font = FontBold; break;
                 case Style.Paper:
                     fill = Paper; border = CreamEdge; ink = Ink; font = FontBold; break;
-                case Style.Slot:
-                    fill = SlotFill; border = SlotEdge; ink = Ink; font = FontBody; break;
                 case Style.Danger:
                     fill = Art.Hex("A3271F"); border = Art.Hex("D9604F"); ink = Cream; font = FontTitle; break;
-                case Style.Ghost:
-                    fill = Paper; border = ParchmentEdge; ink = Ink; font = FontBold; break;
                 case Style.Close:
                     fill = Art.Hex("A3271F"); border = Art.Hex("7E1A15"); ink = Cream; font = FontBold; break;
                 default:
@@ -331,14 +302,6 @@ namespace LostHeritage
             info.Relayout();
         }
 
-        public static void SetButtonLabel(Button b, string label)
-        {
-            var info = b.GetComponent<ButtonInfo>();
-            if (info == null) return;
-            info.Label.text = label;
-            info.Relayout();
-        }
-
         /// <summary>Swaps a button's icon (for example speaker / speaker_off).</summary>
         public static void SetButtonIcon(Button b, string icon)
         {
@@ -388,9 +351,7 @@ namespace LostHeritage
         {
             public RectTransform Root, Panel, Header, Body;
             public Text Title;
-            public float TitleRight;
             public float Cursor;
-            public bool Dark;
         }
 
         /// <summary>
@@ -400,7 +361,6 @@ namespace LostHeritage
         public static Window NewWindow(Transform canvas, string windowName, string title, Vector2 size, string icon = null, bool dark = false, bool dim = true)
         {
             var w = new Window();
-            w.Dark = dark;
             w.Root = Node(canvas, windowName);
             Stretch(w.Root);
             if (dim)
@@ -435,7 +395,6 @@ namespace LostHeritage
             w.Title.horizontalOverflow = HorizontalWrapMode.Overflow;
             float tw = w.Title.preferredWidth;
             Place(w.Title.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(x, 0f), new Vector2(tw + 10f, 60f));
-            w.TitleRight = x + tw;
 
             w.Body = Node(panel.transform, "Body");
             Stretch(w.Body, 32f, 30f, 32f, HeaderHeight + 24f);
@@ -459,17 +418,6 @@ namespace LostHeritage
             Place(rt, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(w.Cursor, 0f), new Vector2(width, height));
             w.Cursor -= width + 10f;
             return rt;
-        }
-
-        /// <summary>Parchment window with a red Close button (kept for the starter API).</summary>
-        public static RectTransform Modal(Transform canvas, string modalName, string title, Vector2 size, System.Action onClose,
-            out RectTransform body, out Text titleText, string icon = null)
-        {
-            var w = NewWindow(canvas, modalName, title, size, icon);
-            if (onClose != null) HeaderButton(w, "close", Style.Close, onClose, 52f, "X");
-            body = w.Body;
-            titleText = w.Title;
-            return w.Root;
         }
 
         // ---------- slider ----------

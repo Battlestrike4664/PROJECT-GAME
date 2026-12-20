@@ -1,34 +1,39 @@
-FILE NAMES THE GAME LOOKS FOR (Assets/_Project/Resources/...)
+FILE NAMES THE GAME LOADS (Assets/_Project/Resources/...)
 Any picture type works (.png or .jpg). Pictures: Texture Type "Sprite (2D and UI)".
 
 Art/Backgrounds/
-  intro_1, intro_2, intro_3        1920x1080  intro panels (already added)
-  outro_1, outro_2, outro_3        1920x1080  outro panels (outro_3 is also the reward background)
-  bg_menu                          1920x1080  main menu
-  bg_entrance, bg_textile, bg_shield  3840x1080  the 3 rooms (floor in the bottom 11%)
-  bg_exit                          1920x1080  Secret Exit Chamber
+  intro_1, intro_2, intro_3             1920x1080  intro panels
+  outro_1, outro_2, outro_3             1920x1080  outro panels (outro_3 is also the reward backdrop)
+  bg_menu                               1920x1080  main menu (night Sarawak Heritage Museum)
+  bg_entrance, bg_textile, bg_shield    3840x1080  the 3 exhibition halls (floor in the bottom 11%)
+  bg_exit                               1920x1080  Secret Exit Chamber
 
 Art/Characters/   (facing right, transparent background)
-  player_idle                      about 256x384
-  player_walk_1 ... player_walk_6  same size as player_idle
-  guardian                         about 256x384 (facing left)
+  player_idle                           256x384
+  player_walk_1 ... player_walk_6       256x384 (6-frame walk cycle)
+  guardian                              256x384 (facing left)
 
 Art/Objects/      (transparent background)
   clue_map, clue_label, clue_switch, journal, case_pua, case_terabai, terabai
 
 Art/Puzzles/
-  pua_motif                        square, for example 660x660 (cut into 9 tiles automatically)
-  terabai_card                     about 700x900
+  pua_motif                             square (cut into 3x3 slide tiles automatically)
+  terabai_card                          768x768 dark museum-spotlight Terabai card
 
 Art/UI/
-  logo_wide (already added), emblem_pua, emblem_terabai, passage_door,
-  medal_gold, medal_silver, medal_bronze, reward_banner
+  crest, emblem_pua, emblem_terabai, passage_door,
+  medal_gold, medal_silver, medal_bronze
 
-Audio/Music/   (.ogg or .mp3, seamless loops)
+Art/UI/Icons/     (128x128 white tintable UI icons)
+  arrow_left, arrow_right, book, bulb, check, clock, close, gear, grid, hand,
+  help, home, lock, medal, pause, play, refresh, shield, socket, socket_lit,
+  speaker, speaker_off, trophy
+
+Audio/Music/      (.ogg, seamless Borneo Sape loops)
   menu, level_1, level_2, level_3, ending
 
-Audio/SFX/
+Audio/SFX/        (.ogg, museum Foley SFX)
   tap, page, slide, success, wrong, door, tick, reward
 
-Fonts/   (already added, SIL Open Font License)
-  Fraunces-SemiBold, PlusJakartaSans-Regular, PlusJakartaSans-SemiBold, JetBrainsMono-Medium
+Fonts/            (SIL Open Font License 1.1)
+  Cinzel-Bold, PlusJakartaSans-Regular, PlusJakartaSans-SemiBold, JetBrainsMono-Medium

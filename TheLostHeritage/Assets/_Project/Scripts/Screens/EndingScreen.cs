@@ -15,7 +15,7 @@ namespace LostHeritage
         static readonly Color Dim = new Color(0.32f, 0.30f, 0.28f, 1f);
 
         Image puaEmblem, terabaiEmblem;
-        Text puaStatus, terabaiStatus, passageBadgeText;
+        Text puaStatus, terabaiStatus;
         GameObject passageBadge;
         RectTransform door;
         Text caption;
@@ -67,7 +67,7 @@ namespace LostHeritage
             var openTag = UIKit.Panel(doorway, "Passage Open Pill", UIKit.WoodGlass, UIKit.GoldEdge, 8, 2, false);
             passageBadge = openTag.gameObject;
             UIKit.Place(openTag.rectTransform, UIKit.Center, UIKit.Center, new Vector2(0f, 4f), new Vector2(216f, 44f));
-            passageBadgeText = UIKit.NewText(openTag.transform, "Label", "PASSAGE OPEN", UIKit.FontTitle, 20, UIKit.GoldLight, TextAnchor.MiddleCenter);
+            var passageBadgeText = UIKit.NewText(openTag.transform, "Label", "PASSAGE OPEN", UIKit.FontTitle, 20, UIKit.GoldLight, TextAnchor.MiddleCenter);
             UIKit.Stretch(passageBadgeText.rectTransform);
             passageBadge.SetActive(false);
 

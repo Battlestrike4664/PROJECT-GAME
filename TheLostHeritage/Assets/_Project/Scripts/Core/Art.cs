@@ -131,7 +131,7 @@ namespace LostHeritage
 
         // ---------- generated basics ----------
 
-        public static Texture2D NewTexture(int w, int h)
+        static Texture2D NewTexture(int w, int h)
         {
             var t = new Texture2D(w, h, TextureFormat.RGBA32, false);
             t.wrapMode = TextureWrapMode.Clamp;

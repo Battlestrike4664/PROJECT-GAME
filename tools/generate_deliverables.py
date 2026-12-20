@@ -12,6 +12,8 @@ GDD strictly adheres to Times New Roman 12 pt with 1.5 line spacing (18 pt leadi
 """
 import csv
 import os
+import shutil
+import tempfile
 import zipfile
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
@@ -66,11 +68,11 @@ C_GRAY = colors.HexColor("#555555")
 C_BORDER = colors.HexColor("#B89B6A")
 
 MEMBERS = [
-    ("MUHAMMAD AFIQHAZIQ BIN MOHD TAUFIQ", "105145", "Member 2: Narrative, Heritage Research & Level Design"),
-    ("ANASTASIA JYNTANG MAU", "103315", "Member 1: Team Lead, Documentation & QA"),
-    ("DAYANGKU SITI NURFATIHAH BINTI AWANG BUNGKONG", "103835", "Member 5: Art, Audio & Accessibility"),
-    ("ROSALINY LISA ANAK ROZA", "106166", "Member 4: UI, Systems & Art Direction"),
-    ("SITI NUR AMIRA BINTI ZULKIPLY", "107599", "Member 3: Gameplay & Technical Programming"),
+    ("DAYANGKU SITI NURFATIHAH BINTI AWANG BUNGKONG", "103835", "M1: Team Lead, Documentation & QA"),
+    ("ANASTASIA JYNTANG MAU", "103315", "M2: Narrative, Heritage Research & Level Design"),
+    ("ROSALINY LISA ANAK ROZA", "106166", "M3: Gameplay Programmer"),
+    ("SITI NUR AMIRA BINTI ZULKIPLY", "107599", "M4: UI & Systems Programmer"),
+    ("MUHAMMAD AFIQHAZIQ BIN MOHD TAUFIQ", "105145", "M5: Art & Audio"),
 ]
 
 
@@ -126,8 +128,7 @@ def add_header_footer(header_text):
     return draw
 
 
-PDF_IMG_CACHE = os.path.join(ROOT, "tools", "_pdf_img_cache")
-os.makedirs(PDF_IMG_CACHE, exist_ok=True)
+PDF_IMG_CACHE = tempfile.mkdtemp(prefix="lost_heritage_pdf_")
 
 
 def img_flowable(path, max_w_cm=15.8, max_h_cm=9.0):
@@ -412,7 +413,7 @@ def generate_updated_gdd():
         "(<i>#2B1911</i> Belian Wood, <i>#8C1D18</i> Pua Kumbu Red, <i>#D9A441</i> Lamplight Gold, <i>#F5EBD6</i> "
         "Parchment Cream, <i>#1F4732</i> Rainforest Green, and <i>#C9342C</i> Urgency Red) paired with SIL Open Font "
         "License typefaces: <i>Cinzel Bold</i> for museum display titles and headings, <i>Plus Jakarta Sans</i> for "
-        "accessible mobile body copy, and <i>JetBrains Mono</i> for tabular timers and counters. All 60 visual sprites "
+        "accessible mobile body copy, and <i>JetBrains Mono</i> for tabular timers and counters. All 58 visual sprites "
         "(including the Sarawak Heritage Museum night exterior, golden heritage crest, 23 custom single-colour UI icons, "
         "the girl explorer's idle pose and 6-frame articulated walk cycle, and the Museum Guardian in dark-green uniform "
         "with woven crimson-gold Iban sash) are packaged cleanly in Unity Resources.",
@@ -508,15 +509,15 @@ def generate_updated_gdd():
         ST["body"],
     ))
 
-    el.append(Paragraph("Appendix C: Complete Raw Asset Inventory Summary (78 Runtime Assets + 4 App Icons)", ST["h1"]))
+    el.append(Paragraph("Appendix C: Complete Raw Asset Inventory Summary (75 Runtime Assets + App Icon)", ST["h1"]))
     el.append(styled_table(
         ["Category", "Count", "Asset Files Packaged in Unity Resources & raw_files.zip", "Source / Licence"],
         [
             ["Backgrounds", "11", "intro_1..3, outro_1..3, bg_menu, bg_exit (1920×1080); bg_entrance, bg_textile, bg_shield (3840×1080)", "Custom / AI-assisted edited by Team Silver Arrow"],
             ["Characters", "8", "player_idle, player_walk_1..6 (6-frame cycle), guardian (256×384 transparent RGBA)", "Original Team Silver Arrow 2D art"],
             ["Objects & Puzzles", "9", "clue_map, clue_label, clue_switch, journal, case_pua, case_terabai, terabai, pua_motif (660×660), terabai_card (768×768)", "Custom / AI-assisted & Python-composed"],
-            ["UI & App Icons", "36", "crest, logo_wide, emblem_pua, emblem_terabai, passage_door, medal_gold/silver/bronze, reward_banner, 23 UI icons + 4 app icons", "Custom / Python-composed by Team Silver Arrow"],
-            ["Fonts", "5", "Cinzel-Bold, Fraunces-SemiBold, PlusJakartaSans-Regular/SemiBold, JetBrainsMono-Medium", "SIL Open Font License 1.1 (licences included)"],
+            ["UI & App Icon", "31", "crest, emblem_pua, emblem_terabai, passage_door, medal_gold/silver/bronze, 23 UI icons + icon.png", "Custom / Python-composed by Team Silver Arrow"],
+            ["Fonts", "4", "Cinzel-Bold, PlusJakartaSans-Regular/SemiBold, JetBrainsMono-Medium", "SIL Open Font License 1.1 (licences included)"],
             ["Audio (.ogg)", "13", "5 seamless Borneo Sape BGM loops (menu, level_1..3, ending) + 8 Foley SFX (tap, page, slide, success, wrong, door, tick, reward)", "Original procedural DSP synthesis by Team Silver Arrow"],
         ],
         [2.5 * cm, 1.6 * cm, 7.7 * cm, 4.6 * cm],
@@ -576,7 +577,7 @@ def generate_apk_qa():
 | # | Test Scenario | Expected Outcome | Status |
 |---|---|---|---|
 | 1 | App icon & launch | Custom golden museum icon appears in Android launcher; app opens full-screen Landscape Left. | Verified in PlayerSettings & Build |
-| 2 | Main Menu & Audio | `logo_wide`, dusk museum backdrop, `Start`, `Continue` (greyed when no save), `Settings`, `How to Play`, `Credits`; `menu.ogg` loops smoothly. | Verified in Unity Screenshot `01_main_menu.png` |
+| 2 | Main Menu & Audio | `crest`, night museum backdrop, `START`, `CONTINUE` (faded when no save), `How to Play`, `Settings`, `Credits`, top-right mute; `menu.ogg` loops smoothly. | Verified in Unity Screenshot `01_main_menu.png` |
 | 3 | Settings & Volume | Music and SFX sliders step 0–100% cleanly and persist via `PlayerPrefs`; `Restart Game` clears save. | Verified in `02_settings_modal.png` |
 | 4 | Game Info & How to Play | Story objective, controls, timer/scoring formula, badges, and save instructions fit cleanly with zero overflow. | Verified in `03_how_to_play_modal.png` |
 | 5 | 3-Panel Intro Cutscene | `intro_1..3.jpg` display without stretching, `Back`/`Next` work, panel counter updates `1/3 → 3/3`, last button opens Level 1. | Verified in `04..06_intro_panel_*.png` |
@@ -609,7 +610,7 @@ def generate_raw_files_zip():
             return ("Google Fonts (Undercase Type / Tokotype / JetBrains)", "SIL Open Font License 1.1")
         if r.startswith("Resources/Audio/"):
             return ("Team Silver Arrow (Python DSP Sape & Foley synthesis)", "Original educational asset (CC-BY / Course use)")
-        if any(k in r for k in ["intro_1", "intro_2", "intro_3", "logo_wide", "Icons/"]):
+        if any(k in r for k in ["intro_1", "intro_2", "intro_3", "Icons/"]):
             return ("Team Silver Arrow (AI Studio & Starter Pack)", "Modified / Custom educational asset")
         if any(k in r for k in ["outro_", "bg_entrance", "bg_textile", "bg_shield", "pua_motif", "passage_door", "emblem_", "medal_"]):
             return ("Team Silver Arrow + Nano Banana AI (post-processed in Python/Pillow)", "AI-assisted & edited by team (logged in AI Acknowledgement)")
@@ -788,33 +789,33 @@ def generate_presentation_guide():
 
     member_guides = [
         (
-            "1. Anastasia Jyntang Mau (103315) — Team Lead, Documentation & QA",
+            "1. Dayangku Siti Nurfatihah binti Awang Bungkong (103835) — M1: Team Lead, Documentation & QA",
             "End-to-end game loop, GDD-to-prototype continuity, QA testing, UN SDG 4.7 alignment & submission quality.",
-            "Show how `Game.cs` manages the full 9-stage flow (`Menu → Intro → L1 → L2 → L3 → Secret Exit → Outro → Reward → Credits`), how `Save()`/`Continue()` persist via `PlayerPrefs`, and how our 12-point QA checklist caught real bugs (like the Speech Bubble rendering behind Puzzle Canvas in `LevelScreen.cs` and `How to Play` text wrapping in `MenuScreen.cs`).",
+            "Show how `Game.cs` manages the full 9-stage flow (`Menu → Intro → L1 → L2 → L3 → Secret Exit → Outro → Reward → Credits`), how `Save()`/`Continue()` persist via `PlayerPrefs`, and how our 12-point QA checklist caught real bugs (like the Speech Bubble rendering behind Puzzle Canvas in `LevelScreen.cs` and slider knob scaling in `UIKit.cs`).",
             "<b>Alternative Solutions (for 4/4):</b> (1) Instead of a linear 3-room progression (`Game.StartLevel`), we considered a central museum hub where players pick Textile or Shield wing in any order; we chose linear progression so difficulty scales cleanly (`60s order → 90s 3×3 slide → 60s classification`) within a 5–10 minute school demo. (2) Instead of `PlayerPrefs`, we considered JSON cloud saves via Firebase; we chose offline `PlayerPrefs` so secondary students in rural Sarawak schools with limited internet can still save and resume reliably.",
         ),
         (
-            "2. Muhammad Afiqhaziq bin Mohd Taufiq (105145) — Narrative, Heritage Research & Level Design",
+            "2. Anastasia Jyntang Mau (103315) — M2: Narrative, Heritage Research & Level Design",
             "All story text, Sarawak heritage accuracy (`Pua Kumbu` & `Terabai`), clues, hints, timer & score tuning in `Content.cs`.",
             "Demonstrate how `Content.cs` decouples all text, level data, timers (`60 / 90 / 60`), `GoldScore = 2400` / `SilverScore = 1800` thresholds, `JournalPages`, and `TerabaiQuestions`/`TerabaiAnswers` from game logic so cultural facts can be verified and edited in one file. Reference Jabu (1989), Alexander (2016), Kiyai (2025), and Sarawak Museum Department.",
             "<b>Alternative Solutions (for 4/4):</b> (1) Instead of a 3-answer no-decoy Terabai puzzle (`Content.TerabaiAnswers`), we originally tested 5–6 answers with decoys; playtesting showed decoys caused clutter on 6-inch phones, so 3 shuffled authentic traits (`Long with pointed ends`, `Spirit motifs`, `Solid wood`) keep touch targets large and reinforce factual recall. (2) Instead of a countdown timer that resets with a mistake penalty, we considered an untimed zen mode or 3-lives Game Over; our soft timer adds excitement without punishing curiosity.",
         ),
         (
-            "3. Siti Nur Amira binti Zulkiply (107599) — Gameplay & Technical Programming",
+            "3. Rosaliny Lisa anak Roza (106166) — M3: Gameplay Programmer",
             "Core Unity 6 architecture, `Game.cs`, `Player.cs`, `HoldButton.cs`, `PuzzleBase.cs`, `JournalPuzzle.cs`, `SlidePuzzle.cs`, `MatchPuzzle.cs`, and Android IL2CPP `.apk` build.",
             "Explain how `[RuntimeInitializeOnLoadMethod]` in `Game.cs` bootstraps the entire game cleanly from `SampleScene.unity`, how `Player.cs` clamps walking along `38.4` world units with a 6-frame cycle (`animTime * 10f`), how `SlidePuzzle.Shuffle()` applies 120 legal neighbor moves to mathematically guarantee 100% solvability (avoiding unsolvable odd-parity permutations!), and how IL2CPP ARM64+ARMv7 compiles the `.apk`.",
             "<b>Alternative Solutions (for 4/4):</b> (1) Instead of code-driven single-scene UI (`Game.Open<T>()`), we could have built 7 separate `.unity` scenes with Inspector prefabs; single-scene code construction eliminated YAML scene merge conflicts across 5 teammates and cut scene load stutter to 0 ms. (2) Instead of transform-based movement + distance checks (`Mathf.Abs(player.X - s.x) < 2.6f`), we could have used `Rigidbody2D` + `BoxCollider2D` triggers; direct distance checks avoid physics jitter and save mobile battery on a flat-floor 2D museum.",
         ),
         (
-            "4. Rosaliny Lisa anak Roza (106166) — UI, Systems & Art Direction",
-            "AI Studio visual parity, `UIKit.cs`, `MenuScreen.cs`, `StoryScreen.cs`, `LevelScreen.cs` HUD, `EndingScreen.cs`, `RewardScreen.cs`, `CreditsScreen.cs`, and `Sound.cs`.",
-            "Point directly to `UIKit.cs` (9-sliced procedural rounded panels, `ScreenMatchMode.Expand`, `SafeInsets()` for phone notches, `#1A110B`/`#E2A23B`/`#F4E6C8` AI Studio tokens), our dedicated `Speech Canvas` (Sorting Order 33 above Puzzle Canvas 30), `CreditsScreen`'s `ScrollRect` + `RectMask2D`, and `Sound.cs` independent `AudioSource` volume persistence.",
+            "4. Siti Nur Amira binti Zulkiply (107599) — M4: UI & Systems Programmer",
+            "Version 2 visual design parity, `UIKit.cs`, `ButtonInfo.cs`, `MenuScreen.cs`, `StoryScreen.cs`, `LevelScreen.cs` HUD, `EndingScreen.cs`, `RewardScreen.cs`, `CreditsScreen.cs`, and `Sound.cs`.",
+            "Point directly to `UIKit.cs` (9-sliced procedural rounded & dashed panels, `ScreenMatchMode.Expand`, `SafeInsets()` for phone notches, `#2B1911`/`#8C1D18`/`#D9A441`/`#F5EBD6` tokens), our dedicated `Speech Canvas` (Sorting Order 33 above Puzzle Canvas 30), `CreditsScreen`'s `ScrollRect` + `RectMask2D`, and `Sound.cs` live sliders & mute toggle.",
             "<b>Alternative Solutions (for 4/4):</b> (1) Instead of Unity uGUI (`UnityEngine.UI.Text`) with `Expand` CanvasScaler, we evaluated UI Toolkit (UXML/USS) or TextMeshPro; legacy uGUI with bundled SIL OFL TTF fonts avoids extra TMP font-atlas asset bloat and guarantees identical behavior across Unity 2022.3 LTS and Unity 6 LTS. (2) Instead of `MatchWidthOrHeight = 1f`, switching to `ScreenMatchMode.Expand` prevented horizontal clipping of `RewardScreen` cards on 16:10 tablets while preserving full-bleed 20:9 phone layouts.",
         ),
         (
-            "5. Dayangku Siti Nurfatihah binti Awang Bungkong (103835) — Art, Audio & Accessibility",
-            "All 36 visual assets, 6-frame explorer animation, 13 `.ogg` Borneo Sape BGM & Foley SFX, accessibility standards, `raw_files.zip` & Team Infographic.",
-            "Walk through `Art.Load()` automatic sprite loading with `Resources/FILE_NAMES.txt`, how `bg_entrance`/`bg_textile`/`bg_shield` (`3840×1080`) keep the floor in the bottom 11% (`y = 960px`), how `bg_exit.jpg` aligns circular sockets to `EndingScreen`'s `±560px` emblem offsets, why Music clips use `Streaming` while SFX use `DecompressOnLoad`, and our colour+text+motion dual feedback for accessibility.",
+            "5. Muhammad Afiqhaziq bin Mohd Taufiq (105145) — M5: Art & Audio",
+            "All 58 visual sprites, golden crest, 23 UI icons, 6-frame explorer animation, 13 `.ogg` Borneo Sape BGM & Foley SFX, accessibility standards, `raw_files.zip` & Team Infographic.",
+            "Walk through `Art.Load()` automatic sprite loading with `Resources/FILE_NAMES.txt`, how `bg_entrance`/`bg_textile`/`bg_shield` (`3840×1080`) keep the floor in the bottom 11% (`y = 960px`), how `terabai_card.png` showcases the shield under a dark spotlight, why Music clips use `Streaming` while SFX use `DecompressOnLoad`, and our colour+text+motion dual feedback for accessibility.",
             "<b>Alternative Solutions (for 4/4):</b> (1) Instead of individual PNG sprites loaded from `Resources/`, we considered Unity Sprite Atlases + Addressables; `Resources/` with strict `FILE_NAMES.txt` naming kept asset swapping effortless for all 5 students while staying well under mobile RAM budgets (~30 MB). (2) Instead of `.wav` audio, we encoded all 13 tracks as Ogg Vorbis (`.ogg`), reducing APK audio footprint by ~85% while keeping seamless cross-faded Sape loops.",
         ),
     ]
@@ -845,11 +846,14 @@ def generate_presentation_guide():
 
 
 if __name__ == "__main__":
-    generate_cover_page_pdf()
-    generate_updated_gdd()
-    generate_apk_qa()
-    generate_raw_files_zip()
-    generate_demo_script()
-    generate_ai_acknowledgement()
-    generate_presentation_guide()
+    try:
+        generate_cover_page_pdf()
+        generate_updated_gdd()
+        generate_apk_qa()
+        generate_raw_files_zip()
+        generate_demo_script()
+        generate_ai_acknowledgement()
+        generate_presentation_guide()
+    finally:
+        shutil.rmtree(PDF_IMG_CACHE, ignore_errors=True)
     print("ALL DELIVERABLE PACKAGES GENERATED SUCCESSFULLY!")

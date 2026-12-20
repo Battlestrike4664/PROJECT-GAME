@@ -4,7 +4,7 @@
 **Platform:** Android Mobile (Landscape Full-Screen) · **Engine:** Unity 6.0 LTS (`6000.0.84f1`) & C#  
 **UN SDG Alignment:** UN SDG 4 (Quality Education) — Target 4.7 (Sarawak Cultural Heritage)
 
-> **Note:** This repository contains the **source code only** (Unity C# scripts, minimal Unity text scene/project config, Antigravity IDE settings, and Python asset/deliverable build scripts). Binary art, audio, fonts, `.apk` builds, and PDF deliverables are excluded via `.gitignore`.
+> **Note:** This repository contains the **latest source code only** (Unity C# scripts, minimal Unity text scene/project config, Antigravity IDE settings, and active Python tooling). Binary art, audio, fonts, `.apk` builds, caches, and PDF deliverables are excluded via `.gitignore`.
 
 ## Code Architecture (`TheLostHeritage/Assets/_Project/Scripts/`)
 
@@ -12,28 +12,27 @@ The entire game bootstraps cleanly from a single scene (`SampleScene.unity`) via
 
 | Folder | Scripts | Responsibility |
 |---|---|---|
-| `Core/` | `Game.cs`, `Content.cs`, `Sound.cs`, `Art.cs` | Screen state flow, scoring, `PlayerPrefs` save/continue, all story/level text & settings, audio manager, resource loading & fallback stand-ins |
-| `UI/` | `UIKit.cs`, `HoldButton.cs` | AI Studio visual design tokens (`#1A110B`, `#E2A23B`, `#F4E6C8`), responsive `Expand` `CanvasScaler`, `Screen.safeArea` insets, modal & touch-hold controls |
+| `Core/` | `Game.cs`, `Content.cs`, `Sound.cs`, `Art.cs` | Screen state flow, scoring, `PlayerPrefs` save/continue, story/level text & settings, audio + mute controller, resource loading & stand-in fallbacks |
+| `UI/` | `UIKit.cs`, `ButtonInfo.cs`, `HoldButton.cs` | Version 2 Sarawak museum palette (`#2B1911` Belian Wood, `#8C1D18` Pua Kumbu Red, `#D9A441` Lamplight Gold, `#F5EBD6` Parchment Cream, `#1F4732` Rainforest Green, `#C9342C` Urgency Red), Cinzel Bold + Plus Jakarta Sans + JetBrains Mono typography, responsive `Expand` `CanvasScaler`, `Screen.safeArea` insets, sliders, windows & touch-hold controls |
 | `Gameplay/` | `Player.cs` | Side-scrolling movement clamped to `38.4 × 10.8` world units with 6-frame walk animation |
-| `Screens/` | `MenuScreen.cs`, `StoryScreen.cs`, `LevelScreen.cs`, `EndingScreen.cs`, `RewardScreen.cs`, `CreditsScreen.cs` | Main Menu, 3-panel Intro/Outro, 3 museum rooms + HUD/Help/Journal/Pause/Results, Secret Exit Chamber, Heritage Keeper Reward, scrollable Credits |
-| `Puzzles/` | `PuzzleBase.cs`, `JournalPuzzle.cs`, `SlidePuzzle.cs`, `MatchPuzzle.cs` | Shared countdown timer (`60s / 90s / 60s`) & scoring (`500 + 5×sec + 200 clean`), Journal page ordering, guaranteed-solvable 3×3 Pua Kumbu slide puzzle, clean 3-row Terabai classification |
-| `Editor/` | `ProjectAutomation.cs` | Unity Editor menu & batchmode automation for importer setup, asset verification, 1920×1080 screenshot capture, and Android IL2CPP `.apk` builds |
+| `Screens/` | `MenuScreen.cs`, `StoryScreen.cs`, `LevelScreen.cs`, `EndingScreen.cs`, `RewardScreen.cs`, `CreditsScreen.cs` | Editorial Main Menu, 3-panel Intro/Outro, 3 museum rooms + 4-corner safe-area HUD/Journal/Help/Pause/Dark Belian Results, Secret Exit Chamber, Heritage Keeper Reward, scrollable Credits |
+| `Puzzles/` | `PuzzleBase.cs`, `JournalPuzzle.cs`, `SlidePuzzle.cs`, `MatchPuzzle.cs` | Shared parchment timer window (`60s / 90s / 60s`) & scoring (`500 + 5×sec + 200 clean`), Journal page ordering (`I–III`), guaranteed-solvable 3×3 Pua Kumbu slide puzzle with `Moves` & `Show/Hide Numbers` toggle, clean 3-row Terabai classification with dashed slots |
+| `Editor/` | `ProjectAutomation.cs` | Unity Editor menu & batchmode automation for importer setup, asset verification, `1920×1080` screenshot capture, and Android IL2CPP `.apk` builds |
 
 ## Python Pipeline Scripts (`tools/`)
-- `tools/build_all_art.py` — Art post-processing, chroma-key extraction, seamless `3840×1080` room stitching & 2D sprite generation
-- `tools/generate_audio.py` — Procedural Borneo Sape BGM loop & museum Foley SFX synthesis (`.ogg`)
+- `tools/generate_audio.py` — Standalone procedural Borneo Sape BGM loop & museum Foley SFX synthesis (`.ogg`)
 - `tools/generate_infographic.py` — High-resolution A3 Team Roles & Core Gameplay Infographic generator
-- `tools/generate_deliverables.py` — Updated GDD (Times New Roman 12 pt, 1.5 spacing), Cover Page, AI Acknowledgement, Demo Script & Presentation Guide PDF generator
+- `tools/generate_deliverables.py` — Updated GDD (Times New Roman 12 pt, 1.5 spacing), Cover Page, AI Acknowledgement, Demo Script, `raw_files.zip`, & Presentation Guide generator
 
 ## How to Run in Unity & Antigravity IDE
 1. Open this repository folder in **Antigravity IDE** to edit C# scripts under `TheLostHeritage/Assets/_Project/Scripts/`.
 2. Open `TheLostHeritage/` in **Unity Hub** using **Unity 6.0 LTS (`6000.0.84f1`)**.
-3. Open `Assets/Scenes/SampleScene.unity` and press **Play** (`A`/`D` or arrows to walk, `E`/`Space` to interact, `Esc` to pause).
-4. Optional art/audio files placed under `Assets/_Project/Resources/` following `FILE_NAMES.txt` are loaded automatically.
+3. Open `Assets/Scenes/SampleScene.unity` and press **Play** (`A`/`D` or arrows to walk, `E`/`Space` to interact, `J` Journal, `H` Help, `Esc` Pause).
+4. Optional art/audio/font files placed under `Assets/_Project/Resources/` following `FILE_NAMES.txt` are loaded automatically.
 
 ## Team Silver Arrow
-- **Anastasia Jyntang Mau (`103315`)** — Team Lead, Documentation & QA
-- **Muhammad Afiqhaziq bin Mohd Taufiq (`105145`)** — Narrative, Heritage Research & Level Design
-- **Siti Nur Amira binti Zulkiply (`107599`)** — Gameplay & Technical Programming
-- **Rosaliny Lisa anak Roza (`106166`)** — UI, Systems & Art Direction
-- **Dayangku Siti Nurfatihah binti Awang Bungkong (`103835`)** — Art, Audio & Accessibility
+- **Dayangku Siti Nurfatihah binti Awang Bungkong (`103835`)** — M1: Team Lead, Documentation & QA
+- **Anastasia Jyntang Mau (`103315`)** — M2: Narrative, Heritage Research & Level Design
+- **Rosaliny Lisa anak Roza (`106166`)** — M3: Gameplay Programmer
+- **Siti Nur Amira binti Zulkiply (`107599`)** — M4: UI & Systems Programmer
+- **Muhammad Afiqhaziq bin Mohd Taufiq (`105145`)** — M5: Art & Audio
