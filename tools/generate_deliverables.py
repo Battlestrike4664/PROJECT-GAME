@@ -380,7 +380,7 @@ def generate_updated_gdd():
     el.append(styled_table(
         ["Level & Gallery", "Room Clue (x = 15.5)", "Unique Timed Puzzle (x = 31.0)", "Timer", "Tracker", "Badge Earned"],
         [
-            ["Level 1: Entrance Hall", "Old Wall Map (reveals Textile & Shield wings)", "Restore the Museum Journal: tap 3 scrambled torn pages in chronological story order.", "60 s", "0 / 2 (clue)", "Gold / Silver Archive Explorer"],
+            ["Level 1: Entrance Hall", "Old Wall Map (opens a Map Summary of the Textile & Shield wings)", "Restore the Museum Journal: tap 3 scrambled torn pages in chronological story order.", "60 s", "0 / 2 (clue)", "Gold / Silver Archive Explorer"],
             ["Level 2: Textile Exhibition", "Exhibit Label (explains Iban ikat tie-dye)", "Rebuild the Pua Kumbu: solvable 3×3 sliding puzzle (120 legal shuffle moves) with Target Pattern.", "90 s", "1 / 2", "Gold / Silver Master Weaver"],
             ["Level 3: Craft & Shield Hall", "Wall Light Switch (illuminates dark hall + spotlight)", "Classify the Terabai: match 3 attributes (Shape, Carving, Material) to 3 shuffled answers.", "60 s", "2 / 2", "Gold / Silver Shield Defender"],
         ],
@@ -456,8 +456,8 @@ def generate_updated_gdd():
     el.append(Paragraph("9. Technical Architecture & Build Specifications", ST["h1"]))
     el.append(Paragraph(
         "The prototype adopts a disciplined <b>Single-Scene Code-Driven Architecture</b> (<i>SampleScene.unity</i> + "
-        "18 modular C# scripts in <i>namespace LostHeritage</i>) organized into five clean folders: <i>Core/</i> "
-        "(Game, Content, Sound, Art), <i>UI/</i> (UIKit, ButtonInfo, HoldButton), <i>Gameplay/</i> (Player), <i>Screens/</i> "
+        "19 modular C# scripts in <i>namespace LostHeritage</i>) organized into five clean folders: <i>Core/</i> "
+        "(Game, Content, Sound, Art), <i>UI/</i> (UIKit, ButtonInfo, HoldButton, MapSummaryModal), <i>Gameplay/</i> (Player), <i>Screens/</i> "
         "(MenuScreen, StoryScreen, LevelScreen, EndingScreen, RewardScreen, CreditsScreen), and <i>Puzzles/</i> "
         "(PuzzleBase, JournalPuzzle, SlidePuzzle, MatchPuzzle). Bootstrapping via <i>[RuntimeInitializeOnLoadMethod]</i> "
         "eliminates fragile Inspector reference breaks and Git merge conflicts across our 5-person team while keeping "
@@ -583,7 +583,7 @@ def generate_apk_qa():
 | 3 | Settings & Volume | Music and SFX sliders step 0–100% cleanly and persist via `PlayerPrefs`; `Restart Game` clears save. | Verified in `02_settings_modal.png` |
 | 4 | Game Info & How to Play | Story objective, controls, timer/scoring formula, badges, and save instructions fit cleanly with zero overflow. | Verified in `03_how_to_play_modal.png` |
 | 5 | 3-Panel Intro Cutscene | `intro_1..3.jpg` display without stretching, `Back`/`Next` work, panel counter updates `1/3 → 3/3`, last button opens Level 1. | Verified in `04..06_intro_panel_*.png` |
-| 6 | Level 1 Entrance Hall | Hold `←`/`→` moves explorer smoothly with 6-frame walk cycle; Guardian gives hint; Map unlocks pedestal; 60s Journal puzzle awards points & Gold/Silver badge; tracker stays `0/2`. | Verified in `07..09_level1_*.png` |
+| 6 | Level 1 Entrance Hall | Hold `←`/`→` moves explorer smoothly with 6-frame walk cycle; Guardian gives hint; Map opens the `MAP SUMMARY` popup & unlocks pedestal; 60s Journal puzzle awards points & Gold/Silver badge; tracker stays `0/2`. | Verified in `07..09_level1_*.png` |
 | 7 | Level 2 Textile Hall | Exhibit label unlocks Pua Kumbu case; 90s solvable 3×3 slide puzzle updates live timer bar, `Moves` counter & `Show/Hide Numbers` toggle, and increments tracker to `1/2`. | Verified in `10..11_level2_*.png` |
 | 8 | Level 3 Shield Hall | Hall starts dark; Wall Switch lights golden spotlight; 60s 3-row Terabai puzzle (no decoys) shows red flash + top toast above puzzle on wrong match; tracker reaches `2/2`. | Verified in `12..13_level3_*.png` |
 | 9 | Help (?), Pause & Save | Opening `?` or `Pause` freezes puzzle countdown; `Pause > Save Game` enables `Continue` on Main Menu and resumes exact room/score/badges. | Verified in `14b_help_modal.png`, `14c_pause_modal.png` |
@@ -772,7 +772,7 @@ def generate_presentation_guide():
                 ["6", "Character & Environment Design", "Consistent girl explorer (blue beanie, green jacket, pinned backpack, torch) across Intro, 6-frame walk cycle & Outro; Museum Guardian in dark-green uniform & Iban sash; 3 custom 3840×1080 exhibition halls + Secret Exit Chamber pedestals."],
                 ["7", "Objectives & Player Goals", "Persistent top-left Belian Status Plaque (`LEVEL X`, Hall Name, twin octagonal artefact sockets `0/2 → 1/2 → 2/2`, `SCORE`, active `Goal:`), floating `[E]` world prompts, and Help (?) modal with interactive Guardian Hint reveal."],
                 ["8", "Documentation Continuity", "Updated GDD (Times New Roman 12pt, 1.5 spacing) preserves all sections from Assignment 1, documents every v1→v2 refinement transparently, and embeds 14 real Unity screenshots directly from the compiled build."],
-                ["9", "Technical Implementation", "Clean Unity 6.0 LTS (`6000.0.84f1`) C# build (18 modular scripts), zero console errors, 75/75 verified Resources, IL2CPP ARM64+ARMv7 full-screen Landscape `.apk`, responsive Expand CanvasScaler, scrollable Credits."],
+                ["9", "Technical Implementation", "Clean Unity 6.0 LTS (`6000.0.84f1`) C# build (19 modular scripts), zero console errors, 75/75 verified Resources, IL2CPP ARM64+ARMv7 full-screen Landscape `.apk`, responsive Expand CanvasScaler, scrollable Credits."],
                 ["10", "Infographic Presentation", "High-resolution A3 300-DPI Sarawak museum-themed infographic (`SilverArrow_Team_Roles_Infographic.png`) summarizing storyline, 6-step gameplay loop, 3 levels, reward system, and all 5 team members' roles."],
             ],
             [0.8 * cm, 4.1 * cm, 11.5 * cm],

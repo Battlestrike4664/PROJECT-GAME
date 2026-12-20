@@ -370,6 +370,12 @@ namespace LostHeritage.EditorTools
             lvl1.Say("Level 1: Entrance Hall. The archive door locked behind you. Read the old map.", 10f);
             Snap(cam, rt, "07_level1_entrance_hall.png");
 
+            // 7b. Level 1 Map Summary popup (after examining the Old Wall Map)
+            InvokePrivate(lvl1, "Update");      // finds the map as the nearest exhibit
+            InvokePrivate(lvl1, "Interact");
+            Snap(cam, rt, "07b_level1_map_summary.png");
+            InvokePrivate(lvl1, "CloseMapSummary");
+
             // 8. Level 1 Journal Puzzle
             game.ClueFound = true;
             InvokePrivate(lvl1, "OpenPuzzle");

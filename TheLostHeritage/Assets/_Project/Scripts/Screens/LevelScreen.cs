@@ -45,7 +45,7 @@ namespace LostHeritage
         SpriteRenderer darkness, spotlight;
 
         // HUD elements
-        RectTransform hud, puzzleCanvas, speechCanvas, resultsCanvas, menuCanvas;
+        RectTransform hud, mapCanvas, puzzleCanvas, speechCanvas, resultsCanvas, menuCanvas;
         RectTransform trackerPill, sayRect, worldPromptRect;
         Image socket1, socket2;
         Text artefactCountText, scoreText, goalText, sayText, worldPromptText;
@@ -55,7 +55,7 @@ namespace LostHeritage
         string interactLabel = "";
 
         // Windows
-        GameObject helpWindow, journalWindow, pauseWindow, resultsWindow;
+        GameObject helpWindow, journalWindow, pauseWindow, resultsWindow, mapWindow;
         Text helpObjectiveText, helpHintBoxText, journalSummaryText, pauseSummaryText;
         Button helpRevealBtn;
         RectTransform journalGrid;
@@ -84,11 +84,17 @@ namespace LostHeritage
             get { return puzzle != null && !puzzle.IsRunning; }
         }
 
+        bool IsMapOpen
+        {
+            get { return mapWindow != null && mapWindow.activeSelf; }
+        }
+
         bool AnyOverlayOpen
         {
             get
             {
                 return IsMenuOpen
+                    || IsMapOpen
                     || (journalWindow != null && journalWindow.activeSelf)
                     || (resultsWindow != null && resultsWindow.activeSelf)
                     || puzzle != null;
@@ -298,6 +304,7 @@ namespace LostHeritage
             UIKit.Anchor((RectTransform)interact.transform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-(36f + safe.z), 32f + safe.y));
             interact.gameObject.SetActive(false);
 
+            mapCanvas = UIKit.NewCanvas(transform, "Map Canvas", 28);
             puzzleCanvas = UIKit.NewCanvas(transform, "Puzzle Canvas", 30);
             speechCanvas = UIKit.NewCanvas(transform, "Speech Canvas", 33);
             resultsCanvas = UIKit.NewCanvas(transform, "Results Canvas", 35);
@@ -377,10 +384,24 @@ namespace LostHeritage
 
         void BuildWindows()
         {
+            if (index == 0) mapWindow = MapSummaryModal.Build(mapCanvas, CloseMapSummary);
+            if (mapWindow != null) mapWindow.SetActive(false);
             BuildHelpWindow();
             BuildJournalWindow();
             BuildPauseWindow();
             BuildResultsWindow();
+        }
+
+        public void OpenMapSummary()
+        {
+            if (mapWindow == null) mapWindow = MapSummaryModal.Build(mapCanvas, CloseMapSummary);
+            if (worldPromptObj != null) worldPromptObj.SetActive(false);
+            mapWindow.SetActive(true);
+        }
+
+        void CloseMapSummary()
+        {
+            if (mapWindow != null) mapWindow.SetActive(false);
         }
 
         void BuildHelpWindow()
@@ -747,6 +768,11 @@ namespace LostHeritage
 
         void Interact()
         {
+            if (IsMapOpen)
+            {
+                CloseMapSummary();
+                return;
+            }
             if (nearest == null || AnyOverlayOpen) return;
             switch (nearest.kind)
             {
@@ -763,6 +789,7 @@ namespace LostHeritage
                     RefreshTracker();
                     Sound.I.Play("success");
                     Say(Data.clueText, 6f);
+                    if (index == 0) OpenMapSummary();
                     if (firstTime && index == 2) StartCoroutine(LightsOn());
                     break;
                 }
@@ -798,6 +825,7 @@ namespace LostHeritage
         void OpenPuzzle()
         {
             if (puzzle != null) return;
+            CloseMapSummary();
             if (index == 0) puzzle = gameObject.AddComponent<JournalPuzzle>();
             else if (index == 1) puzzle = gameObject.AddComponent<SlidePuzzle>();
             else puzzle = gameObject.AddComponent<MatchPuzzle>();
@@ -888,10 +916,12 @@ namespace LostHeritage
             }
             nearest = overlay ? null : best;
 
-            interact.gameObject.SetActive(nearest != null);
-            if (nearest != null && nearest.prompt != interactLabel)
+            bool keepInteractForMap = IsMapOpen && best != null;
+            interact.gameObject.SetActive(nearest != null || keepInteractForMap);
+            Spot promptSpot = nearest != null ? nearest : (keepInteractForMap ? best : null);
+            if (promptSpot != null && promptSpot.prompt != interactLabel)
             {
-                interactLabel = nearest.prompt;
+                interactLabel = promptSpot.prompt;
                 UIKit.SetButtonLabel(interact, interactLabel, 26, 260f, 94f);
             }
 
@@ -903,15 +933,16 @@ namespace LostHeritage
                 s.glow.color = c;
             }
 
-            if (nearest != null && Keys.InteractDown) Interact();
+            if (IsMapOpen && Keys.InteractDown) CloseMapSummary();
+            else if (nearest != null && Keys.InteractDown) Interact();
 
-            if (Keys.JournalDown && !resultsWindow.activeSelf && puzzle == null && !helpWindow.activeSelf && !pauseWindow.activeSelf)
+            if (Keys.JournalDown && !resultsWindow.activeSelf && puzzle == null && !helpWindow.activeSelf && !pauseWindow.activeSelf && !IsMapOpen)
             {
                 if (journalWindow.activeSelf) CloseJournal();
                 else OpenJournal();
             }
 
-            if (Keys.HelpDown && !resultsWindow.activeSelf && !pauseWindow.activeSelf && !journalWindow.activeSelf)
+            if (Keys.HelpDown && !resultsWindow.activeSelf && !pauseWindow.activeSelf && !journalWindow.activeSelf && !IsMapOpen)
             {
                 if (helpWindow.activeSelf) CloseHelp();
                 else OpenHelp();
@@ -922,6 +953,7 @@ namespace LostHeritage
                 if (helpWindow.activeSelf) CloseHelp();
                 else if (journalWindow.activeSelf) CloseJournal();
                 else if (pauseWindow.activeSelf) ClosePause();
+                else if (IsMapOpen) CloseMapSummary();
                 else if (!resultsWindow.activeSelf) OpenPause();
             }
 
