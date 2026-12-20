@@ -19,8 +19,10 @@ namespace LostHeritage
         readonly int[] answerFor = new int[3];     // question index each bottom button belongs to
         readonly bool[] filled = new bool[3];
         readonly Image[] slots = new Image[3];
+        readonly Vector2[] slotHomes = new Vector2[3];
         readonly Text[] slotTexts = new Text[3];
         readonly Image[] slotChecks = new Image[3];
+        Sprite dashedSlot;
         int selected = -1;
         int done;
 
@@ -46,7 +48,7 @@ namespace LostHeritage
             // Right: 3 equally spaced vertical question groups with dashed slots
             float rightX = 656f;
             float rightW = 700f;
-            Sprite dashedSlot = Art.Dashed(UIKit.SlotFill, UIKit.ParchmentEdge, 12, 2, 10, 7);
+            dashedSlot = Art.Dashed(UIKit.SlotFill, UIKit.ParchmentEdge, 12, 2, 10, 7);
 
             for (int q = 0; q < 3; q++)
             {
@@ -79,6 +81,7 @@ namespace LostHeritage
                 UIKit.Anchors(txt.rectTransform, Vector2.zero, Vector2.one, new Vector2(28f, 8f), new Vector2(-24f, -8f));
 
                 slots[q] = slotImg;
+                slotHomes[q] = slotImg.rectTransform.anchoredPosition;
                 slotTexts[q] = txt;
                 slotChecks[q] = chk;
             }
@@ -162,15 +165,13 @@ namespace LostHeritage
 
         IEnumerator FlashWrong(int q)
         {
-            Sprite normal = slots[q].sprite;
-            Image.Type normalType = slots[q].type;
             slots[q].sprite = Art.Rounded(Art.Hex("F4C2BC"), UIKit.Urgency, 12, 3);
             slots[q].type = Image.Type.Sliced;
-            yield return StartCoroutine(UIKit.Shake((RectTransform)slots[q].transform, 0.3f, 12f));
+            yield return StartCoroutine(UIKit.Shake(slots[q].rectTransform, slotHomes[q], 0.3f, 12f));
             if (!filled[q])
             {
-                slots[q].sprite = normal;
-                slots[q].type = normalType;
+                slots[q].sprite = dashedSlot;
+                slots[q].type = Image.Type.Tiled;
             }
         }
     }

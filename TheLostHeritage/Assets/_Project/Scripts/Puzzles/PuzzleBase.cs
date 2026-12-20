@@ -34,7 +34,8 @@ namespace LostHeritage
         protected virtual bool ShowHeaderProgress { get { return true; } }
         protected virtual bool CenterProgress { get { return false; } }
 
-        protected bool IsRunning { get { return running; } }
+        /// <summary>False once the puzzle is solved, timed out or closed.</summary>
+        public bool IsRunning { get { return running; } }
         protected float TimeLeft { get { return timeLeft; } }
         protected int TotalSeconds { get { return totalSeconds; } }
 
@@ -142,9 +143,10 @@ namespace LostHeritage
             running = false;
             Game.I.MistakesThisLevel++;
             Sound.I.Play("wrong");
-            level.Say("Time is up. Inspect the " + level.Data.displayName + " to try again.", 4f);
             Teardown();
             if (onClosed != null) onClosed();
+            // After closing, so the message uses the room position instead of covering the HUD plaque
+            level.Say("Time is up. Inspect the " + level.Data.displayName + " to try again.", 4f);
         }
 
         /// <summary>Counts a mistake (forfeits the 200-point clean-run bonus) and displays feedback.</summary>
@@ -174,6 +176,7 @@ namespace LostHeritage
 
         public void Close()
         {
+            if (!running) return;     // already solved: let FinishAfterPause award the level
             running = false;
             Teardown();
             if (onClosed != null) onClosed();

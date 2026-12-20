@@ -39,6 +39,12 @@ namespace LostHeritage
             ApplyMute();
         }
 
+        /// <summary>Android may kill a game in the background without quitting it, so keep the volume settings now.</summary>
+        void OnApplicationPause(bool paused)
+        {
+            if (paused) PlayerPrefs.Save();
+        }
+
         /// <summary>Mute toggle (menu and HUD speaker button). Saved with PlayerPrefs.</summary>
         public void ToggleMute()
         {

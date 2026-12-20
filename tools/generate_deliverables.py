@@ -34,7 +34,7 @@ from reportlab.platypus import (
     KeepTogether,
 )
 
-ROOT = r"f:\PROJECT GAME"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UNITY_PROJ = os.path.join(ROOT, "TheLostHeritage")
 DELIV = os.path.join(ROOT, "Deliverables")
 SHOTS = os.path.join(DELIV, "Screenshots")

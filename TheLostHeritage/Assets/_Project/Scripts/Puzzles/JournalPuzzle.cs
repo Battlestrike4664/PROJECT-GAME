@@ -17,6 +17,7 @@ namespace LostHeritage
 
         readonly List<Button> pages = new List<Button>();
         readonly List<Image> cardImages = new List<Image>();
+        readonly List<Vector2> cardHomes = new List<Vector2>();
         readonly List<Text> footers = new List<Text>();
         readonly List<int> storyIndex = new List<int>();
         readonly List<GameObject> marks = new List<GameObject>();
@@ -71,6 +72,7 @@ namespace LostHeritage
 
                 pages.Add(btn);
                 cardImages.Add(cardImg);
+                cardHomes.Add(cardImg.rectTransform.anchoredPosition);
                 footers.Add(footer);
                 storyIndex.Add(story);
             }
@@ -117,7 +119,7 @@ namespace LostHeritage
             var img = cardImages[slot];
             img.sprite = Art.Rounded(Art.Hex("F4C2BC"), UIKit.Urgency, 14, 3);
             img.type = Image.Type.Sliced;
-            yield return StartCoroutine(UIKit.Shake(img.rectTransform, 0.3f, 12f));
+            yield return StartCoroutine(UIKit.Shake(img.rectTransform, cardHomes[slot], 0.3f, 12f));
             if (pages[slot].interactable)
             {
                 img.sprite = Art.Rounded(UIKit.Paper, UIKit.CreamEdge, 14, 2);

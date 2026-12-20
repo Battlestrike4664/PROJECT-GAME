@@ -70,12 +70,18 @@ namespace LostHeritage
         Button resultsNext;
 
         PuzzleBase puzzle;
-        bool hintRevealedInHelp;
+        bool hintRevealed;     // the level has one hint: from the Guardian or from Help, it counts once
 
         /// <summary>True while Help or Pause is open (the puzzle timer pauses).</summary>
         public bool IsMenuOpen
         {
             get { return (helpWindow != null && helpWindow.activeSelf) || (pauseWindow != null && pauseWindow.activeSelf); }
+        }
+
+        /// <summary>True for the moment between the winning move and the Results panel.</summary>
+        bool PuzzleFinishing
+        {
+            get { return puzzle != null && !puzzle.IsRunning; }
         }
 
         bool AnyOverlayOpen
@@ -93,7 +99,7 @@ namespace LostHeritage
         {
             Data = level;
             index = levelIndex;
-            hintRevealedInHelp = false;
+            hintRevealed = false;
             Player.Hold = 0;
             safe = UIKit.SafeInsets();
             Sound.I.Music(level.music);
@@ -352,16 +358,19 @@ namespace LostHeritage
         /// <summary>Shows a message in the parchment toast without obscuring the gallery or active puzzle.</summary>
         public void Say(string message, float seconds)
         {
-            if (sayRect != null)
-            {
-                if (puzzle != null)
-                    UIKit.Place(sayRect, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -(12f + safe.w)), new Vector2(1060f, 76f));
-                else
-                    UIKit.Place(sayRect, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 34f + safe.y), new Vector2(960f, 92f));
-            }
+            PlaceSpeech();
             sayText.text = message;
             sayPanel.SetActive(true);
             sayUntil = Time.time + seconds;
+        }
+
+        /// <summary>Top of the screen during a puzzle, bottom of the screen in the room.</summary>
+        void PlaceSpeech()
+        {
+            if (puzzle != null)
+                UIKit.Place(sayRect, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -(12f + safe.w)), new Vector2(1060f, 76f));
+            else
+                UIKit.Place(sayRect, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 34f + safe.y), new Vector2(960f, 92f));
         }
 
         // ---------- windows (Journal, Help, Pause, Dark Belian Results) ----------
@@ -414,16 +423,18 @@ namespace LostHeritage
 
         void RevealHelpHint()
         {
-            if (!hintRevealedInHelp)
-            {
-                hintRevealedInHelp = true;
-                Game.I.HintsThisLevel++;
-                Game.I.TotalHints++;
-            }
+            CountHint();
             helpHintBoxText.text = "<b>Museum Guardian:</b> " + Data.hint;
             helpHintBoxText.color = UIKit.Ink;
             UIKit.SetEnabled(helpRevealBtn, false);
             UIKit.SetButtonLabel(helpRevealBtn, "HINT SHOWN", 21, 260f, 64f);
+        }
+
+        void CountHint()
+        {
+            if (hintRevealed) return;
+            hintRevealed = true;
+            Game.I.HintsThisLevel++;
         }
 
         void BuildJournalWindow()
@@ -654,11 +665,12 @@ namespace LostHeritage
 
         public void OpenHelp()
         {
+            if (PuzzleFinishing) return;
             helpObjectiveText.text = Game.I.ClueFound
                 ? "Inspect the glowing " + Data.displayName + " and complete the puzzle before the countdown expires."
                 : "Walk to the " + Data.clueName + " in the " + Data.shortName + " and press Examine first.";
 
-            if (hintRevealedInHelp)
+            if (hintRevealed)
             {
                 helpHintBoxText.text = "<b>Museum Guardian:</b> " + Data.hint;
                 helpHintBoxText.color = UIKit.Ink;
@@ -695,6 +707,7 @@ namespace LostHeritage
 
         public void OpenPause()
         {
+            if (PuzzleFinishing) return;
             var g = Game.I;
             pauseSummaryText.text = Data.shortName.ToUpperInvariant() + "   ·   Artefacts " + g.Artefacts + "/2   ·   Score " + g.Score;
             RefreshPauseAudio();
@@ -739,9 +752,7 @@ namespace LostHeritage
             {
                 case Kind.Guardian:
                 {
-                    Game.I.HintsThisLevel++;
-                    Game.I.TotalHints++;
-                    hintRevealedInHelp = true;
+                    CountHint();
                     Say("<b>Museum Guardian:</b> " + Data.hint, 6f);
                     break;
                 }
@@ -798,11 +809,16 @@ namespace LostHeritage
         void OnPuzzleClosed()
         {
             puzzle = null;
+            PlaceSpeech();
         }
 
         void OnPuzzleSolved(int points)
         {
             puzzle = null;
+            // Nothing may stay open above Results: Restart or Save there would replay a level that is already scored
+            CloseHelp();
+            ClosePause();
+            sayPanel.SetActive(false);
             float seconds = Time.time - Game.I.LevelStartTime;
             int hints = Game.I.HintsThisLevel;
             Game.I.CompleteLevel(points);
@@ -857,6 +873,7 @@ namespace LostHeritage
             if (player == null) return;
             bool overlay = AnyOverlayOpen;
             player.Frozen = overlay;
+            if (IsMenuOpen) Game.I.LevelStartTime += Time.deltaTime;     // Time Taken stops with the puzzle timer
 
             Spot best = null;
             float bestDistance = Reach;

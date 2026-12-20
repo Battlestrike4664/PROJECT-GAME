@@ -150,6 +150,7 @@ namespace LostHeritage
             if (level.hasArtefact) Artefacts = Mathf.Min(Artefacts + 1, 2);
             Badges[LevelIndex] = (HintsThisLevel == 0 ? "Gold " : "Silver ") + level.badge;
             TotalTime += Time.time - LevelStartTime;
+            TotalHints += HintsThisLevel;     // like TotalTime, a restarted attempt is not counted
             Save(LevelIndex + 1);
         }
 

@@ -455,18 +455,18 @@ namespace LostHeritage
 
         // ---------- small animations ----------
 
-        public static IEnumerator Shake(RectTransform rt, float time = 0.3f, float amount = 14f)
+        /// <summary>Shakes around home and ends exactly there, so overlapping shakes cannot push the element out of place.</summary>
+        public static IEnumerator Shake(RectTransform rt, Vector2 home, float time = 0.3f, float amount = 14f)
         {
-            Vector2 start = rt.anchoredPosition;
             float t = 0f;
             while (t < time && rt != null)
             {
                 t += Time.unscaledDeltaTime;
                 float k = 1f - t / time;
-                rt.anchoredPosition = start + new Vector2(Mathf.Sin(t * 70f) * amount * k, 0f);
+                rt.anchoredPosition = home + new Vector2(Mathf.Sin(t * 70f) * amount * k, 0f);
                 yield return null;
             }
-            if (rt != null) rt.anchoredPosition = start;
+            if (rt != null) rt.anchoredPosition = home;
         }
 
         /// <summary>Fades graphics in from invisible (used when a story panel changes).</summary>

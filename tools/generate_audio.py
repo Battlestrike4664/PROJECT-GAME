@@ -16,8 +16,10 @@ import imageio_ffmpeg
 SR = 44100
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
-MUSIC_DIR = r"f:\PROJECT GAME\TheLostHeritage\Assets\_Project\Resources\Audio\Music"
-SFX_DIR = r"f:\PROJECT GAME\TheLostHeritage\Assets\_Project\Resources\Audio\SFX"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AUDIO_DIR = os.path.join(ROOT, "TheLostHeritage", "Assets", "_Project", "Resources", "Audio")
+MUSIC_DIR = os.path.join(AUDIO_DIR, "Music")
+SFX_DIR = os.path.join(AUDIO_DIR, "SFX")
 
 
 def midi_to_hz(m):

@@ -4,12 +4,13 @@ for The Lost Heritage (Team Silver Arrow, TMT3123, FCSIT, UNIMAS).
 Outputs both PNG and print-ready PDF into Deliverables/02_Updated_GDD_and_Infographic/.
 """
 import os
-import textwrap
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
 
-ART = r"f:\PROJECT GAME\TheLostHeritage\Assets\_Project\Resources\Art"
-FONTS = r"f:\PROJECT GAME\TheLostHeritage\Assets\_Project\Resources\Fonts"
-OUT_DIR = r"f:\PROJECT GAME\Deliverables\02_Updated_GDD_and_Infographic"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESOURCES = os.path.join(ROOT, "TheLostHeritage", "Assets", "_Project", "Resources")
+ART = os.path.join(RESOURCES, "Art")
+FONTS = os.path.join(RESOURCES, "Fonts")
+OUT_DIR = os.path.join(ROOT, "Deliverables", "02_Updated_GDD_and_Infographic")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 

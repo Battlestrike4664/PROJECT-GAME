@@ -17,6 +17,7 @@ namespace LostHeritage
         readonly GameObject[] numBadges = new GameObject[9];
         readonly Text[] numbers = new Text[9];
         Sprite[] tiles;
+        Sprite guide;
         int gap;
         int moves;
         bool showNumbers = Content.SlideShowNumbers;
@@ -97,6 +98,7 @@ namespace LostHeritage
             toggleHit.color = new Color(0f, 0f, 0f, 0f);
             var toggleButton = toggleBtn.gameObject.AddComponent<Button>();
             toggleButton.targetGraphic = toggleHit;
+            UIKit.Tint(toggleButton);     // also turns off keyboard focus, so Space / Enter cannot press it again
             toggleButton.onClick.AddListener(ToggleNumbers);
             toggleNumbersText = UIKit.NewText(toggleBtn, "Toggle Label", showNumbers ? "Hide Numbers" : "Show Numbers", UIKit.FontBold, 22, UIKit.PuaRed, TextAnchor.MiddleRight);
             UIKit.Stretch(toggleNumbersText.rectTransform);
@@ -107,7 +109,8 @@ namespace LostHeritage
 
             var thumbFrame = UIKit.Panel(guideCard.transform, "Guide Thumb Frame", UIKit.Wood, UIKit.GoldEdge, 10, 2, false);
             UIKit.Place(thumbFrame.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(22f, 0f), new Vector2(174f, 174f));
-            var target = UIKit.NewImage(thumbFrame.transform, "Target Pattern", Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), UIKit.Center, 100f), Color.white);
+            guide = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), UIKit.Center, 100f);
+            var target = UIKit.NewImage(thumbFrame.transform, "Target Pattern", guide, Color.white);
             UIKit.Stretch(target.rectTransform, 6f, 6f, 6f, 6f);
 
             var guideTitle = UIKit.NewText(guideCard.transform, "Guide Title", "Weave Guide", UIKit.FontBold, 25, UIKit.Ink);
@@ -126,6 +129,15 @@ namespace LostHeritage
             moves = 0;
             Shuffle();
             Redraw();
+        }
+
+        void OnDestroy()
+        {
+            // These sprites are made each time the puzzle opens, so free them when it closes
+            if (tiles != null)
+                foreach (var t in tiles)
+                    if (t != null) Destroy(t);
+            if (guide != null) Destroy(guide);
         }
 
         void ToggleNumbers()

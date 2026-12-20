@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using UnityEditor;
@@ -15,8 +16,11 @@ namespace LostHeritage.EditorTools
     public static class ProjectAutomation
     {
         const string ScenePath = "Assets/Scenes/SampleScene.unity";
-        const string ScreenshotDir = @"f:\PROJECT GAME\Deliverables\Screenshots";
-        const string ApkOutputPath = @"f:\PROJECT GAME\Deliverables\03_Android_APK\TheLostHeritage_SilverArrow.apk";
+
+        // Deliverables/ sits next to the Unity project folder, wherever the repository was cloned
+        static string DeliverablesDir { get { return Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "Deliverables")); } }
+        static string ScreenshotDir { get { return Path.Combine(DeliverablesDir, "Screenshots"); } }
+        static string ApkOutputPath { get { return Path.Combine(DeliverablesDir, "03_Android_APK", "TheLostHeritage_SilverArrow.apk"); } }
 
         static readonly string[] ExpectedArtPaths =
         {
@@ -87,7 +91,7 @@ namespace LostHeritage.EditorTools
 
         static void EnsureAndroidToolPaths()
         {
-            string baseDir = @"F:\unity\6000.0.84f1\Editor\Data\PlaybackEngines\AndroidPlayer";
+            string baseDir = Path.Combine(EditorApplication.applicationContentsPath, "PlaybackEngines", "AndroidPlayer");
             string sdk = Path.Combine(baseDir, "SDK");
             string ndk = Path.Combine(baseDir, "NDK");
             string jdk = Path.Combine(baseDir, "OpenJDK");
@@ -269,6 +273,45 @@ namespace LostHeritage.EditorTools
 
         [MenuItem("The Lost Heritage/2. Capture All 1920x1080 Screenshots")]
         public static void CaptureAllScreenshots()
+        {
+            // The capture plays through the game with sample scores, so put the real save and best score back afterwards
+            var progress = BackupProgress();
+            try { CaptureScreens(); }
+            finally { RestoreProgress(progress); }
+        }
+
+        static readonly string[] ProgressKeys =
+        {
+            "lh_has_save", "lh_score", "lh_artefacts", "lh_continue", "lh_hints", "lh_best", "lh_time", "lh_badges"
+        };
+
+        static Dictionary<string, object> BackupProgress()
+        {
+            var saved = new Dictionary<string, object>();
+            foreach (string key in ProgressKeys)
+            {
+                if (!PlayerPrefs.HasKey(key)) continue;
+                if (key == "lh_time") saved[key] = PlayerPrefs.GetFloat(key);
+                else if (key == "lh_badges") saved[key] = PlayerPrefs.GetString(key);
+                else saved[key] = PlayerPrefs.GetInt(key);
+            }
+            return saved;
+        }
+
+        static void RestoreProgress(Dictionary<string, object> saved)
+        {
+            foreach (string key in ProgressKeys)
+            {
+                object value;
+                if (!saved.TryGetValue(key, out value)) PlayerPrefs.DeleteKey(key);
+                else if (value is float) PlayerPrefs.SetFloat(key, (float)value);
+                else if (value is string) PlayerPrefs.SetString(key, (string)value);
+                else PlayerPrefs.SetInt(key, (int)value);
+            }
+            PlayerPrefs.Save();
+        }
+
+        static void CaptureScreens()
         {
             Debug.Log("[ProjectAutomation] === CaptureAllScreenshots START ===");
             Directory.CreateDirectory(ScreenshotDir);
