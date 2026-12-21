@@ -589,10 +589,15 @@ namespace LostHeritage.EditorTools
                 c.worldCamera = cam;
                 c.planeDistance = 5f;
             }
-            Canvas.ForceUpdateCanvases();
-
             cam.aspect = (float)rt.width / rt.height;
             cam.targetTexture = rt;
+            Canvas.ForceUpdateCanvases();
+
+            // Exhibit signs are placed from the canvas size, so place them again at the capture size.
+            foreach (var lvl in UnityEngine.Object.FindObjectsByType<LevelScreen>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                InvokePrivate(lvl, "LateUpdate");
+            Canvas.ForceUpdateCanvases();
+
             cam.Render();
 
             var prev = RenderTexture.active;

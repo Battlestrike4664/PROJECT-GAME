@@ -26,6 +26,10 @@
 3. Expand a room and move its child objects. Keep the explorer on the floor and the guardian, clue and display within walking distance. Save with **Ctrl+S**. Their positions determine where the player starts and interacts.
 4. Press **Play** to start at the main menu. Choosing a room in the Inspector changes the editor view only.
 
+Click a sign in the 2D Scene view to preview a hint, clue or mini-game. Select a numbered room and toggle **Show interaction markers** to hide the signs while editing. The map and puzzle previews use saved images from `Deliverables/Screenshots` when available. They do not run the game or affect progress.
+
+During play, follow the arrow if the next objective is off screen. Walk up to a sign until it turns gold, then tap it or press **E** or **Space**. Examine the clue first to unlock **Play Puzzle**. The guardian offers an optional hint.
+
 This source-only repository excludes the artwork. For a fresh checkout, restore the images listed in `Assets/_Project/Resources/FILE_NAMES.txt` as single sprites and choose **Open Museum** to reconnect missing pictures. Save the scene after relinking.
 
 ## Python Pipeline Scripts (`tools/`)

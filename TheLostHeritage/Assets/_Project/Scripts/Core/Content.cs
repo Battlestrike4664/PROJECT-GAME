@@ -16,7 +16,7 @@ namespace LostHeritage
         public static readonly string[] HowToPlaySteps =
         {
             "Walk left and right with the on-screen arrows (or A / D and arrow keys) to explore each museum hall.",
-            "When the Museum Guardian or an exhibit glows gold, tap Interact (or press E / Space) to examine clues or ask for a hint.",
+            "When a sign above the Guardian or an exhibit turns gold, tap it or Interact (E / Space) to examine clues or ask for a hint.",
             "Inspect the unlocked display case to start a timed heritage puzzle. Solve without mistakes for +200 points, and with 0 hints for a Gold badge.",
             "Open the Museum Journal (J) to read Did You Know? cards. Register both Sarawak artefacts (2/2) to awaken the Secret Exit."
         };

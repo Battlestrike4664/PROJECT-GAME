@@ -88,6 +88,9 @@ namespace LostHeritage.EditorTools
                     for (int i = 0; i < rooms.Length; i++)
                         if (rooms[i] != null && GUILayout.Button(labels[i], GUILayout.Height(26))) FrameRoom(rooms[i]);
                 }
+                bool show = EditorGUILayout.ToggleLeft("Show interaction markers", ExhibitPreview.Visible);
+                if (show != ExhibitPreview.Visible) ExhibitPreview.Visible = show;
+                if (show) EditorGUILayout.LabelField("Click a sign in the Scene view to preview it.", EditorStyles.miniLabel);
             }
 
             EditorGUILayout.Space(8);

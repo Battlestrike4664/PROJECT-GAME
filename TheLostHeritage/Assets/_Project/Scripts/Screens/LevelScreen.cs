@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using Kind = LostHeritage.ExhibitMarker.Kind;
 
 namespace LostHeritage
 {
@@ -22,8 +23,6 @@ namespace LostHeritage
         public const float FloorY = 1.2f;
         const float Reach = 2.6f;
 
-        enum Kind { Guardian, Clue, Display }
-
         class Spot
         {
             public Kind kind;
@@ -32,6 +31,7 @@ namespace LostHeritage
             public string prompt;
             public string worldPrompt;
             public SpriteRenderer glow;
+            public ExhibitMarker marker;
         }
 
         public Content.Level Data { get; private set; }
@@ -46,10 +46,10 @@ namespace LostHeritage
 
         // HUD elements
         RectTransform hud, mapCanvas, puzzleCanvas, speechCanvas, resultsCanvas, menuCanvas;
-        RectTransform trackerPill, sayRect, worldPromptRect;
+        RectTransform trackerPill, sayRect, markerLayer;
         Image socket1, socket2;
-        Text artefactCountText, scoreText, goalText, sayText, worldPromptText;
-        GameObject sayPanel, worldPromptObj;
+        Text artefactCountText, scoreText, goalText, sayText;
+        GameObject sayPanel;
         float sayUntil;
         Button interact, muteButton;
         string interactLabel = "";
@@ -251,19 +251,17 @@ namespace LostHeritage
             var journalBtn = UIKit.NewButton(hud, "Journal", UIKit.Style.Pill, OpenJournal, 23, 160f, 66f, 0f, "book");
             UIKit.Anchor((RectTransform)journalBtn.transform, Vector2.one, Vector2.one, new Vector2(rx, ry));
 
-            // Floating world prompt badge ("[E] Action") above active spot
-            var wp = UIKit.Panel(hud, "World Prompt", UIKit.WoodGlass, UIKit.Gold, 10, 2, false);
-            worldPromptRect = wp.rectTransform;
-            worldPromptObj = wp.gameObject;
-            UIKit.Place(worldPromptRect, Vector2.zero, new Vector2(0.5f, 0f), Vector2.zero, new Vector2(300f, 54f));
-            var keyChip = UIKit.Panel(wp.transform, "Key Chip", UIKit.Gold, UIKit.GoldLight, 6, 1, false);
-            UIKit.Place(keyChip.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(32f, 32f));
-            var keyTxt = UIKit.NewText(keyChip.transform, "Key", "E", UIKit.FontBold, 19, UIKit.Ink, TextAnchor.MiddleCenter);
-            UIKit.Stretch(keyTxt.rectTransform);
-            worldPromptText = UIKit.NewText(wp.transform, "Prompt", "", UIKit.FontBold, 21, UIKit.Cream, TextAnchor.MiddleLeft);
-            worldPromptText.horizontalOverflow = HorizontalWrapMode.Overflow;
-            UIKit.Place(worldPromptText.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(54f, 0f), new Vector2(260f, 40f));
-            worldPromptObj.SetActive(false);
+            markerLayer = UIKit.Stretch(UIKit.Node(hud, "Exhibit Markers"));
+            foreach (var spot in spots)
+            {
+                spot.marker = new ExhibitMarker(markerLayer, spot.kind, index, spot.worldPrompt, () =>
+                {
+                    // A touch can begin before the player walks out of reach.
+                    if (nearest == spot && !AnyOverlayOpen && Mathf.Abs(player.X - spot.x) < Reach &&
+                        (spot.kind != Kind.Display || Game.I.ClueFound))
+                        Interact();
+                });
+            }
 
             // Bottom-left Movement Pad (compact gold-bordered dark Belian square pads)
             var left = UIKit.IconButton(hud, "arrow_left", UIKit.Style.Pill, null, 108f, "<");
@@ -372,7 +370,7 @@ namespace LostHeritage
         public void OpenMapSummary()
         {
             if (mapWindow == null) mapWindow = MapSummaryModal.Build(mapCanvas, CloseMapSummary);
-            if (worldPromptObj != null) worldPromptObj.SetActive(false);
+            markerLayer.gameObject.SetActive(false);
             mapWindow.SetActive(true);
         }
 
@@ -682,7 +680,7 @@ namespace LostHeritage
                 UIKit.SetEnabled(helpRevealBtn, true);
                 UIKit.SetButtonLabel(helpRevealBtn, "REVEAL HINT", 21, 260f, 64f);
             }
-            if (worldPromptObj != null) worldPromptObj.SetActive(false);
+            markerLayer.gameObject.SetActive(false);
             helpWindow.SetActive(true);
         }
 
@@ -694,7 +692,7 @@ namespace LostHeritage
         public void OpenJournal()
         {
             PopulateJournalCards();
-            if (worldPromptObj != null) worldPromptObj.SetActive(false);
+            markerLayer.gameObject.SetActive(false);
             journalWindow.SetActive(true);
         }
 
@@ -709,7 +707,7 @@ namespace LostHeritage
             var g = Game.I;
             pauseSummaryText.text = Data.shortName.ToUpperInvariant() + "   ·   Artefacts " + g.Artefacts + "/2   ·   Score " + g.Score;
             RefreshPauseAudio();
-            if (worldPromptObj != null) worldPromptObj.SetActive(false);
+            markerLayer.gameObject.SetActive(false);
             pauseWindow.SetActive(true);
         }
 
@@ -807,7 +805,7 @@ namespace LostHeritage
             else if (index == 1) puzzle = gameObject.AddComponent<SlidePuzzle>();
             else puzzle = gameObject.AddComponent<MatchPuzzle>();
             sayPanel.SetActive(false);
-            if (worldPromptObj != null) worldPromptObj.SetActive(false);
+            markerLayer.gameObject.SetActive(false);
             puzzle.Begin(this, puzzleCanvas, Data.timerSeconds, OnPuzzleSolved, OnPuzzleClosed);
         }
 
@@ -860,7 +858,7 @@ namespace LostHeritage
             bool last = index == Content.Levels.Length - 1;
             UIKit.SetButtonLabel(resultsNext, last ? "OPEN THE SECRET EXIT" : "NEXT", 28, 0f, 84f);
 
-            if (worldPromptObj != null) worldPromptObj.SetActive(false);
+            markerLayer.gameObject.SetActive(false);
             resultsWindow.SetActive(true);
             Sound.I.Play("success");
         }
@@ -893,13 +891,17 @@ namespace LostHeritage
             }
             nearest = overlay ? null : best;
 
-            bool keepInteractForMap = IsMapOpen && best != null;
-            interact.gameObject.SetActive(nearest != null || keepInteractForMap);
-            Spot promptSpot = nearest != null ? nearest : (keepInteractForMap ? best : null);
-            if (promptSpot != null && promptSpot.prompt != interactLabel)
+            interact.gameObject.SetActive(nearest != null);
+            if (nearest != null)
             {
-                interactLabel = promptSpot.prompt;
-                UIKit.SetButtonLabel(interact, interactLabel, 26, 260f, 94f);
+                bool playable = nearest.kind == Kind.Display && Game.I.ClueFound;
+                string label = playable ? "PLAY PUZZLE" : nearest.prompt;
+                if (label != interactLabel)
+                {
+                    interactLabel = label;
+                    UIKit.SetButtonIcon(interact, playable ? "play" : "hand");
+                    UIKit.SetButtonLabel(interact, interactLabel, 26, 260f, 94f);
+                }
             }
 
             foreach (var s in spots)
@@ -945,33 +947,20 @@ namespace LostHeritage
             float x = WorldWidth <= half * 2f ? WorldWidth / 2f : Mathf.Clamp(player.X, half, WorldWidth - half);
             cam.transform.position = new Vector3(x, WorldHeight / 2f, -10f);
 
-            UpdateWorldPrompt(cam);
+            UpdateMarkers(cam);
         }
 
-        void UpdateWorldPrompt(Camera cam)
+        void UpdateMarkers(Camera cam)
         {
-            if (worldPromptObj == null) return;
-            if (nearest == null || AnyOverlayOpen)
+            bool visible = !AnyOverlayOpen;
+            if (markerLayer.gameObject.activeSelf != visible) markerLayer.gameObject.SetActive(visible);
+            if (!visible) return;
+            foreach (var spot in spots)
             {
-                worldPromptObj.SetActive(false);
-                return;
+                float top = Mathf.Clamp(spot.topY + 0.45f, FloorY + 4.1f, WorldHeight - 2f);
+                Vector2 viewport = cam.WorldToViewportPoint(new Vector3(spot.x, top, 0f));
+                spot.marker.Place(viewport, markerLayer.rect, safe, spot == nearest, Game.I.ClueFound);
             }
-            string wpText = nearest.worldPrompt;
-            if (nearest.kind == Kind.Display && !Game.I.ClueFound)
-                wpText = "Locked · " + Data.goalClue + " first";
-
-            worldPromptText.text = wpText;
-            float width = Mathf.Max(220f, 54f + worldPromptText.preferredWidth + 24f);
-            worldPromptRect.sizeDelta = new Vector2(width, 52f);
-
-            float worldY = Mathf.Clamp(Mathf.Max(nearest.topY + 0.35f, FloorY + 4.1f), FloorY + 3.0f, WorldHeight - 2.0f);
-            Vector3 vp = cam.WorldToViewportPoint(new Vector3(nearest.x, worldY, 0f));
-            Vector2 vpAnchor = new Vector2(Mathf.Clamp(vp.x, 0.14f, 0.86f), Mathf.Clamp(vp.y, 0.24f, 0.78f));
-            worldPromptRect.anchorMin = vpAnchor;
-            worldPromptRect.anchorMax = vpAnchor;
-            worldPromptRect.pivot = new Vector2(0.5f, 0f);
-            worldPromptRect.anchoredPosition = Vector2.zero;
-            worldPromptObj.SetActive(true);
         }
     }
 }

@@ -141,7 +141,7 @@ def build_infographic():
 
     steps = [
         ("01", "Explore Room", "Hold ← → touch buttons\n(or A / D keys) along\n3840×1080 museum"),
-        ("02", "Examine Clue", "Golden proximity glow\nunlocks clue & opens\ndisplay case"),
+        ("02", "Examine Clue", "Gold sign in reach\nunlocks clue & opens\ndisplay case"),
         ("03", "Timed Puzzle", "Solve unique cultural\nchallenge before the\n60s / 90s timer ends"),
         ("04", "Learn & Score", "Earn 500 + 5/s + 200\nbonus, level badge &\nDid You Know? card"),
         ("05", "Awaken Exit", "Register both artefacts\n(2/2) to light emblems\n& open stone door"),

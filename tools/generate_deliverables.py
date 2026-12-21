@@ -373,8 +373,9 @@ def generate_updated_gdd():
         "Every room follows an intuitive spatial grammar that teaches mechanics without walls of text: "
         "the explorer spawns at <i>x = 1.5</i>, the Museum Guardian stands at <i>x = 5.5</i>, the interactive room clue "
         "sits at <i>x = 15.5</i>, and the locked display case awaits at <i>x = 31.0</i>. Approaching within 2.6 world "
-        "units triggers a pulsing golden proximity halo and updates the bottom-right Interact button to <i>Need a Hint?</i>, "
-        "<i>Examine</i>, or <i>Inspect</i>.",
+        "units triggers a pulsing golden proximity halo, turns the sign above that exhibit gold and tappable, and updates "
+        "the bottom-right Interact button to <i>Need a Hint?</i>, <i>Examine</i>, or <i>Play Puzzle</i>. When the next goal "
+        "is off screen, its sign becomes an arrow at the screen edge.",
         ST["body"],
     ))
     el.append(styled_table(
@@ -771,7 +772,7 @@ def generate_presentation_guide():
                 ["4", "Player Engagement & Playability", "Responsive multi-touch hold-to-walk controls (`HoldButton.cs`), dynamic glowing Interact button, zero-frustration timer retries, persistent offline Save/Continue (`PlayerPrefs`), and Best Score chase."],
                 ["5", "Visual & Audio Aesthetics", "Cohesive Version 2 Sarawak museum palette (`#2B1911` Belian Wood, `#8C1D18` Pua Red, `#D9A441` Gold, `#F5EBD6` Parchment, `#1F4732` Green), Cinzel Bold + Plus Jakarta Sans + JetBrains Mono fonts, 58 art sprites, and 13 calm & cute looping BGM & museum Foley SFX."],
                 ["6", "Character & Environment Design", "Consistent girl explorer (blue beanie, green jacket, pinned backpack, torch) across Intro, 6-frame walk cycle & Outro; Museum Guardian in dark-green uniform & Iban sash; 3 custom 3840×1080 exhibition halls + Secret Exit Chamber pedestals."],
-                ["7", "Objectives & Player Goals", "Persistent top-left Belian Status Plaque (`LEVEL X`, Hall Name, twin octagonal artefact sockets `0/2 → 1/2 → 2/2`, `SCORE`, active `Goal:`), floating `[E]` world prompts, and Help (?) modal with interactive Guardian Hint reveal."],
+                ["7", "Objectives & Player Goals", "Persistent top-left Belian Status Plaque (`LEVEL X`, Hall Name, twin octagonal artefact sockets `0/2 → 1/2 → 2/2`, `SCORE`, active `Goal:`), exhibit signs above the Guardian, clue and display (gold when in reach, an arrow when the next goal is off screen), and Help (?) modal with interactive Guardian Hint reveal."],
                 ["8", "Documentation Continuity", "Updated GDD (Times New Roman 12pt, 1.5 spacing) preserves all sections from Assignment 1, documents every v1→v2 refinement transparently, and embeds 16 real Unity screenshots directly from the compiled build."],
                 ["9", "Technical Implementation", "Clean Unity 6.0 LTS (`6000.0.84f1`) C# build (20 modular runtime scripts), zero console errors, 75/75 verified Resources, IL2CPP ARM64+ARMv7 full-screen Landscape `.apk`, responsive Expand CanvasScaler, scrollable Credits."],
                 ["10", "Infographic Presentation", "High-resolution A3 300-DPI Sarawak museum-themed infographic (`SilverArrow_Team_Roles_Infographic.png`) summarizing storyline, 6-step gameplay loop, 3 levels, reward system, and all 5 team members' roles."],
