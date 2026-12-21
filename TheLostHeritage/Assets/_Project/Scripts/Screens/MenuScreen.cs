@@ -248,6 +248,7 @@ namespace LostHeritage
             if (!Keys.BackDown) return;
             if (settingsWindow != null && settingsWindow.activeSelf) CloseSettings();
             else if (howToPlayWindow != null && howToPlayWindow.activeSelf) CloseHowToPlay();
+            else if (Application.platform == RuntimePlatform.Android) Application.Quit();   // Android Back on the main menu leaves the app
         }
     }
 }

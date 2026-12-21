@@ -27,6 +27,7 @@ namespace LostHeritage
         public float LevelStartTime;
 
         public Camera Cam { get; private set; }
+        readonly MuseumRoom[] rooms = new MuseumRoom[Content.Levels.Length];
         GameObject current;
 
         const string KeySave = "lh_has_save", KeyScore = "lh_score", KeyArtefacts = "lh_artefacts",
@@ -51,6 +52,12 @@ namespace LostHeritage
             Screen.fullScreen = true;
             if (Application.isMobilePlatform) Screen.orientation = ScreenOrientation.LandscapeLeft;
             gameObject.AddComponent<Sound>();
+            // The scene shows all the rooms for editing. Only the current copy plays.
+            foreach (var room in FindObjectsByType<MuseumRoom>(FindObjectsSortMode.None))
+            {
+                rooms[room.LevelIndex] = room;
+                room.gameObject.SetActive(false);
+            }
             SetupCamera();
             SetupEventSystem();
             BestScore = PlayerPrefs.GetInt(KeyBest, 0);
@@ -59,6 +66,17 @@ namespace LostHeritage
         void Start()
         {
             ShowMenu();
+        }
+
+        public MuseumRoom CreateRoom(int index, Transform parent)
+        {
+            var template = rooms[index];
+            var room = template != null ? Instantiate(template) : MuseumRoom.Create(index);
+            room.transform.SetParent(parent, false);
+            room.transform.localPosition = Vector3.zero;
+            room.FillMissingArt(true);
+            room.gameObject.SetActive(true);
+            return room;
         }
 
         void SetupCamera()

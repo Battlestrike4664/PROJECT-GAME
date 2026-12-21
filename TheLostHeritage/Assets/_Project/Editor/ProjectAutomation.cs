@@ -15,7 +15,7 @@ namespace LostHeritage.EditorTools
 {
     public static class ProjectAutomation
     {
-        const string ScenePath = "Assets/Scenes/SampleScene.unity";
+        internal const string ScenePath = "Assets/Scenes/SampleScene.unity";
 
         // Deliverables/ sits next to the Unity project folder, wherever the repository was cloned
         static string DeliverablesDir { get { return Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "Deliverables")); } }
@@ -174,6 +174,13 @@ namespace LostHeritage.EditorTools
 
         static void EnsureSampleScene()
         {
+            if (!File.Exists(ScenePath)) CreateSampleScene();
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            Debug.Log("[ProjectAutomation] Registered " + ScenePath);
+        }
+
+        static void CreateSampleScene()
+        {
             if (!Directory.Exists("Assets/Scenes")) Directory.CreateDirectory("Assets/Scenes");
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -188,8 +195,6 @@ namespace LostHeritage.EditorTools
             camObj.AddComponent<AudioListener>();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
-            Debug.Log("[ProjectAutomation] Created and registered " + ScenePath);
         }
 
         static void ConfigurePlayerSettings()
@@ -316,7 +321,22 @@ namespace LostHeritage.EditorTools
             Debug.Log("[ProjectAutomation] === CaptureAllScreenshots START ===");
             Directory.CreateDirectory(ScreenshotDir);
 
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            // Capture invokes Game.Awake in Edit Mode, which hides the authored rooms.
+            var roomStates = new Dictionary<GameObject, bool>();
+            foreach (var root in scene.GetRootGameObjects())
+                if (root.TryGetComponent<MuseumRoom>(out _)) roomStates.Add(root, root.activeSelf);
+
+            try { CaptureLoadedScene(); }
+            finally
+            {
+                foreach (var room in roomStates)
+                    if (room.Key != null) room.Key.SetActive(room.Value);
+            }
+        }
+
+        static void CaptureLoadedScene()
+        {
             var cam = Camera.main;
             cam.aspect = 16f / 9f;
 

@@ -37,10 +37,10 @@ namespace LostHeritage
             UIKit.Place(banner.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, 0f), new Vector2(1280f, 122f));
 
             var sub = UIKit.NewText(banner.transform, "Sub", "FINAL REWARD", UIKit.FontBold, 18, UIKit.GoldLight, TextAnchor.MiddleCenter);
-            UIKit.Place(sub.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -16f), new Vector2(800f, 28f));
+            UIKit.Place(sub.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -12f), new Vector2(800f, 26f));
 
             var title = UIKit.NewText(banner.transform, "Title", "HERITAGE KEEPER", UIKit.FontTitle, 50, UIKit.Cream, TextAnchor.MiddleCenter);
-            UIKit.Place(title.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 16f), new Vector2(1000f, 62f));
+            UIKit.Place(title.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 12f), new Vector2(1000f, 70f));     // same centre, room for Cinzel caps
 
             // 2. Dark Belian Stats & Badges Hero Card
             var hero = UIKit.Panel(container, "Hero Card", UIKit.WoodPanel, UIKit.GoldEdge, 14, 2, false);

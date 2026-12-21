@@ -20,7 +20,7 @@ namespace LostHeritage
         public const float WorldWidth = 38.4f;
         public const float WorldHeight = 10.8f;
         public const float FloorY = 1.2f;
-        const float GuardianX = 5.5f, ClueX = 15.5f, DisplayX = 31f, StartX = 1.5f, Reach = 2.6f;
+        const float Reach = 2.6f;
 
         enum Kind { Guardian, Clue, Display }
 
@@ -120,32 +120,22 @@ namespace LostHeritage
 
         void BuildWorld()
         {
-            world = new GameObject("World").transform;
-            world.SetParent(transform, false);
+            var room = Game.I.CreateRoom(index, transform);
+            world = room.transform;
             var middle = new Vector2(WorldWidth / 2f, WorldHeight / 2f);
 
-            var bg = Art.Load("Art/Backgrounds/" + Data.background);
-            if (bg != null)
-            {
-                var sr = Art.NewSprite(world, "Background", bg, -20);
-                Art.FitBox(sr.transform, bg, WorldWidth, WorldHeight, middle);
-            }
-            else
-            {
-                BuildStandInRoom();
-            }
+            if (room.background.sprite == null) BuildStandInRoom();
 
-            float[] clueBottom = { 3.6f, FloorY, 4.0f };
-            float[] clueHeight = { 2.3f, 2.4f, 1.7f };
-            AddSpot(Kind.Guardian, GuardianX, "NEED A HINT?", "Need a Hint?", Art.Load("Art/Characters/guardian", Art.StandInGuardian), FloorY, 3.7f);
-            AddSpot(Kind.Clue, ClueX, "EXAMINE", Data.cluePrompt, Art.Load("Art/Objects/" + Data.clueSprite, ClueStandIn), clueBottom[index], clueHeight[index]);
-            AddSpot(Kind.Display, DisplayX, "INSPECT", Data.displayPrompt, Art.Load("Art/Objects/" + Data.displaySprite, DisplayStandIn), FloorY, index == 2 ? 3.9f : 3.3f);
+            AddSpot(Kind.Guardian, room.guardian, "NEED A HINT?", "Need a Hint?");
+            AddSpot(Kind.Clue, room.clue, "EXAMINE", Data.cluePrompt);
+            AddSpot(Kind.Display, room.display, "INSPECT", Data.displayPrompt);
 
             var playerObject = new GameObject("Player");
             playerObject.transform.SetParent(world, false);
-            playerObject.transform.localPosition = new Vector3(StartX, FloorY, 0f);
+            var spawn = room.explorer.bounds;
+            playerObject.transform.position = new Vector3(spawn.center.x, spawn.min.y, 0f);
             player = playerObject.AddComponent<Player>();
-            player.Setup(3.4f, 0.8f, WorldWidth - 0.8f);
+            player.Setup(room.explorer, 0.8f, WorldWidth - 0.8f);
 
             if (index == 2)
             {
@@ -155,22 +145,9 @@ namespace LostHeritage
                 Art.FitBox(darkness.transform, darkness.sprite, WorldWidth, WorldHeight, middle);
                 spotlight = Art.NewSprite(world, "Spotlight", Art.Cone(), 16);
                 spotlight.color = new Color(1f, 0.85f, 0.55f, 0f);
-                Art.FitBox(spotlight.transform, spotlight.sprite, 5.2f, 8.8f, new Vector2(DisplayX, FloorY + 4.4f));
+                var exhibit = room.display.bounds;
+                Art.FitBox(spotlight.transform, spotlight.sprite, 5.2f, 8.8f, new Vector2(exhibit.center.x, exhibit.min.y + 4.4f));
             }
-        }
-
-        Sprite ClueStandIn()
-        {
-            if (index == 0) return Art.StandInMap();
-            if (index == 1) return Art.StandInLabel();
-            return Art.StandInSwitch();
-        }
-
-        Sprite DisplayStandIn()
-        {
-            if (index == 0) return Art.StandInJournal();
-            if (index == 1) return Art.StandInCasePua();
-            return Art.StandInCaseTerabai();
         }
 
         void BuildStandInRoom()
@@ -196,17 +173,17 @@ namespace LostHeritage
             }
         }
 
-        void AddSpot(Kind kind, float x, string prompt, string worldPrompt, Sprite sprite, float bottom, float height)
+        void AddSpot(Kind kind, SpriteRenderer picture, string prompt, string worldPrompt)
         {
+            var bounds = picture.bounds;
+            float height = bounds.size.y;
             var glow = Art.NewSprite(world, kind + " Glow", Art.SoftCircle(), -5);
             glow.color = new Color(1f, 0.82f, 0.4f, 0f);
-            Art.FitBox(glow.transform, glow.sprite, height * 1.85f, height * 1.55f, new Vector2(x, bottom + height * 0.5f));
-            var sr = Art.NewSprite(world, kind.ToString(), sprite, kind == Kind.Guardian ? 4 : 2);
-            Art.FitBottom(sr.transform, sprite, height, new Vector2(x, bottom));
+            Art.FitBox(glow.transform, glow.sprite, height * 1.85f, height * 1.55f, world.InverseTransformPoint(bounds.center));
             var spot = new Spot();
             spot.kind = kind;
-            spot.x = x;
-            spot.topY = bottom + height;
+            spot.x = bounds.center.x;
+            spot.topY = bounds.max.y;
             spot.prompt = prompt;
             spot.worldPrompt = worldPrompt;
             spot.glow = glow;

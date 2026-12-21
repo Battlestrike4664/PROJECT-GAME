@@ -31,6 +31,9 @@ TheLostHeritage/Packages/packages-lock.json
 *.opendb
 *.VC.db
 *.meta
+# The saved museum scene and its component need stable Unity references.
+!TheLostHeritage/Assets/Scenes/SampleScene.unity.meta
+!TheLostHeritage/Assets/_Project/Scripts/Gameplay/MuseumRoom.cs.meta
 
 # Exclude all binary media, artwork, audio, fonts, documents & builds (code only)
 *.apk

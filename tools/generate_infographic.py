@@ -4,7 +4,7 @@ for The Lost Heritage (Team Silver Arrow, TMT3123, FCSIT, UNIMAS).
 Outputs both PNG and print-ready PDF into Deliverables/02_Updated_GDD_and_Infographic/.
 """
 import os
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESOURCES = os.path.join(ROOT, "TheLostHeritage", "Assets", "_Project", "Resources")
@@ -62,7 +62,7 @@ def build_infographic():
     W, H = 3508, 2480
     # Warm museum dark belian background subtly textured with bg_menu
     bg = Image.open(os.path.join(ART, "Backgrounds", "bg_menu.jpg")).convert("RGB")
-    bg = bg.resize((W, H), Image.Resampling.LANCZOS)
+    bg = ImageOps.fit(bg, (W, H), Image.Resampling.LANCZOS)   # crop to fill, no stretching
     dark_overlay = Image.new("RGBA", (W, H), (22, 14, 9, 224))
     canvas = Image.alpha_composite(bg.convert("RGBA"), dark_overlay)
     d = ImageDraw.Draw(canvas)

@@ -25,28 +25,22 @@ namespace LostHeritage
             get { return transform.position.x; }
         }
 
-        public void Setup(float height, float leftLimit, float rightLimit)
+        public void Setup(SpriteRenderer picture, float leftLimit, float rightLimit)
         {
             minX = leftLimit;
             maxX = rightLimit;
             var frames = new List<Sprite>();
-            for (int i = 1; i <= 8; i++)
+            for (int i = 1; i <= 6; i++)     // 6-frame walk cycle
             {
                 var frame = Art.Load("Art/Characters/player_walk_" + i);
                 if (frame == null) break;
                 frames.Add(frame);
             }
             walk = frames.ToArray();
-            idle = Art.Load("Art/Characters/player_idle");
-            if (idle == null) idle = walk.Length > 0 ? walk[0] : Art.StandInExplorer();
-
-            var visual = new GameObject("Picture");
-            visual.transform.SetParent(transform, false);
-            body = visual.AddComponent<SpriteRenderer>();
-            body.sprite = idle;
-            body.sortingOrder = 6;
-            Art.FitBottom(visual.transform, idle, height, Vector2.zero);
-            basePosition = visual.transform.localPosition;
+            body = picture;
+            idle = body.sprite;
+            body.transform.SetParent(transform, true);
+            basePosition = body.transform.localPosition;
         }
 
         void Update()

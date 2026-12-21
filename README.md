@@ -8,16 +8,25 @@
 
 ## Code Architecture (`TheLostHeritage/Assets/_Project/Scripts/`)
 
-The entire game bootstraps cleanly from a single scene (`SampleScene.unity`) via `[RuntimeInitializeOnLoadMethod]` in `Game.cs` — no Inspector wiring or scene prefabs required. Even without external art/audio files, built-in stand-in painters in `Art.cs` allow the project to run immediately in Unity Play Mode.
+`SampleScene.unity` contains the camera and three editable gallery layouts. `Game.cs` starts the main menu on Play, hides the layouts, and copies the selected room when a level starts. Without the optional art and audio files, the game still runs in Play Mode using stand-ins from `Art.cs`.
 
 | Folder | Scripts | Responsibility |
 |---|---|---|
 | `Core/` | `Game.cs`, `Content.cs`, `Sound.cs`, `Art.cs` | Screen state flow, scoring, `PlayerPrefs` save/continue, story/level text & settings, audio + mute controller, resource loading & stand-in fallbacks |
-| `UI/` | `UIKit.cs`, `ButtonInfo.cs`, `HoldButton.cs`, `MapSummaryModal.cs` | Version 2 Sarawak museum palette (`#2B1911` Belian Wood, `#8C1D18` Pua Kumbu Red, `#D9A441` Lamplight Gold, `#F5EBD6` Parchment Cream, `#1F4732` Rainforest Green, `#C9342C` Urgency Red), Cinzel Bold + Plus Jakarta Sans + JetBrains Mono typography, responsive `Expand` `CanvasScaler`, `Screen.safeArea` insets, sliders, windows, Level 1 Map Summary popup & touch-hold controls |
-| `Gameplay/` | `Player.cs` | Side-scrolling movement clamped to `38.4 × 10.8` world units with 6-frame walk animation |
+| `UI/` | `UIKit.cs`, `ButtonInfo.cs`, `HoldButton.cs`, `MapSummaryModal.cs` | Version 2 Sarawak museum palette (`#2B1911` Belian Wood, `#8C1D18` Pua Kumbu Red, `#D9A441` Lamplight Gold, `#F5EBD6` Parchment Cream, `#1F4732` Rainforest Green, `#C9342C` Urgency Red), Cinzel Bold + Plus Jakarta Sans + JetBrains Mono typography, responsive `Expand` `CanvasScaler`, `Screen.safeArea` insets, sliders, windows, Level 1 Map Summary diagram popup & touch-hold controls |
+| `Gameplay/` | `MuseumRoom.cs`, `Player.cs` | Gallery objects, player spawn, side-scrolling movement and 6-frame walk animation |
 | `Screens/` | `MenuScreen.cs`, `StoryScreen.cs`, `LevelScreen.cs`, `EndingScreen.cs`, `RewardScreen.cs`, `CreditsScreen.cs` | Editorial Main Menu, 3-panel Intro/Outro, 3 museum rooms + 4-corner safe-area HUD/Journal/Help/Pause/Dark Belian Results, Secret Exit Chamber, Heritage Keeper Reward, scrollable Credits |
 | `Puzzles/` | `PuzzleBase.cs`, `JournalPuzzle.cs`, `SlidePuzzle.cs`, `MatchPuzzle.cs` | Shared parchment timer window (`60s / 90s / 60s`) & scoring (`500 + 5×sec + 200 clean`), Journal page ordering (`I–III`), guaranteed-solvable 3×3 Pua Kumbu slide puzzle with `Moves` & `Show/Hide Numbers` toggle, clean 3-row Terabai classification with dashed slots |
-| `Editor/` | `ProjectAutomation.cs` | Unity Editor menu & batchmode automation for importer setup, asset verification, `1920×1080` screenshot capture, and Android IL2CPP `.apk` builds |
+| `_Project/Editor/` | `MuseumRoomEditor.cs`, `ProjectAutomation.cs` | Gallery navigation, importer setup, asset verification, `1920×1080` screenshot capture, and Android IL2CPP `.apk` builds |
+
+## Editing the museum in Unity
+
+1. Choose **The Lost Heritage → Open Museum** to open `Assets/Scenes/SampleScene.unity` and frame the Entrance Hall in 2D.
+2. Select a numbered room in the Hierarchy. Use **Entrance**, **Textile**, or **Shield** in the Inspector to switch views.
+3. Expand a room and move its child objects. Keep the explorer on the floor and the guardian, clue and display within walking distance. Save with **Ctrl+S**. Their positions determine where the player starts and interacts.
+4. Press **Play** to start at the main menu. Choosing a room in the Inspector changes the editor view only.
+
+This source-only repository excludes the artwork. For a fresh checkout, restore the images listed in `Assets/_Project/Resources/FILE_NAMES.txt` as single sprites and choose **Open Museum** to reconnect missing pictures. Save the scene after relinking.
 
 ## Python Pipeline Scripts (`tools/`)
 - `tools/generate_audio.py` — Standalone procedural calm & cute BGM loop (music box, felt piano, kalimba, ocarina) & museum Foley SFX synthesis (`.ogg`)
