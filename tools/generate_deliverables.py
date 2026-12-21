@@ -381,7 +381,7 @@ def generate_updated_gdd():
         ["Level & Gallery", "Room Clue (x = 15.5)", "Unique Timed Puzzle (x = 31.0)", "Timer", "Tracker", "Badge Earned"],
         [
             ["Level 1: Entrance Hall", "Old Wall Map (opens visual Map Summary of Textile & Shield wings)", "Restore the Museum Journal: tap 3 scrambled torn pages in chronological story order.", "60 s", "0 / 2 (clue)", "Gold / Silver Archive Explorer"],
-            ["Level 2: Textile Exhibition", "Exhibit Label (explains Iban ikat tie-dye)", "Rebuild the Pua Kumbu: solvable 3×3 sliding puzzle (120 legal shuffle moves) with Target Pattern.", "90 s", "1 / 2", "Gold / Silver Master Weaver"],
+            ["Level 2: Textile Exhibition", "Exhibit Label (explains Iban ikat tie-dye)", "Rebuild the Pua Kumbu: easy 3×3 sliding puzzle (always 6–10 moves from solved) with Target Pattern.", "90 s", "1 / 2", "Gold / Silver Master Weaver"],
             ["Level 3: Craft & Shield Hall", "Wall Light Switch (illuminates dark hall + spotlight)", "Classify the Terabai: match 3 attributes (Shape, Carving, Material) to 3 shuffled answers.", "60 s", "2 / 2", "Gold / Silver Shield Defender"],
         ],
         [3.1 * cm, 3.1 * cm, 4.8 * cm, 1.3 * cm, 1.5 * cm, 2.6 * cm],
@@ -766,7 +766,7 @@ def generate_presentation_guide():
             ["#", "Rubric Criterion (3 Marks)", "How Our Prototype Achieves Full 3/3 Marks"],
             [
                 ["1", "Game Concept & Originality", "Original Sarawak museum midnight-escape concept combining 2D side-scrolling exploration, clue-locked exhibit discovery, and 3 distinct cultural puzzle mechanics (narrative ordering, woven ikat slide, shield classification) aligned to UN SDG 4.7."],
-                ["2", "Gameplay Mechanics & Rules", "Clear clue-before-case lock rule, pause-safe puzzle timers (60s/90s/60s), guaranteed-solvable 120-move slide shuffle, transparent formula (500 + 5×sec + 200 clean bonus), Gold/Silver badges & Gold/Silver/Bronze final ranks encouraging mastery and replay."],
+                ["2", "Gameplay Mechanics & Rules", "Clear clue-before-case lock rule, pause-safe puzzle timers (60s/90s/60s), guaranteed-solvable easy slide shuffle (6–10 moves), transparent formula (500 + 5×sec + 200 clean bonus), Gold/Silver badges & Gold/Silver/Bronze final ranks encouraging mastery and replay."],
                 ["3", "Game Narrative & Progression", "Cohesive emotional arc: 3-panel Intro → locked Entrance Hall → Textile Exhibition (1/2) → darkened Shield Hall lit by wall switch (2/2) → glowing emblem Secret Exit Chamber → 3-panel Borneo sunrise Outro → Heritage Keeper celebration."],
                 ["4", "Player Engagement & Playability", "Responsive multi-touch hold-to-walk controls (`HoldButton.cs`), dynamic glowing Interact button, zero-frustration timer retries, persistent offline Save/Continue (`PlayerPrefs`), and Best Score chase."],
                 ["5", "Visual & Audio Aesthetics", "Cohesive Version 2 Sarawak museum palette (`#2B1911` Belian Wood, `#8C1D18` Pua Red, `#D9A441` Gold, `#F5EBD6` Parchment, `#1F4732` Green), Cinzel Bold + Plus Jakarta Sans + JetBrains Mono fonts, 58 art sprites, and 13 calm & cute looping BGM & museum Foley SFX."],

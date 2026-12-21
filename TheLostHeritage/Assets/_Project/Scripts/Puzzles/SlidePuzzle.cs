@@ -161,23 +161,85 @@ namespace LostHeritage
             timerBarFill.color = urgent ? UIKit.Urgency : Color.white;
         }
 
+        /// <summary>
+        /// Easy shuffle: a short walk of legal moves away from the finished board, kept only when
+        /// the fewest moves needed to solve it is between Content.SlideMinMoves and SlideMaxMoves.
+        /// Every board made this way can be solved (it is reached by legal moves).
+        /// </summary>
         void Shuffle()
+        {
+            int min = Mathf.Max(1, Content.SlideMinMoves);
+            int max = Mathf.Max(min, Content.SlideMaxMoves);
+            for (int attempt = 0; attempt < 200; attempt++)
+            {
+                RandomWalk(Random.Range(min, max + 1));     // spread boards across the whole easy range
+                int need = FewestMovesToSolve(max);
+                if (need >= min && need <= max) return;
+            }
+            while (IsSolved()) RandomWalk(max);     // never start on a finished board
+        }
+
+        void RandomWalk(int steps)
         {
             for (int i = 0; i < 8; i++) board[i] = i + 1;
             board[8] = 0;
             gap = 8;
             int previous = -1;
-            for (int k = 0; k < 120 || IsSolved(); k++)
+            var options = new List<int>(4);
+            for (int k = 0; k < steps; k++)
             {
-                var options = new List<int>();
+                options.Clear();
                 for (int i = 0; i < 9; i++)
-                    if (IsNeighbour(i, gap) && i != previous) options.Add(i);
+                    if (IsNeighbour(i, gap) && i != previous) options.Add(i);   // no instant undo
                 int pick = options[Random.Range(0, options.Count)];
                 board[gap] = board[pick];
                 board[pick] = 0;
                 previous = gap;
                 gap = pick;
             }
+        }
+
+        /// <summary>Breadth-first search from the current board. Returns limit + 1 when it needs more.</summary>
+        int FewestMovesToSolve(int limit)
+        {
+            int goal = Encode(new[] { 1, 2, 3, 4, 5, 6, 7, 8, 0 });
+            int start = Encode(board);
+            if (start == goal) return 0;
+            var seen = new HashSet<int> { start };
+            var level = new List<int> { start };
+            var cell = new int[9];
+            for (int depth = 1; depth <= limit; depth++)
+            {
+                var next = new List<int>();
+                foreach (int state in level)
+                {
+                    Decode(state, cell);
+                    int g = System.Array.IndexOf(cell, 0);
+                    for (int n = 0; n < 9; n++)
+                    {
+                        if (!IsNeighbour(n, g)) continue;
+                        cell[g] = cell[n]; cell[n] = 0;
+                        int s = Encode(cell);
+                        cell[n] = cell[g]; cell[g] = 0;
+                        if (s == goal) return depth;
+                        if (seen.Add(s)) next.Add(s);
+                    }
+                }
+                level = next;
+            }
+            return limit + 1;
+        }
+
+        static int Encode(int[] b)
+        {
+            int s = 0;
+            for (int i = 8; i >= 0; i--) s = s * 9 + b[i];
+            return s;
+        }
+
+        static void Decode(int s, int[] b)
+        {
+            for (int i = 0; i < 9; i++) { b[i] = s % 9; s /= 9; }
         }
 
         static bool IsNeighbour(int a, int b)

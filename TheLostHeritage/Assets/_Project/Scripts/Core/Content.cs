@@ -28,6 +28,11 @@ namespace LostHeritage
         // Slide puzzle: show small tile numbers to help players. Set to false for a harder puzzle.
         public const bool SlideShowNumbers = true;
 
+        // Slide puzzle difficulty: the board is only lightly mixed, so the fewest moves
+        // needed to solve it is always between these two numbers. Raise both for a harder puzzle.
+        public const int SlideMinMoves = 6;
+        public const int SlideMaxMoves = 10;
+
         public class Level
         {
             public string name, shortName, artefact, factTitle, badge, intro, clueName, displayName, clueText, hint, fact, music;
